@@ -26,5 +26,9 @@ pnpm-debug.log*
 # paraglide compiled messages
 src/paraglide/
 
-# visual comparison output (npm run compare)
-.compare/
+# lore:core/ignores
+
+/.compare
+/.storybook-static
+
+# /lore:core/ignores
