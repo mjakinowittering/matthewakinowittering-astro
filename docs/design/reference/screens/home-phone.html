@@ -3,11 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matthew Akino-Wittering · homepage mock</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Permanent+Marker&amp;display=swap">
+<title>Homepage, phone</title>
 <style>
-/* tokens.css */
+/* Fonts, from reference/fonts/ */
+@font-face{font-family:Figtree;font-style:normal;font-weight:400;font-display:block;src:url(../fonts/figtree-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-style:normal;font-weight:500;font-display:block;src:url(../fonts/figtree-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-style:normal;font-weight:600;font-display:block;src:url(../fonts/figtree-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-style:normal;font-weight:700;font-display:block;src:url(../fonts/figtree-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-style:normal;font-weight:800;font-display:block;src:url(../fonts/figtree-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Permanent Marker';font-style:normal;font-weight:400;font-display:block;src:url(../fonts/permanent-marker-latin-400-normal.woff2) format('woff2')}
+
+/* tokens.css: the design system's tokens (docs/design/tokens.json) */
 /* Matthew Akino-Wittering: the design system's tokens (ds/matthewakinowittering/tokens.json) as CSS custom properties */
 :root {
   --base: #f8f5ef;
@@ -57,9 +63,7 @@
   --font-marker: "Permanent Marker", cursive;
 }
 
-/* design-system components (bundle.css) */
-500;600;700;800&family=Permanent+Marker&display=swap');
-
+/* bundle.css: the design system's components */
 /* Static renditions of the site's Astro components, for the previews.
    Every value is a token from tokens.css; nothing here re-declares one. */
 .mw, .mw * { box-sizing: border-box; }
@@ -119,8 +123,7 @@
 .mw-muted { color: var(--muted); }
 .mw-rule { border-top: var(--stroke-outline) solid var(--ink); }
 
-/* page */
-
+/* This board */
 body{margin:0;background:var(--base)}
 a{color:var(--ink)}
 .site{font-family:var(--font-sans);color:var(--ink);background:var(--base);font-size:16px;line-height:1.5}
@@ -160,7 +163,6 @@ details[open] .toggle{transform:rotate(180deg)}
 .degree{padding:24px !important}.panel{padding:36px 20px !important}
 .gist{padding:16px 20px !important}.gists-head{flex-direction:column;align-items:flex-start !important}
 }
-
 </style>
 </head>
 <body>
@@ -195,7 +197,7 @@ details[open] .toggle{transform:rotate(180deg)}
 </div>
 <div style="display:flex;flex:1 1 260px;justify-content:center">
 <div style="position:relative;width:280px;height:280px">
-<div style="width:280px;height:280px;overflow:hidden;border:var(--stroke-outline) solid var(--ink);border-radius:var(--radius-pill);background:var(--card);box-shadow:var(--shadow-panel)"><img src="img/photo.png" alt="Black and white photo of Matthew Akino-Wittering" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div>
+<div style="width:280px;height:280px;overflow:hidden;border:var(--stroke-outline) solid var(--ink);border-radius:var(--radius-pill);background:var(--card);box-shadow:var(--shadow-panel)"><img src="../img/photo.png" alt="Black and white photo of Matthew Akino-Wittering" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div>
 <p style="position:absolute;top:-18px;left:-34px;width:118px;height:118px;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg);font-size:12.5px;line-height:1.15;font-weight:800;letter-spacing:.04em;text-transform:uppercase"><svg aria-hidden="true" viewBox="0 0 118 118" style="position:absolute;inset:0;width:100%;height:100%"><polygon points="59,2 69.5,13.2 83.7,7.6 88.3,22.3 103.6,23.5 101.3,38.6 114.6,46.3 106,59 114.6,71.7 101.3,79.4 103.6,94.5 88.3,95.7 83.7,110.4 69.5,104.8 59,116 48.5,104.8 34.3,110.4 29.7,95.7 14.4,94.5 16.7,79.4 3.4,71.7 12,59 3.4,46.3 16.7,38.6 14.4,23.5 29.7,22.3 34.3,7.6 48.5,13.2" fill="var(--ic-apricot)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/></svg><span style="position:relative">16+ years<br>in product</span></p>
 </div>
 </div>
@@ -218,7 +220,7 @@ details[open] .toggle{transform:rotate(180deg)}
 </div>
 <ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px">
 <li class="mw-card" style="display:flex;flex-direction:column;overflow:hidden">
-<div style="padding:22px 22px 0"><img src="img/dyslexicwriter.png" alt="DyslexicWriter home screen headed Write comfortably. Hear it read back." style="display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;border:var(--stroke-outline) solid var(--ink);border-radius:var(--radius-button)"></div>
+<div style="padding:22px 22px 0"><img src="../img/dyslexicwriter.png" alt="DyslexicWriter home screen headed Write comfortably. Hear it read back." style="display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;border:var(--stroke-outline) solid var(--ink);border-radius:var(--radius-button)"></div>
 <div style="display:flex;flex:1;flex-direction:column;gap:14px;padding:24px">
 <h3 style="font-size:24px;font-weight:800;letter-spacing:-.02em">DyslexicWriter</h3>
 <p style="color:var(--muted)">A calm, distraction-free Markdown editor built for a dyslexic writer, with read-aloud and sentence highlighting. It runs entirely in the browser against a folder on your own machine, with no account and no server.</p>
@@ -227,7 +229,7 @@ details[open] .toggle{transform:rotate(180deg)}
 </div>
 </li>
 <li class="mw-card" style="display:flex;flex-direction:column;overflow:hidden">
-<div style="padding:22px 22px 0"><img src="img/youdemo.png" alt="YouDemo recorder interface" style="display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;border:var(--stroke-outline) solid var(--ink);border-radius:var(--radius-button)"></div>
+<div style="padding:22px 22px 0"><img src="../img/youdemo.png" alt="YouDemo recorder interface" style="display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;border:var(--stroke-outline) solid var(--ink);border-radius:var(--radius-button)"></div>
 <div style="display:flex;flex:1;flex-direction:column;gap:14px;padding:24px">
 <h3 style="font-size:24px;font-weight:800;letter-spacing:-.02em">YouDemo</h3>
 <p style="color:var(--muted)">A browser-only screen and webcam recorder, deployable straight to GitHub Pages. No backend, no SSR, no routing library, just record, edit and download.</p>

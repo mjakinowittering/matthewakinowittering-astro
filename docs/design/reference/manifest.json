@@ -1,11 +1,11 @@
 {
     "version": 2,
     "site": { "dir": "dist", "build": "npm run build" },
-    "freeze": ".scroll-progress { animation: none !important; transform: scaleX(0.35) !important; }",
+    "freeze": ".scroll-progress { animation: none !important; transform: scaleX(0) !important; }",
     "sectionsAsBands": true,
     "boards": [
         {
-            "name": "home-phone",
+            "name": "screens/home-phone",
             "width": 390,
             "page": "/",
             "sections": {
@@ -19,7 +19,7 @@
             }
         },
         {
-            "name": "home-tablet",
+            "name": "screens/home-tablet",
             "width": 1024,
             "page": "/",
             "sections": {
@@ -33,7 +33,7 @@
             }
         },
         {
-            "name": "home-desktop",
+            "name": "screens/home-desktop",
             "width": 1280,
             "page": "/",
             "sections": {
@@ -47,7 +47,7 @@
             }
         },
         {
-            "name": "404-phone",
+            "name": "screens/404-phone",
             "width": 390,
             "page": "/404",
             "sections": {
@@ -56,7 +56,7 @@
             }
         },
         {
-            "name": "404-desktop",
+            "name": "screens/404-desktop",
             "width": 1280,
             "page": "/404",
             "sections": {
