@@ -12,6 +12,20 @@ copy. It is a static site deployed to GitHub Pages.
 
 Live at [matthew.akinowittering.com](https://matthew.akinowittering.com).
 
+## Setup
+
+Needs Node 22.18 or later, pinned in `.nvmrc` (`nvm use` picks it up), so
+`npm run compare` can run its TypeScript directly. Then:
+
+```sh
+npm install
+npx playwright install chromium   # once, for npm run compare
+```
+
+The shared Claude guidance, Prettier config and compare script come from
+[lore](https://github.com/mjakinowittering/lore) (`.lore.json`): `lore pull`
+brings in its changes, `lore status` shows what differs.
+
 ## 🧞 Commands
 
 All commands are run from the root of the project, from a terminal:
@@ -24,6 +38,9 @@ All commands are run from the root of the project, from a terminal:
 | `npm run preview`         | Preview your build locally, before deploying     |
 | `npm run lint`            | Check formatting with Prettier, then run ESLint  |
 | `npm run format`          | Format all files with Prettier                   |
+| `npx astro check`         | Type check                                       |
+| `npm run compare`         | Build, then diff against the design boards       |
+| `npm run favicons`        | Regenerate the favicon files from the SVGs       |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
@@ -57,6 +74,18 @@ there.
 
 ### Bugs
 
+#### Tooling
+
+- [ ] Make `npm run compare` exit 0. Lore's compare fails on any pixel that
+      differs from a board's `.html`, and the homepage boards still differ by 2
+      to 17% per section, the 404 boards by under 1%. Most of it is the intended
+      differences it doesn't mask: the real photo, the derived years, and copy
+      and course lists from `src/content/`. The old `compare.mjs` reported the
+      same differences but never failed. Masking needs `data-compare-mask` on
+      the board side too, and the boards are kept as exported, so the likely fix
+      is re-exporting the homepage boards from Claude design with the live copy
+      and photo. The 404 boards' small difference is still to be traced.
+
 ### Features
 
 #### Projects
@@ -68,8 +97,8 @@ there.
 
 #### Sharing
 
-- [ ] Redraw `public/og.png` When the years in product reach 17, in January
-      2027, the sharing card bakes "16+ years in product" into the image, so it
+- [ ] Redraw `public/og.png` when the years in product reach 17, in January
+      2027: the sharing card bakes "16+ years in product" into the image, so it
       cannot derive the figure from `careerStart` as the page does. Its source
       is `docs/design/reference/og-image.html`.
 

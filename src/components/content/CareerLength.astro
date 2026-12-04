@@ -9,5 +9,6 @@ const dateFrom = await getCareerStart();
 <time
     datetime={dateFrom.toISOString()}
     title={m.duration_since({ date: formatMonthYear(dateFrom) })}
-    >{calcLengthInYears(dateFrom, new Date())}</time
 >
+    {calcLengthInYears(dateFrom, new Date())}
+</time>

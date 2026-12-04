@@ -17,14 +17,12 @@ const { Content } = await render(event);
 const { title, dateFrom, dateTo } = event.data;
 ---
 
-<p
-    class="text-muted flex-[1_1_170px] pt-1 text-[12.5px] font-bold tracking-[0.06em] uppercase"
->
+<p class="text-muted flex-[1_1_170px] pt-1 text-[12.5px] font-bold tracking-[0.06em] uppercase">
     {formatDateRange(dateFrom, dateTo)}
 </p>
 <div class="flex min-w-0 flex-[999_1_420px] flex-col gap-1.5">
     <h3 class="text-[19px] font-bold tracking-[-0.01em]">
-        {title}{' '}<span class="font-medium">{m.career_at()}</span>{' '}
+        {title} <span class="font-medium">{m.career_at()}</span>{' '}
         <ExternalTextLink href={organisation.data.uri}>
             {organisation.data.name}
         </ExternalTextLink>

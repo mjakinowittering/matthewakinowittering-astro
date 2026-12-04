@@ -33,20 +33,18 @@ const { Content } = await render(blurb);
             <Button href={`mailto:${email}`} icon={Mail01Icon}>
                 {m.contact_get_in_touch()}
             </Button>
-            {
-                socials
-                    .filter((social) => social.inContact)
-                    .map((social) => (
-                        <Button
-                            href={social.href}
-                            variant="ghost"
-                            external
-                            icon={social.icon}
-                        >
-                            {social.label()}
-                        </Button>
-                    ))
-            }
+            {socials
+                .filter((social) => social.inContact)
+                .map((social) => (
+                    <Button
+                        href={social.href}
+                        variant="ghost"
+                        external
+                        icon={social.icon}
+                    >
+                        {social.label()}
+                    </Button>
+                ))}
         </div>
     </Card>
 </Section>

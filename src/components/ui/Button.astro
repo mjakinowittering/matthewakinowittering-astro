@@ -1,5 +1,6 @@
 ---
 import { m } from '@paraglide/messages.js';
+
 import Icon from './Icon.astro';
 
 interface Props {
@@ -40,7 +41,7 @@ const sizes = {
 <a
     href={href}
     class:list={[base, variants[variant], sizes[size]]}
-    {...external ? { target: '_blank', rel: 'noopener' } : {}}
+    {...(external ? { target: '_blank', rel: 'noopener' } : {})}
 >
     {icon && !iconAfter && <Icon icon={icon} class="size-4.5 flex-none" />}
     <slot />

@@ -50,11 +50,9 @@ for (const course of (
         tone="pink"
         title={m.learning_title()}
     />
-    {
-        degrees.map(({ event, organisation }) => (
-            <Degree event={event} organisation={organisation} />
-        ))
-    }
+    {degrees.map(({ event, organisation }) => (
+        <Degree event={event} organisation={organisation} />
+    ))}
     <p class="mt-2 flex items-end gap-2.5 pl-2">
         {
             // A drawn mark, like the hero's swish: an arrow down to the list
@@ -70,12 +68,14 @@ for (const course of (
             <path
                 d="M6 6c6 26 24 40 54 42"
                 stroke-width="2.2"
-                stroke-linecap="round"></path>
+                stroke-linecap="round"
+            ></path>
             <path
                 d="M50 38l11 10-14 5"
                 stroke-width="2.2"
                 stroke-linecap="round"
-                stroke-linejoin="round"></path>
+                stroke-linejoin="round"
+            ></path>
         </svg>
         <span class="font-marker -rotate-2 pb-3.5 text-[30px]">
             {m.learning_marker()}
@@ -83,20 +83,16 @@ for (const course of (
     </p>
     <Card class="overflow-hidden">
         <ol>
-            {
-                [...providers.values()].map(
-                    ({ organisation, courses }, index) => (
-                        <li class="border-ink not-first:border-t-[1.5px]">
-                            <Provider
-                                organisation={organisation}
-                                courses={courses}
-                                number={index + 1}
-                                open={index === 0}
-                            />
-                        </li>
-                    )
-                )
-            }
+            {[...providers.values()].map(({ organisation, courses }, index) => (
+                <li class="border-ink not-first:border-t-[1.5px]">
+                    <Provider
+                        organisation={organisation}
+                        courses={courses}
+                        number={index + 1}
+                        open={index === 0}
+                    />
+                </li>
+            ))}
         </ol>
     </Card>
 </Section>

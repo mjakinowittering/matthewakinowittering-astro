@@ -20,21 +20,14 @@ domain skills describe how the code does it (see "Why versus how" in
 
 ## The reference is the source of truth
 
-**`docs/design/reference/` is the visual source of truth.** It holds the
-approved boards: full-page screenshots (`.png`) and their rendered mark-up
-(`.html`, styled inline or from a `<style>` block) for the homepage at 390, 1024
-and 1280px, the 404 page at 390 and 1280px, and the Open Graph image. Its
-`README.md` lists the only intended differences between the boards and the build
-(the real photo for the placeholder, the derived years figure, copy from
-`src/content/`, a live progress bar, the hidden Download CV button).
+**`docs/design/reference/` is the visual source of truth.** This brief says why
+the page looks as it does; the boards say exactly how. Which boards there are,
+and the only intended differences between them and the build, are listed in its
+`README.md`. How the boards are read, added and checked with `npm run compare`
+is in **`design-reference`**.
 
 - **Where this brief and the reference disagree, the reference wins**, and the
   brief is corrected to match
-- Exact values (sizes, weights, line heights, spacing, colours, borders, radii,
-  shadows) are read from the reference `.html`, never estimated from a
-  screenshot
-- `npm run compare` checks the build against the boards, section by section (see
-  **`ascii-wireframes`**, After building)
 - A change the reference doesn't cover is agreed with Matthew as a wireframe,
   and the reference is then updated to show it
 

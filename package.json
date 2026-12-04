@@ -9,7 +9,7 @@
         "format": "prettier --write .",
         "lint": "prettier --check . && eslint .",
         "preview": "astro preview",
-        "compare": "astro build && node scripts/compare.mjs",
+        "compare": "node scripts/compare.ts",
         "favicons": "node scripts/build-favicons.mjs"
     },
     "dependencies": {
@@ -34,11 +34,11 @@
         "globals": "^17.4.0",
         "jiti": "^2.6.1",
         "pixelmatch": "^8.0.0",
-        "playwright": "1.63",
+        "playwright": "^1.65.1",
         "pngjs": "^7.0.0",
-        "prettier": "^3.8.1",
-        "prettier-plugin-astro": "^0.14.0",
-        "prettier-plugin-tailwindcss": "^0.6.11",
+        "prettier": "^3.10.1",
+        "prettier-plugin-astro": "^1.1.2",
+        "prettier-plugin-tailwindcss": "^0.8.1",
         "sharp": "^0.35.5",
         "typescript": "^5.9.3",
         "typescript-eslint": "^8.71.1"

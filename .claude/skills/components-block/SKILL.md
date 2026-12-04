@@ -25,7 +25,9 @@ Their values come from the reference pack in `docs/design/reference/` (see
 ### `Section`
 
 ```astro
-<Section id="learning" alt class="gap-8">…</Section>
+<Section id="learning" alt class="gap-8">
+    …
+</Section>
 ```
 
 | Prop    | Type                               | Default     | Does                                       |
@@ -59,7 +61,9 @@ its own `<h2>` instead.
 
 ```astro
 <Pill tone="green">{m.nav_career()}</Pill>
-<Pill tone="teal" href="/#contact">{m.nav_contact()}</Pill>
+<Pill tone="teal" href="/#contact">
+    {m.nav_contact()}
+</Pill>
 ```
 
 An outlined, fully round label in a section's index-card colour (`tone`:
@@ -82,8 +86,12 @@ default) or `li`.
 ### `Card`
 
 ```astro
-<Card as="li" shape="tile" class="px-5.5 py-5">…</Card>
-<Card as="article" shadow class="p-6 sm:p-8">…</Card>
+<Card as="li" shape="tile" class="px-5.5 py-5">
+    …
+</Card>
+<Card as="article" shadow class="p-6 sm:p-8">
+    …
+</Card>
 ```
 
 The raised surface: card white with a 1.5px ink outline. `as` is `div`, `li` or

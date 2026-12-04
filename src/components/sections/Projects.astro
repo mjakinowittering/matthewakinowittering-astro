@@ -46,29 +46,39 @@ const gists = (await getCollection('gists')).sort(function (a, b) {
                 <path
                     d="M32 13C26 7 16 4 4 8C8 10 9 13 8 17C12 15 15 16 16 19C19 16 22 16 24 19C26 17 29 17 32 22C35 17 38 17 40 19C42 16 45 16 48 19C49 16 52 15 56 17C55 13 56 10 60 8C48 4 38 7 32 13Z"
                     stroke-width="1.8"
-                    stroke-linejoin="round"></path>
+                    stroke-linejoin="round"
+                ></path>
                 <path
                     d="M28.5 13.5L27.5 7L30.5 10H33.5L36.5 7L35.5 13.5"
                     stroke-width="1.8"
                     stroke-linejoin="round"
-                    stroke-linecap="round"></path>
-                <circle cx="30.6" cy="12.4" r="0.9" class="fill-ink stroke-0"
+                    stroke-linecap="round"
+                ></path>
+                <circle
+                    cx="30.6"
+                    cy="12.4"
+                    r="0.9"
+                    class="fill-ink stroke-0"
                 ></circle>
-                <circle cx="33.4" cy="12.4" r="0.9" class="fill-ink stroke-0"
+                <circle
+                    cx="33.4"
+                    cy="12.4"
+                    r="0.9"
+                    class="fill-ink stroke-0"
                 ></circle>
             </svg>
         </p>
     </SectionHead>
     <ul class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-7">
-        {projects.map((project) => <Project project={project} />)}
+        {projects.map((project) => (
+            <Project project={project} />
+        ))}
     </ul>
     {
         // The reference sets this block at a 1.5 line height, not the body's 1.6
     }
     <div class="flex flex-col gap-4.5 pt-4 leading-normal">
-        <div
-            class="flex flex-col items-start gap-x-6 gap-y-2 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between"
-        >
+        <div class="flex flex-col items-start gap-x-6 gap-y-2 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
             <div class="flex flex-col gap-1.5">
                 <h3 class="text-[24px] font-extrabold tracking-[-0.02em]">
                     {m.projects_gists_title()}
@@ -85,7 +95,9 @@ const gists = (await getCollection('gists')).sort(function (a, b) {
         </div>
         <Card class="overflow-hidden">
             <ul>
-                {gists.map((gist) => <Gist gist={gist} />)}
+                {gists.map((gist) => (
+                    <Gist gist={gist} />
+                ))}
             </ul>
         </Card>
     </div>

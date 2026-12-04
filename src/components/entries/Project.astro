@@ -22,43 +22,41 @@ const screenshot =
 
 <Card as="li" class="flex flex-col overflow-hidden">
     <div class="px-5.5 pt-5.5">
-        {
-            src ? (
-                <Image src={src} alt={alt ?? title} class={screenshot} />
-            ) : (
-                <div
-                    class:list={[
-                        screenshot,
-                        'text-muted flex items-center justify-center bg-[repeating-linear-gradient(135deg,var(--color-rule)_0,var(--color-rule)_2px,transparent_2px,transparent_14px)] p-5 text-center text-[13px] font-semibold'
-                    ]}
-                >
-                    {m.projects_screenshot_placeholder()}
-                </div>
-            )
-        }
+        {src ? (
+            <Image src={src} alt={alt ?? title} class={screenshot} />
+        ) : (
+            <div
+                class:list={[
+                    screenshot,
+                    'text-muted flex items-center justify-center bg-[repeating-linear-gradient(135deg,var(--color-rule)_0,var(--color-rule)_2px,transparent_2px,transparent_14px)] p-5 text-center text-[13px] font-semibold'
+                ]}
+            >
+                {m.projects_screenshot_placeholder()}
+            </div>
+        )}
     </div>
     <div class="flex flex-1 flex-col gap-3.5 p-6">
         <h3 class="text-[24px] font-extrabold tracking-[-0.02em]">{title}</h3>
         <p class="text-muted">{description}</p>
         <ul class="mt-auto flex flex-wrap gap-2">
-            {tags.map((tag) => <Tag as="li">{tag}</Tag>)}
+            {tags.map((tag) => (
+                <Tag as="li">{tag}</Tag>
+            ))}
         </ul>
         <div class="flex flex-wrap gap-3 pt-2">
             <Button href={uri} external icon={ArrowUpRight01Icon} iconAfter>
                 {m.projects_try_live()}
             </Button>
-            {
-                sourceUri && (
-                    <Button
-                        href={sourceUri}
-                        variant="ghost"
-                        external
-                        icon={SourceCodeIcon}
-                    >
-                        {m.projects_view_source()}
-                    </Button>
-                )
-            }
+            {sourceUri && (
+                <Button
+                    href={sourceUri}
+                    variant="ghost"
+                    external
+                    icon={SourceCodeIcon}
+                >
+                    {m.projects_view_source()}
+                </Button>
+            )}
         </div>
     </div>
 </Card>

@@ -40,13 +40,11 @@ const roles = await Promise.all(
     </SectionHead>
     <div class="flex justify-center">
         <ol class="flex min-w-0 flex-[0_1_760px] flex-col">
-            {
-                roles.map(({ event, organisation }) => (
-                    <li class="border-ink flex flex-wrap gap-x-7 gap-y-1.5 py-7.5 not-first:border-t-[1.5px] first:pt-0 last:pb-0">
-                        <Role event={event} organisation={organisation} />
-                    </li>
-                ))
-            }
+            {roles.map(({ event, organisation }) => (
+                <li class="border-ink flex flex-wrap gap-x-7 gap-y-1.5 py-7.5 not-first:border-t-[1.5px] first:pt-0 last:pb-0">
+                    <Role event={event} organisation={organisation} />
+                </li>
+            ))}
         </ol>
     </div>
 </Section>
