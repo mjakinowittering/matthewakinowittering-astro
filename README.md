@@ -77,14 +77,56 @@ there.
 #### Tooling
 
 - [ ] Make `npm run compare` exit 0. Lore's compare fails on any pixel that
-      differs from a board's `.html`, and the homepage boards still differ by 2
-      to 17% per section, the 404 boards by under 1%. Most of it is the intended
-      differences it doesn't mask: the real photo, the derived years, and copy
-      and course lists from `src/content/`. The old `compare.mjs` reported the
-      same differences but never failed. Masking needs `data-compare-mask` on
-      the board side too, and the boards are kept as exported, so the likely fix
-      is re-exporting the homepage boards from Claude design with the live copy
-      and photo. The 404 boards' small difference is still to be traced.
+      differs from a board's `.html`. After the design sync (4 December 2026)
+      the homepage boards differ by 2 to 17% per section (`vsHtml`): phone hero
+      5.0, projects 17.4, how I work 5.9, career 13.8, learning 17.2, contact
+      9.0; tablet hero 7.9, projects 15.3, how I work 2.7, career 9.0, learning
+      11.4, contact 3.8; desktop hero 6.6, projects 15.1, how I work 2.1, career
+      7.9, learning 10.5, contact 3.2. The phone header matches; the tablet and
+      desktop headers differ by 22 pixels of anti-aliasing in the nav links,
+      which sit at the same place on both sides. Most of the rest is the body
+      line height (the Styling item): with 1.5 forced on the build, the first
+      desktop viewport goes from 52,706 differing pixels to 138. What remains is
+      copy and course lists from `src/content/`, which the boards froze. The
+      YouDemo screenshot in `src/content/projects/img/` is not the same file as
+      the board's `docs/design/reference/img/youdemo.png`; decide which is
+      current. Fix the line height first, re-run, then either re-export the
+      homepage boards from Claude design with the live copy or mask the copy on
+      both sides.
+- [ ] Let `npm run compare -- --render-references` render boards outside the
+      manifest: it only reaches manifest boards, so `screens/og-image`,
+      `components/favicon` and `components/header-storyboard` got their `.png`s
+      from a one-off Playwright screenshot of each board's outer `<div>`.
+      `scripts/compare.ts` comes from lore, so the fix belongs there (a
+      `references` list of extra board names and sizes, say), then `lore pull`.
+
+#### Styling
+
+- [ ] Set the body line height to 1.5: `Layout.astro` puts `leading-[1.6]` on
+      `<body>`, but the `body` style in `docs/design/tokens.json` and every
+      board's `.site` use 1.5. Update the body row in `styling` with it, and
+      check Notes and snippets, which `styling` says already sets 1.5 on its
+      own. It is most of the 404 boards' difference (1.3% desktop, 4.0% phone):
+      the lead, button, "Or try one of these" and footer inherit it.
+- [ ] Make the 404 page's link pills 36px tall: the board's `.mw-pill--link` is
+      `border-box` with `min-height: 36px`, but `ui/Pill.astro`'s link kind is
+      `box-content min-h-9`, so its border sits outside the 36px and the pill is
+      38px. With the body line height fixed, the pills are what is left of the
+      404 boards' difference. Check that the pill keeps a 24px target.
+
+#### Brand
+
+- [ ] Redraw the favicon to match
+      `docs/design/reference/components/favicon.html`: the board draws a 54px
+      card from 1.5 to 55.5 with its shadow 1.5 further on, and the "M" and
+      swish placed for that; `src/assets/favicon-64.svg` re-centres it with a
+      51px card. Redraw it to the board, decide whether `public/favicon.svg` (a
+      separate 16-unit drawing made for a browser tab) follows, then run
+      `npm run favicons`.
+- [ ] Check `public/og.png` against
+      `docs/design/reference/screens/og-image.html`: the board now sets "and
+      builder." at 84px (the old board was 88px) and takes its colours from the
+      tokens. Redraw the image if they differ.
 
 ### Features
 
@@ -100,7 +142,7 @@ there.
 - [ ] Redraw `public/og.png` when the years in product reach 17, in January
       2027: the sharing card bakes "16+ years in product" into the image, so it
       cannot derive the figure from `careerStart` as the page does. Its source
-      is `docs/design/reference/og-image.html`.
+      is `docs/design/reference/screens/og-image.html`.
 
 #### Redesign
 
