@@ -1,5 +1,6 @@
 ---
 import { m } from '@paraglide/messages.js';
+
 import '../styles/global.css';
 
 interface metaTag {
@@ -46,13 +47,11 @@ const ogImageAlt = m.og_image_alt({ name: site });
         <meta name="generator" content={Astro.generator} />
         <title>{title}</title>
         <meta name="description" content={metaData.description} />
-        {
-            metaData.noindex ? (
-                <meta name="robots" content="noindex" />
-            ) : (
-                <link rel="canonical" href={canonical} />
-            )
-        }
+        {metaData.noindex ? (
+            <meta name="robots" content="noindex" />
+        ) : (
+            <link rel="canonical" href={canonical} />
+        )}
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={site} />
         <meta property="og:locale" content="en_GB" />
@@ -66,11 +65,9 @@ const ogImageAlt = m.og_image_alt({ name: site });
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content={ogImage} />
         <meta name="twitter:image:alt" content={ogImageAlt} />
-        {
-            metaData.additionalMetaTags?.map((tag) => (
-                <meta name={tag.name} content={tag.content} />
-            ))
-        }
+        {metaData.additionalMetaTags?.map((tag) => (
+            <meta name={tag.name} content={tag.content} />
+        ))}
         <link rel="icon" href="/favicon.ico" sizes="32x32" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -81,9 +78,7 @@ const ogImageAlt = m.og_image_alt({ name: site });
             rel="stylesheet"
         />
     </head>
-    <body
-        class="bg-base text-ink flex min-h-dvh flex-col font-sans text-[16px] leading-[1.6]"
-    >
+    <body class="bg-base text-ink flex min-h-dvh flex-col font-sans text-[16px] leading-[1.6]">
         <a
             href="#main"
             class="bg-accent text-ink border-ink rounded-button sr-only border-[1.5px] text-sm font-bold no-underline focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-30 focus:px-5 focus:py-3"

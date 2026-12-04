@@ -13,6 +13,7 @@
 //                                canvas, centred on the page's base colour, so
 //                                iOS's rounded mask never clips the outline
 import { readFile, writeFile } from 'node:fs/promises';
+
 import sharp from 'sharp';
 
 const small = await readFile('public/favicon.svg');

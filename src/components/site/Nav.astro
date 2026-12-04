@@ -35,26 +35,22 @@ const square =
     id="site-header"
     class="group max-nav:data-hidden:pointer-events-none sticky top-0 z-20"
 >
-    {
-        progress && (
-            <div
-                id="site-progress"
-                aria-hidden="true"
-                class="bg-base relative z-10 pt-[env(safe-area-inset-top)]"
-            >
-                <div class="bg-rule h-1">
-                    <div class="scroll-progress bg-accent h-1" />
-                </div>
+    {progress && (
+        <div
+            id="site-progress"
+            aria-hidden="true"
+            class="bg-base relative z-10 pt-[env(safe-area-inset-top)]"
+        >
+            <div class="bg-rule h-1">
+                <div class="scroll-progress bg-accent h-1" />
             </div>
-        )
-    }
+        </div>
+    )}
     <div
         id="site-header-inner"
         class="border-ink bg-base max-nav:group-data-hidden:-translate-y-full border-b-[1.5px] motion-safe:transition-transform motion-safe:duration-200"
     >
-        <div
-            class="max-w-page mx-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-3.5"
-        >
+        <div class="max-w-page mx-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-3.5">
             <a
                 href="/"
                 class="text-ink text-[19px] font-extrabold tracking-[-0.02em] no-underline"
@@ -62,36 +58,30 @@ const square =
                 {m.site_name()}
             </a>
             <nav aria-label={m.nav_sections()} class="nav:block hidden">
-                <ul
-                    class="flex flex-wrap gap-x-5.5 gap-y-1.5 text-[15px] font-semibold"
-                >
-                    {
-                        navLinks.map((link) => (
-                            <li>
-                                <a href={link.href} class={linkClass}>
-                                    {link.label()}
-                                </a>
-                            </li>
-                        ))
-                    }
+                <ul class="flex flex-wrap gap-x-5.5 gap-y-1.5 text-[15px] font-semibold">
+                    {navLinks.map((link) => (
+                        <li>
+                            <a href={link.href} class={linkClass}>
+                                {link.label()}
+                            </a>
+                        </li>
+                    ))}
                 </ul>
             </nav>
             <ul class="hidden gap-2.5 sm:flex">
-                {
-                    socials.map((social) => (
-                        <li class="flex">
-                            <a
-                                href={social.href}
-                                target="_blank"
-                                rel="noopener"
-                                aria-label={`${social.label()} ${m.external_new_tab()}`}
-                                class={square}
-                            >
-                                <Icon icon={social.icon} class="size-5" />
-                            </a>
-                        </li>
-                    ))
-                }
+                {socials.map((social) => (
+                    <li class="flex">
+                        <a
+                            href={social.href}
+                            target="_blank"
+                            rel="noopener"
+                            aria-label={`${social.label()} ${m.external_new_tab()}`}
+                            class={square}
+                        >
+                            <Icon icon={social.icon} class="size-5" />
+                        </a>
+                    </li>
+                ))}
                 <li class="flex">
                     <a
                         href={`mailto:${email}`}
@@ -129,18 +119,16 @@ const square =
                 ]}
             >
                 <ul class="flex flex-col">
-                    {
-                        navLinks.map((link) => (
-                            <li>
-                                <a
-                                    href={link.href}
-                                    class:list={[linkClass, 'block py-3']}
-                                >
-                                    {link.label()}
-                                </a>
-                            </li>
-                        ))
-                    }
+                    {navLinks.map((link) => (
+                        <li>
+                            <a
+                                href={link.href}
+                                class:list={[linkClass, 'block py-3']}
+                            >
+                                {link.label()}
+                            </a>
+                        </li>
+                    ))}
                     {
                         // Below 640px the header has no room for its social
                         // buttons, so the menu carries them

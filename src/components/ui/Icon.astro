@@ -42,5 +42,7 @@ const a11y = label
     class={className}
     {...a11y}
 >
-    {icon.map(([Tag, attributes]) => <Tag {...toAttributes(attributes)} />)}
+    {icon.map(([Tag, attributes]) => (
+        <Tag {...toAttributes(attributes)} />
+    ))}
 </svg>
