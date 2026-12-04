@@ -77,14 +77,20 @@ there.
 #### Tooling
 
 - [ ] Make `npm run compare` exit 0. Lore's compare fails on any pixel that
-      differs from a board's `.html`, and the homepage boards still differed by
-      2 to 17% per section at the last run. Part of it is copy and course lists
-      from `src/content/`, which the boards froze; part may be the body line
-      height (the item below). The photo and years are no longer differences:
-      the boards now show the real photo and "16+ years". The YouDemo screenshot
-      in `src/content/projects/img/` is not the same file as the board's
-      `docs/design/reference/img/youdemo.png`; decide which is current. Re-run
-      after the design sync to see what remains, then either re-export the
+      differs from a board's `.html`. After the design sync (4 December 2026)
+      the homepage boards differ by 2 to 17% per section (`vsHtml`): phone hero
+      5.0, projects 17.4, how I work 5.9, career 13.8, learning 17.2, contact
+      9.0; tablet hero 7.9, projects 15.3, how I work 2.7, career 9.0, learning
+      11.4, contact 3.8; desktop hero 6.6, projects 15.1, how I work 2.1, career
+      7.9, learning 10.5, contact 3.2. The phone header matches; the tablet and
+      desktop headers differ by 22 pixels of anti-aliasing in the nav links,
+      which sit at the same place on both sides. Most of the rest is the body
+      line height (the Styling item): with 1.5 forced on the build, the first
+      desktop viewport goes from 52,706 differing pixels to 138. What remains is
+      copy and course lists from `src/content/`, which the boards froze. The
+      YouDemo screenshot in `src/content/projects/img/` is not the same file as
+      the board's `docs/design/reference/img/youdemo.png`; decide which is
+      current. Fix the line height first, re-run, then either re-export the
       homepage boards from Claude design with the live copy or mask the copy on
       both sides.
 - [ ] Let `npm run compare -- --render-references` render boards outside the
@@ -100,7 +106,13 @@ there.
       `<body>`, but the `body` style in `docs/design/tokens.json` and every
       board's `.site` use 1.5. Update the body row in `styling` with it, and
       check Notes and snippets, which `styling` says already sets 1.5 on its
-      own.
+      own. It is most of the 404 boards' difference (1.3% desktop, 4.0% phone):
+      the lead, button, "Or try one of these" and footer inherit it.
+- [ ] Make the 404 page's link pills 36px tall: the board's `.mw-pill--link` is
+      `border-box` with `min-height: 36px`, but `ui/Pill.astro`'s link kind is
+      `box-content min-h-9`, so its border sits outside the 36px and the pill is
+      38px. With the body line height fixed, the pills are what is left of the
+      404 boards' difference. Check that the pill keeps a 24px target.
 
 #### Brand
 
