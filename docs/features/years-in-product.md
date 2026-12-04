@@ -1,6 +1,6 @@
 # Years in product
 
-The "16+ years" figure that tells a visitor how long Matthew has worked in
+The "N+ years" figure that tells a visitor how long Matthew has worked in
 product, shown wherever the page states his experience.
 
 ## Behaviour
