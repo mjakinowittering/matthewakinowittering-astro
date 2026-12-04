@@ -1,0 +1,68 @@
+{
+    "version": 2,
+    "site": { "dir": "dist", "build": "npm run build" },
+    "freeze": ".scroll-progress { animation: none !important; transform: scaleX(0.35) !important; }",
+    "sectionsAsBands": true,
+    "boards": [
+        {
+            "name": "home-phone",
+            "width": 390,
+            "page": "/",
+            "sections": {
+                "header": ["header", "header"],
+                "hero": ["#top", "#top"],
+                "projects": ["#projects", "#projects"],
+                "how-i-work": ["#how-i-work", "#how-i-work"],
+                "career": ["#career", "#career"],
+                "learning": ["#learning", "#learning"],
+                "contact": ["section:last-of-type", "#contact"]
+            }
+        },
+        {
+            "name": "home-tablet",
+            "width": 1024,
+            "page": "/",
+            "sections": {
+                "header": ["header", "header"],
+                "hero": ["#top", "#top"],
+                "projects": ["#projects", "#projects"],
+                "how-i-work": ["#how-i-work", "#how-i-work"],
+                "career": ["#career", "#career"],
+                "learning": ["#learning", "#learning"],
+                "contact": ["section:last-of-type", "#contact"]
+            }
+        },
+        {
+            "name": "home-desktop",
+            "width": 1280,
+            "page": "/",
+            "sections": {
+                "header": ["header", "header"],
+                "hero": ["#top", "#top"],
+                "projects": ["#projects", "#projects"],
+                "how-i-work": ["#how-i-work", "#how-i-work"],
+                "career": ["#career", "#career"],
+                "learning": ["#learning", "#learning"],
+                "contact": ["section:last-of-type", "#contact"]
+            }
+        },
+        {
+            "name": "404-phone",
+            "width": 390,
+            "page": "/404",
+            "sections": {
+                "header": ["header", "header"],
+                "main": ["main", "main"]
+            }
+        },
+        {
+            "name": "404-desktop",
+            "width": 1280,
+            "page": "/404",
+            "sections": {
+                "header": ["header", "header"],
+                "main": ["main", "main"]
+            }
+        }
+    ]
+}

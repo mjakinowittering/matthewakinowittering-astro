@@ -1,22 +1,23 @@
 ---
 name: branch-and-commit
 description:
-    How work is branched, committed, pushed and released in this repo, with a
-    branch cut off develop as the first step of an approved plan, a short
-    imperative subject plus a bulleted commit body, a PR offered into develop,
-    and develop released into main only when asked. Load before creating a
-    branch, staging or writing a commit message, pushing, running gh pr create,
-    or when the user wants to publish or release the site.
+    How work is branched, committed, pushed and released, with a branch cut off
+    develop as the first step of an approved plan, a short imperative subject
+    plus a bulleted commit body, a PR offered into develop, and develop released
+    into main only when asked. Load before creating a branch, staging or writing
+    a commit message, pushing, running gh pr create, or when the user wants to
+    publish or release.
 ---
 
 # Branch and commit
 
 Reload this skill at each step rather than working from memory of an earlier
-load.
+load. If `project.md` sits beside this file, read it too: it names this
+project's extra prefixes, checks and deploy target.
 
-`main` is production: every push to it deploys the live site. `develop` is where
-finished work collects. Work branches come off `develop` and return to it by PR;
-`main` only moves in a release (see the end of this skill).
+`main` is production. `develop` is where finished work collects. Work branches
+come off `develop` and return to it by PR; `main` only moves in a release (see
+the end of this skill). There is no `master`.
 
 ## Branch, before the first edit
 
@@ -43,12 +44,11 @@ previous plan's branch is still checked out or unmerged, switch back to
 `develop` anyway. If the new plan needs that unmerged work, stop and ask: its PR
 should merge into `develop` first.
 
-- **Prefix**: `bug/` (or `fix/`, either is fine) for something already built
-  that doesn't behave as intended; `feature/` for work not yet built, plus the
-  decisions and chores that go with it. Content changes (a new role, a rewritten
-  blurb) are `content/`. Guidance-only changes (`CLAUDE.md`, skills, README) are
-  `docs/`. From a README Todo item the **list decides**: `### Bugs` → `bug/` or
-  `fix/`, `### Features` → `feature/`; a selection spanning both takes
+- **Prefix**: `bug/` for something already built that doesn't behave as
+  intended; `feature/` for work not yet built, plus the decisions and chores
+  that go with it; `docs/` for guidance-only changes (`CLAUDE.md`, skills,
+  `docs/`, README). From a README Todo item the **list decides**: `### Bugs` →
+  `bug/`, `### Features` → `feature/`; a selection spanning both takes
   `feature/`.
 - **Description**: kebab-case, 3 to 8 words, area + change. No item numbers or
   ticket refs. One branch per plan.
@@ -59,35 +59,32 @@ should merge into `develop` first.
   stays on the current branch, uncommitted, unless they ask for a branch and PR.
 
 ```
-bug/view-source-button-without-source
-feature/open-graph-tags
-content/add-claude-code-101-course
-docs/sync-skills-with-claude-md
+bug/save-error-hidden-behind-dialog
+feature/torpedo-lock-indicator
+docs/move-editor-rules-to-feature-doc
 ```
 
 ## Commit, last
 
-Only once the work is done, the pre-commit checks in `CLAUDE.md` (Planning,
-branching and committing) are clean, and anything added to the content has been
-found on the built page. A failure already recorded under README `### Bugs`
+Only once the work is done and the checks in `CLAUDE.md` (Workflow, before
+committing) are clean. A failure already recorded under README `### Bugs`
 doesn't block, but name it in the handover; any other failure does.
 
 - **Stage the work's own files by path**, then show `git status --short`. Use
   `git add -A` only when nothing else is uncommitted; name anything left
   unstaged.
 - **Hand the message over**: the user commits unless they ask you to. If you
-  commit, end with the `Co-Authored-By` trailer. There is no pre-commit hook: CI
-  runs `npm run lint` again on the PR, but only after the push, so it is on you
-  to have run it first.
+  commit, end with the `Co-Authored-By` trailer. CI runs the checks again on the
+  PR, but only after the push, so it is on you to have run them first.
 
 The message: a short imperative subject, a blank line, a bulleted body.
 
 ```
-Hide View source on projects without a public repo
+Show the save error above the open dialog
 
-- Renders the ghost button only when sourceUri is set; before, a
-  project without one got an <a> with no href
-- Matches what content-projects promises for a private repo
+- The toast mounted under the dialog's overlay, so a failed save
+  while settings were open was invisible
+- Moves the toaster into the top layer, as the dialog already is
 ```
 
 - **Subject**: sentence case, under 72 chars, no full stop; says what changed
@@ -103,9 +100,6 @@ Push only when asked: `git push -u origin <branch>`. Then **offer** a PR into
 `develop` once ("Pushed `<branch>`. Open a PR into `develop`?") and wait; skip
 the offer if the user already asked for the PR.
 
-A PR with a visible change needs the keyboard and screen reader pass `CLAUDE.md`
-asks for. Say in the PR body that it was done, or that it is still owed.
-
 GitHub's default branch is `main`, so **always pass `--base develop`**:
 
 ```
@@ -113,13 +107,14 @@ gh pr create --base develop --head <branch> --title "<subject>" --body "<bullets
 ```
 
 Use the commit subject as the title and its bullets as the body, ending with the
-`🤖 Generated with [Claude Code]` line. Print `#<n> → develop: <url>` afterwards
-so a wrong base shows at once; fix one with `gh pr edit <n> --base develop`.
+`🤖 Generated with [Claude Code]` line. A PR with a visible change says that
+`npm run compare` passed. Print `#<n> → develop: <url>` afterwards so a wrong
+base shows at once; fix one with `gh pr edit <n> --base develop`.
 
 ## Release
 
-Only when the user asks to publish or release. Merging into `main` deploys the
-live site, so first build `develop` and check the page, then:
+Only when the user asks to publish or release. Merging into `main` deploys, so
+first build `develop` and check it, then:
 
 ```
 gh pr create --base main --head develop --title "Release <yyyy-mm-dd>" --body "<one bullet per merged PR>"

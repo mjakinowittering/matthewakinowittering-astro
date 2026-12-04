@@ -1,7 +1,8 @@
-# [CLAUDE.md](http://CLAUDE.md)
+# CLAUDE.md
 
-This file defines the conventions, patterns, and architecture for this project.
-Follow these guidelines precisely. Do not deviate without explicit instruction.
+The always-on core for this project: invariants, the stack, the data model, and
+cross-cutting conventions. Follow it precisely; do not deviate without explicit
+instruction.
 
 This is the **personal site of Matthew Akino-Wittering**, a Product Manager. It
 is a single static page that tells potential employers more than a LinkedIn
@@ -19,35 +20,87 @@ link, or a role silently missing from the timeline costs more than any visual
 flaw. Every fact on the page comes from a validated content file, and the build
 verifies that it still does. Favour accuracy and plainness over cleverness.
 
-**Scope — one page, by design.** The site builds to static files and has no
+**Scope: one page, by design.** The site builds to static files and has no
 server, CMS, database, analytics, or forms. Any proposal that adds a blog, a
 second page type, a backend, tracking, or a contact form is out of scope and
 should be raised before it is built, not after.
 
+<!-- lore:core/principles -->
+
 ## Principles
 
-They apply to code and to guidance (this file, the skills, the README) alike.
+They apply to code and to guidance (this file, the skills, the docs, the README)
+alike.
 
-- **Keep it simple** — the plainest thing that works; no cleverness to save a
+- **Keep it simple**: the plainest thing that works; no cleverness to save a
   line.
-- **You aren't gonna need it** — build for today's requirement, not a guessed
+- **You aren't gonna need it**: build for today's requirement, not a guessed
   one; no speculative options, abstractions or documentation of what the code
   already shows.
-- **Don't repeat yourself** — one home per rule, fact or helper; elsewhere,
-  point to it. A rule applying everywhere lives here; a domain rule lives in its
-  skill.
-- **Kaizen** — leave it a little better: fix what's stale or wrong in whatever
+- **Don't repeat yourself**: one home per rule, fact or helper; elsewhere, point
+  to it. Where each kind of fact lives is below.
+- **Kaizen**: leave it a little better. Fix what's stale or wrong in whatever
   you touch, in small steps, rather than saving it for a rewrite.
+
+<!-- /lore:core/principles -->
 
 ---
 
-## Skills Index — where the depth lives
+<!-- lore:core/docs -->
 
-This file is the **always-on core**: invariants, the data model, and
-cross-cutting conventions. Each domain's full patterns, worked examples, and
-workflows live in a **project skill** under `.claude/skills/`. **Load the
-matching skill before doing substantive work in its domain** — the General Rules
-below are the invariants; the skill is the _how_.
+## Where things are written down
+
+Each kind of knowledge has one home. This file stays short because the depth
+lives elsewhere:
+
+| What                                                          | Lives in                     | Read it                      |
+| ------------------------------------------------------------- | ---------------------------- | ---------------------------- |
+| Always-on rules, the stack, the data model                    | this file                    | always                       |
+| What a feature does and why: behaviour, states, its own rules | `docs/features/<feature>.md` | before changing that feature |
+| How to build in a domain: patterns, worked examples           | `.claude/skills/<name>/`     | before work in that domain   |
+| How it looks: the boards are the source of truth              | `docs/design/`               | before any visible change    |
+| Setup, commands and the Todo list                             | `README.md`                  | when setting up or planning  |
+
+- **A rule that only matters inside one feature goes in that feature's doc**,
+  not here. The index of feature docs is `docs/features/README.md`
+  (`feature-docs`).
+- **A feature doc is the what and why; a skill is the how.** A change to how a
+  feature behaves updates its doc in the same PR.
+- **Shared guidance comes from lore.** `.lore.json` lists the files and blocks
+  lore manages, including the marked blocks in this file. Improving one is
+  welcome: `lore push` offers the change to every project. A fact true only of
+  this project goes in a project file instead: outside the lore blocks here, or
+  in a skill's `project.md`.
+
+<!-- /lore:core/docs -->
+
+---
+
+<!-- lore:core/skills -->
+
+## Shared skills
+
+These come from lore. **Load the matching skill before substantive work in its
+domain.** Where a skill folder holds a `project.md`, read that too: it carries
+this project's specifics.
+
+| Skill               | Load when…                                                                                      |
+| ------------------- | ----------------------------------------------------------------------------------------------- |
+| `handoff`           | handing a feature from Claude.ai to Claude Code on a branch; a kickoff prompt or a `HANDOFF.md` |
+| `todo-review`       | entering plan mode, for any plan; the README `## Todo` section: show, plan, add or prune        |
+| `branch-and-commit` | starting an approved plan, naming a branch, staging, writing a commit, pushing, a PR, a release |
+| `ascii-wireframes`  | any change a user will see, before it's built; a data flow worth a sequence diagram             |
+| `design-reference`  | a design export from Claude design arrives, a board changes, or `npm run compare` runs          |
+| `feature-docs`      | a feature is added or changes how it behaves; finding where a feature's rules live              |
+| `i18n-messages`     | adding or editing a UI string or message key in `messages/en.json`                              |
+
+<!-- /lore:core/skills -->
+
+## Project skills
+
+Each domain's full patterns, worked examples and workflows. **Load the matching
+skill before substantive work in its domain**: the rules in this file are the
+invariants; the skill is the _how_.
 
 | Skill                     | Load when working on…                                                                                                                                               |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -63,36 +116,34 @@ below are the invariants; the skill is the _how_.
 | `components-block`        | the shared primitives in `src/components/ui/` (Section, SectionHead, Pill, Card, Tag, Button, ExternalTextLink, Icon, Doodle), `site/` (Nav, SiteFooter, BackToTop) |
 | `components-sections`     | the page sections in `src/components/sections/` and their `entries/`, joining events to organisations, `Layout.astro`, `pages/`, adding a section                   |
 | `styling`                 | colour tokens, typography, content body styling, Tailwind v4 in `src/styles/global.css` and class strings                                                           |
-| `i18n-messages`           | adding or editing a UI string or message key in `messages/en.json`                                                                                                  |
-| `ascii-wireframes`        | any visible change: draw it and get it approved before building                                                                                                     |
-| `todo-review`             | the `## Todo` list in `README.md`, and every time plan mode is entered (`/todo-review`)                                                                             |
-| `branch-and-commit`       | cutting a branch off `develop`, writing a commit message, pushing, opening a PR                                                                                     |
 
-> When a domain skill contradicts a stale line here, the skill is the more
-> detailed source — but the General Rules always hold regardless of which skill
-> is loaded.
+> When a skill contradicts a stale line here, the skill is the more detailed
+> source, but the rules in this file always hold regardless of which skill is
+> loaded.
 
 > **Why versus how.** `design-brief` is the record of the design and why it is
-> so; the domain skills describe how the code does it today. A visible change
-> follows both, and updates the domain skill in the same PR.
+> so; `design-reference` covers the boards that draw it exactly; the domain
+> skills describe how the code does it today. A visible change follows all
+> three, and updates the domain skill in the same PR.
 
 ---
 
-## Tech Stack
+## Stack
 
 | Concern         | Choice                                                           |
 | --------------- | ---------------------------------------------------------------- |
 | Framework       | Astro 7, static output                                           |
 | Language        | TypeScript                                                       |
+| Runtime         | Node 22.18 or later, pinned in `.nvmrc`                          |
 | Content         | Markdown in Astro content collections, validated with Zod        |
 | UI copy         | Paraglide JS, English only, in `messages/en.json`                |
 | Styling         | Tailwind CSS v4 via `@tailwindcss/vite`                          |
 | Type            | Figtree, and Permanent Marker for the marker rule (Google Fonts) |
 | Icons           | HugeIcons Free (`@hugeicons/core-free-icons`), as static SVG     |
 | Dates           | date-fns                                                         |
-| Formatting      | Prettier (Astro, import-sort and Tailwind plugins)               |
+| Formatting      | Prettier (Astro, import-sort and Tailwind plugins), from lore    |
 | Linting         | ESLint 10 (TypeScript, Astro, Tailwind)                          |
-| Visual checks   | Playwright and pixelmatch `npm run compare`                      |
+| Visual checks   | Playwright and pixelmatch `npm run compare`, from lore           |
 | Package manager | npm                                                              |
 | Hosting         | GitHub Pages, `matthew.akinowittering.com`                       |
 
@@ -101,19 +152,20 @@ file is parsed against its schema, so a bad date, a missing field or a malformed
 URL fails the build, and lychee checks every link on the built page. Both run on
 every PR in `.github/workflows/ci.yml`, with lint and the type check.
 
-## Commands
+### Commands
 
-| Command               | Action                                |
-| --------------------- | ------------------------------------- |
-| `npm run dev`         | Local dev server at `localhost:4321`  |
-| `npm run build`       | Production build to `./dist/`         |
-| `npm run preview`     | Preview the build locally             |
-| `npm run lint`        | `prettier --check .` then `eslint .`  |
-| `npm run format`      | Format everything with Prettier       |
-| `npm run astro check` | Type check                            |
-| `npm run compare`     | Build, then diff against the mock-ups |
+| Command            | Action                                     |
+| ------------------ | ------------------------------------------ |
+| `npm run dev`      | Local dev server at `localhost:4321`       |
+| `npm run build`    | Production build to `./dist/`              |
+| `npm run preview`  | Preview the build locally                  |
+| `npm run lint`     | `prettier --check .` then `eslint .`       |
+| `npm run format`   | Format everything with Prettier            |
+| `npx astro check`  | Type check                                 |
+| `npm run compare`  | Build, then diff against the boards        |
+| `npm run favicons` | Regenerate the favicon files from the SVGs |
 
-## Deployment
+### Deployment
 
 `.github/workflows/build-and-deploy.yml` builds and deploys to GitHub Pages on
 every push to `main`. There is no staging environment: **pushing to** `main`
@@ -123,12 +175,10 @@ PR and is a required check on both `main` and `develop`. The domain's one home
 is `public/CNAME`; `site` in `astro.config.mjs` and `Host` in
 `public/robots.txt` must agree with it.
 
----
-
-## Data Model
+## Data model
 
 Everything on the page is driven by six content collections, defined with their
-Zod schemas in `src/content.config.ts` — the schema's one home. Field-by-field
+Zod schemas in `src/content.config.ts`, the schema's one home. Field-by-field
 detail lives in each collection's skill.
 
 | Collection        | Holds                                                        | Rendered by                                                 |
@@ -165,21 +215,17 @@ fails the build: the sections resolve each event through `getOrganisation()` in
 ### Derived, never stored
 
 These are computed at render time and must never be written into a content file:
-a provider's course count and latest course date, and the "N+ years of
-experience" figure.
-
-Every "years in product" figure counts from the one event marked
-`careerStart: true`, read through `getCareerStart()` in `src/lib/career.ts`. A
-career start date is never typed by hand, in a page, a blurb or a message; a
-blurb shows the figure with `<CareerLength />`.
+a provider's course count and latest course date, and the "N+ years" figure. How
+the years figure is derived, and its rules, are in
+`docs/features/years-in-product.md`.
 
 ---
 
-## General Rules
+## Rules
 
-> These are the always-on invariants. The worked examples behind each one live
-> in the matching skill — load it before doing the work, but never break a rule
-> here because a skill wasn't loaded.
+These hold everywhere, alongside lore's Code and Workflow below. The worked
+examples behind each live in the matching skill: load it before doing the work,
+but never break a rule here because a skill wasn't loaded.
 
 ### Content
 
@@ -196,7 +242,7 @@ blurb shows the figure with `<CareerLength />`.
   same commit** as the first file that uses it, and rendered by the component in
   that commit too. A field nothing renders is dead weight, not "for later"
 - Dates are **quoted ISO 8601 strings with an offset**:
-  `'2019-08-05T00:00:00+00:00'`. An ongoing role or course has **no** `dateTo` —
+  `'2019-08-05T00:00:00+00:00'`. An ongoing role or course has **no** `dateTo`,
   never a far-future date
 - After adding or renaming an event or organisation, **build and look for it on
   the page**
@@ -205,7 +251,7 @@ blurb shows the figure with `<CareerLength />`.
 
 ### Writing
 
-- **British English** throughout: organisation, prioritise, behaviour, programme
+- British English throughout, as lore's Code block says
 - **No em dashes** in site copy (anything under `src/content/`), use a comma or
   restructure the sentence. The en dash `–` in a date range
   (`Aug 2019 – Present`) is correct and stays
@@ -214,7 +260,7 @@ blurb shows the figure with `<CareerLength />`.
 - Never invent a metric, outcome or detail. Every number on the page is
   Matthew's
 
-### Code
+### Code, for this site
 
 - **Static only.** No SSR adapter, no API endpoints, no client-side `fetch`.
   What the page shows is decided at build time
@@ -235,9 +281,8 @@ blurb shows the figure with `<CareerLength />`.
   never a `../` chain. `src/paraglide/` is compiled by the Vite plugin and
   ignored by git; never edit it
 - Every collection entry is read through `getCollection` / `getEntry` and
-  rendered with `render()` — never read content files from disk directly
-- No `any`. Explicit `interface Props` on every component that takes props
-- No `console.log` in committed code
+  rendered with `render()`, never read from disk directly
+- An explicit `interface Props` on every component that takes props
 
 ### Styling and assets
 
@@ -247,11 +292,10 @@ blurb shows the figure with `<CareerLength />`.
   comment saying what it is for. Details in `styling`
 - **Type is Figtree.** Permanent Marker is for the marker rule in `design-brief`
   only: short accents, always real text, never body copy
-- Class order is Prettier's job. Run `npm run format`; never hand-sort classes
 - Images go through `astro:assets` `<Image>` with meaningful `alt` text. A
   collection's images sit in an `img/` folder beside its content files and are
   referenced relatively (`./img/youdemo.png`)
-- Every external link opens in a new tab with `rel="noopener"` — use
+- Every external link opens in a new tab with `rel="noopener"`: use
   `ExternalTextLink` or `Button external` rather than writing the attributes by
   hand
 - Icons come from Hugeicons Free, rendered as static inline SVG through
@@ -296,17 +340,67 @@ these rules and the code is a Bugs item in `README.md`'s Todo list.
 - **Zoom.** The viewport tag is `width=device-width, initial-scale=1` and never
   blocks zoom; layouts hold at 200% zoom and 320px wide
 
-### Planning, branching and committing
+### Workflow, for this site
 
-- A visible change is drawn as a wireframe and approved before it is built
-  (`ascii-wireframes`), following `design-brief`, and checked with
-  `npm run compare` against the reference in `docs/design/reference/`, the
-  visual source of truth
-- Planned work runs on its own branch off `develop` and reaches it by PR; never
-  commit or push to `main` directly. The how is in `branch-and-commit`
-- Before committing: `npm run format`, then `npm run lint`, then
-  `npm run build`, all three clean
+- A visible change follows `design-brief` as well as the wireframe and the
+  boards
+- The project's checks before committing, after format and lint, are
+  `npx astro check` and `npm run build`, with `npm run compare` for anything a
+  board draws
 - Before opening a PR with a visible change: a keyboard-only pass and a screen
   reader pass (VoiceOver or NVDA) over what changed. Automated checks such as
   axe are welcome, but raise them first: they are new tooling
-- Remember `main` is production. Nothing is "just a test push"
+
+---
+
+<!-- lore:core/code -->
+
+## Code
+
+- TypeScript, strict. No `any`: use `unknown` and narrow. Explicit return types
+  on exported functions.
+- A constant, type or function that already has a home **is imported from it**,
+  never retyped. A second copy is a divergence waiting for the next edit.
+- No `console.log` in committed code; `console.error` only for genuine,
+  otherwise-invisible failures.
+- A fire-and-forget promise (`void doThing()`) always carries a `.catch`.
+- All UI copy goes through Paraglide (`m.*`), errors included (`i18n-messages`).
+- **British English** in copy, docs and comments: organisation, prioritise,
+  behaviour.
+- Formatting, import order and class order are Prettier's job. A PostToolUse
+  hook runs `npm run format` after every edit; never hand-sort.
+
+<!-- /lore:core/code -->
+
+---
+
+<!-- lore:core/workflow -->
+
+## Workflow
+
+- **Plan against the current `develop`**: check `git status`, then
+  `git switch develop && git pull --ff-only` before exploring for a plan
+  (`todo-review` holds the plan's shape).
+- **Designed on Claude.ai, built in Claude Code**: a feature talked through and
+  drawn on Claude.ai reaches Claude Code as a pushed branch with a `HANDOFF.md`
+  plan, picked up from a kickoff prompt (`handoff`).
+- **Draw before building**: any change a user will see gets an ASCII wireframe
+  the user approves first (`ascii-wireframes`), unless an approved board in
+  `docs/design/reference/` already draws it.
+- **Match the boards**: anything with a board is checked with `npm run compare`
+  until every row reads 0 pixels, and the whole run exits 0 before handing over
+  (`design-reference`).
+- **One branch per plan**: `feature/…`, `bug/…` or `docs/…`, cut off `develop`
+  as the plan's first step. PRs target `develop`; `main` is production and only
+  moves in a release (`branch-and-commit`).
+- **Before committing**: `npm run format`, `npm run lint`, then the project's
+  check and test scripts and `npm run compare`, all clean.
+- **Hand over** by listing every file created or modified, and any assumption
+  the request didn't make explicit. Kaizen fixes in files you touched are
+  welcome: name them in the handover rather than slipping them in.
+- **Scripted edits must assert their target matched.** The format hook reformats
+  files, so a `sed` or `python` replace written against a remembered shape can
+  silently match nothing. Re-read the file, assert the old text is present, and
+  re-read the result.
+
+<!-- /lore:core/workflow -->

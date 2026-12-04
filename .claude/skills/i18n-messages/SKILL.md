@@ -3,105 +3,73 @@ name: i18n-messages
 description:
     Authoring Paraglide message keys in messages/en.json with copy whose length
     and register match the existing sibling strings. Use whenever adding or
-    editing a section title, subtitle, badge, nav label, button text, alt text,
-    page metadata or any other UI string, naming a message key, or tempted to
-    type English straight into a component.
+    editing a title, label, button text, alt text, error, page metadata or any
+    other UI string, naming a message key, or tempted to type English straight
+    into a component.
 ---
 
 # Paraglide messages
 
-Every UI string goes through Paraglide (the rule is in `CLAUDE.md`). The value
-here is **not** translation: the site ships English only (`locales: ["en"]` in
-`project.inlang/settings.json`), with no locale switcher and no second file. It
-is keeping copy out of the markup, in one place, editable without touching
-components.
-
-## Message or content?
-
-| It is…                                                | It goes in         |
-| ----------------------------------------------------- | ------------------ |
-| prose about Matthew's work: a role, a course, a blurb | `src/content/`     |
-| a label a component puts around that content          | `messages/en.json` |
-| a section title or pill, a nav or button label        | `messages/en.json` |
-| `alt` text for an image a component imports           | `messages/en.json` |
-| `alt` text for an image a content file references     | that file's `alt`  |
-| an `aria-label` for an icon, or an icon-only link     | `messages/en.json` |
-| `<title>` and meta description                        | `messages/en.json` |
-
-Which images and icons need text, and of which kind, is in `CLAUDE.md`,
-Accessibility.
-
-A section heading that comes from a blurb's `title` stays in the blurb; only
-sections without a blurb (Projects, Learning) take their title from a message. A
-section's pill is its `nav_` name. The marker lines (`hero_marker`,
-`projects_marker`, `learning_marker`, `contact_marker`) are messages too, even
-beside a blurb, so every sharpie accent has one home.
+Every UI string goes through Paraglide (the rule is in `CLAUDE.md`). Unless the
+project ships more than one locale, the value is **not** translation: it is
+keeping copy out of the markup, in one place, editable without touching
+components. If `project.md` sits beside this file, read it: it holds this
+project's prefix table, its compile command and anything that is content rather
+than a message.
 
 ## Key naming
 
-Keys are `snake_case`: `<domain>_<element>`. The domain is the section or
-primitive that shows the string. **Reuse an existing domain**; grep for the
-prefix before adding a key:
+Keys are `snake_case`: `<domain>_<element>`. The domain is the screen, feature
+or part that shows the string. **Reuse an existing domain**: grep for the prefix
+before adding a key, and add a new prefix to the table in `project.md` when you
+create one.
 
-| prefix                  | covers                                                                     |
-| ----------------------- | -------------------------------------------------------------------------- |
-| `site_`                 | the name, `<title>` pattern and meta description                           |
-| `og_`                   | the sharing card's `alt` text                                              |
-| `nav_`                  | the section names (`sections.ts`), the nav's label, menu and back to top   |
-| `social_`, `footer_`    | the social and email buttons' labels, the footer                           |
-| `hero_`                 | the hero's marker line, buttons, photo `alt` and sticker (two lines, `\n`) |
-| `projects_`, `career_`  | the Projects and Career sections                                           |
-| `learning_`, `contact_` | the Learning section and the contact panel                                 |
-| `content_`              | fallbacks shared by every section                                          |
-| `external_`             | the new-tab text inside `Button` and `ExternalTextLink`                    |
-| `date_`, `duration_`    | date ranges and lengths, used through `src/lib/utils.ts`                   |
-| `not_found_`            | the 404 page                                                               |
-
-The **suffix** declares the string's family, and the family sets its length.
+The **suffix** declares the string's family, and the family sets its length:
+`_title`, `_label`, `_hint`, `_error`, `_alt`, `_description`, and verb-first
+actions.
 
 ## The length rule
 
 Before writing a value, find its siblings, the keys sharing its suffix, and
-match their length and tone. Measured off the current `en.json`:
+match their length and tone:
 
-| family                                          | register                                     | example                             |
-| ----------------------------------------------- | -------------------------------------------- | ----------------------------------- |
-| `_title`                                        | a short heading, first person where it fits  | `"Trained as a builder"`            |
-| `nav_*`                                         | one to three words, the section's name       | `"How I work"`                      |
-| `_marker`                                       | a few words, lower case unless a question    | `"built after hours"`               |
-| action (`_see_*`, `_try_live`, `_get_in_touch`) | two to four words, verb first, sentence case | `"Try it live"`                     |
-| `_alt`                                          | what the image shows                         | `"Black and white photo of {name}"` |
-| `_description`                                  | one sentence, ends with a stop               | the 404 and meta descriptions       |
+| family         | register                                     |
+| -------------- | -------------------------------------------- |
+| `_title`       | a short heading                              |
+| `_label`       | one to three words                           |
+| `_hint`        | a tooltip: a noun phrase or short verb       |
+| `_placeholder` | a short prompt, may be a question            |
+| action         | two to four words, verb first, sentence case |
+| `_alt`         | what the image shows                         |
+| `_error`       | calm and plain: what happened, what to do    |
+| `_description` | one sentence, ends with a stop               |
 
-Stay within roughly half again of the siblings' length. A pill that runs to a
-phrase, or a marker line that becomes a sentence, breaks the layout the
-component was built around.
+Stay within roughly half again of the siblings' length. A label that runs to a
+phrase breaks the layout the component was built around, and a tooltip that runs
+to a sentence is wrong even if the English is fine. Where a key has an obvious
+partner (a read error and a save error, an empty state and its "nothing you can
+open" twin), write the pair from each other so they read as a set. Errors never
+show the machine's words: "Couldn't save, check the folder is still there",
+never "EIO: write failed".
 
 ## Parameters and plurals
 
-Interpolate with `{name}`, matching the surrounding keys:
-
-```json
-"site_title": "{title} - {site}",
-"footer_copyright": "© {year} {name}"
-```
-
-A parameter carries a value the code already has. It is **not** a way to build
-English in a component and pass it through: pass the parts and let the key own
-the words. Counted words use the plural form the `duration_*` keys show
-(`declarations`, `selectors`, `match` on `=one` and `=*`); copy one of them
-rather than writing `"{n} year(s)"`.
+Interpolate with `{name}`, matching the surrounding keys. A parameter carries a
+value the code already has. It is **not** a way to build English in a component
+and pass it through: pass the parts and let the key own the words. Counted words
+use Paraglide's plural `match` on `=one` and `=*`; copy an existing plural key
+rather than writing `"{n} item(s)"`.
 
 ## Workflow
 
 1. Grep `messages/en.json` for the domain prefix and the suffix family.
 2. Add the key beside its domain neighbours, matching the name pattern and
    length.
-3. Use it as `m.<key>()`, imported from `@paraglide/messages.js`. In a list of
-   links, store the function (`label: m.nav_career`) and call it where it is
-   rendered, as `src/lib/sections.ts` and `Nav.astro` do.
-4. `npm run dev` and `npm run build` recompile `src/paraglide/` through the Vite
-   plugin. For `npm run astro check` on a fresh checkout, compile first:
-   `npx paraglide-js compile --project ./project.inlang --outdir ./src/paraglide`
+3. Use it as `m.<key>()`. In a list, store the function (`label: m.nav_scores`)
+   and call it where it is rendered. Message functions return plain strings, so
+   they work outside components too (a canvas `fillText`, a document title).
+4. Recompile after adding keys. The Vite plugin does it in dev and build; for a
+   type check on a fresh checkout use the command in `project.md`, usually
+   `npx paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide`.
 5. **A key nothing references is deleted**, in the same commit as whatever
    stopped using it. Check with `grep -rn "m.<key>" src`.
