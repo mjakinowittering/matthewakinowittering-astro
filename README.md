@@ -87,6 +87,12 @@ there.
       after the design sync to see what remains, then either re-export the
       homepage boards from Claude design with the live copy or mask the copy on
       both sides.
+- [ ] Let `npm run compare -- --render-references` render boards outside the
+      manifest: it only reaches manifest boards, so `screens/og-image`,
+      `components/favicon` and `components/header-storyboard` got their `.png`s
+      from a one-off Playwright screenshot of each board's outer `<div>`.
+      `scripts/compare.ts` comes from lore, so the fix belongs there (a
+      `references` list of extra board names and sizes, say), then `lore pull`.
 
 #### Styling
 

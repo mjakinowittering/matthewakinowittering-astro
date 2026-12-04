@@ -17,9 +17,11 @@ files disagree, these files win.
 | `components/favicon`                | 1200×600 | not compared | Favicon and home-screen icon          |
 | `components/header-storyboard`      | 2254px   | not compared | The header and back to top on scroll  |
 
-Each board is a `.html`, with a `.png` of it where one has been rendered
-(`npm run compare -- --render-references <name>`). The three homepage boards
-are the same mark-up, drawn at three widths.
+Each board is a `.html`, with a `.png` of it rendered on this machine. The
+three homepage boards are the same mark-up, drawn at three widths.
+`npm run compare -- --render-references <name>` renders only boards in the
+manifest, so the last three were rendered by screenshotting each board's outer
+`<div>` at its size (README `## Todo`, Bugs).
 
 The first five are boards in `manifest.json`, compared by `npm run compare`
 section by section. Their sections are crop bands (`sectionsAsBands`): each
