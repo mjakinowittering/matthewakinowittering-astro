@@ -47,6 +47,10 @@ The build differs from the boards only here.
 - **Scroll progress bar**: the board draws it empty; the build tracks scroll.
   The manifest's `freeze` holds the build's bar empty too, so it never shows
   as a difference.
+- **Favicon**: `src/assets/favicon-64.svg` is the board's drawing moved 3.5
+  units, so it sits centred in its 64-unit square rather than top left.
+  `public/favicon.svg`, for a 16px tab, keeps whole-pixel edges, so it rounds
+  the board's proportions to the nearest pixel.
 - **Copy and course lists** come from `src/content/` and `messages/`, so their
   text and length may differ from the board. Match the layout, not the words.
   This is not masked, so it still shows as a difference, and `npm run compare`

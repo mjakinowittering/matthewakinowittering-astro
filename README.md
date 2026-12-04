@@ -120,9 +120,10 @@ there.
       `docs/design/reference/components/favicon.html`: the board draws a 54px
       card from 1.5 to 55.5 with its shadow 1.5 further on, and the "M" and
       swish placed for that; `src/assets/favicon-64.svg` re-centres it with a
-      51px card. Redraw it to the board, decide whether `public/favicon.svg` (a
-      separate 16-unit drawing made for a browser tab) follows, then run
-      `npm run favicons`.
+      51px card. Decided: the 64-unit drawing takes the board's shapes exactly,
+      moved 3.5 units so they sit centred in the square; `public/favicon.svg`
+      keeps whole-pixel edges but is redrawn to the board's proportions. Then
+      run `npm run favicons`.
 - [ ] Check `public/og.png` against
       `docs/design/reference/screens/og-image.html`: the board now sets "and
       builder." at 84px (the old board was 88px) and takes its colours from the
