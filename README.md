@@ -77,14 +77,38 @@ there.
 #### Tooling
 
 - [ ] Make `npm run compare` exit 0. Lore's compare fails on any pixel that
-      differs from a board's `.html`, and the homepage boards still differ by 2
-      to 17% per section, the 404 boards by under 1%. Most of it is the intended
-      differences it doesn't mask: the real photo, the derived years, and copy
-      and course lists from `src/content/`. The old `compare.mjs` reported the
-      same differences but never failed. Masking needs `data-compare-mask` on
-      the board side too, and the boards are kept as exported, so the likely fix
-      is re-exporting the homepage boards from Claude design with the live copy
-      and photo. The 404 boards' small difference is still to be traced.
+      differs from a board's `.html`, and the homepage boards still differed by
+      2 to 17% per section at the last run. Part of it is copy and course lists
+      from `src/content/`, which the boards froze; part may be the body line
+      height (the item below). The photo and years are no longer differences:
+      the boards now show the real photo and "16+ years". The YouDemo screenshot
+      in `src/content/projects/img/` is not the same file as the board's
+      `docs/design/reference/img/youdemo.png`; decide which is current. Re-run
+      after the design sync to see what remains, then either re-export the
+      homepage boards from Claude design with the live copy or mask the copy on
+      both sides.
+
+#### Styling
+
+- [ ] Set the body line height to 1.5: `Layout.astro` puts `leading-[1.6]` on
+      `<body>`, but the `body` style in `docs/design/tokens.json` and every
+      board's `.site` use 1.5. Update the body row in `styling` with it, and
+      check Notes and snippets, which `styling` says already sets 1.5 on its
+      own.
+
+#### Brand
+
+- [ ] Redraw the favicon to match
+      `docs/design/reference/components/favicon.html`: the board draws a 54px
+      card from 1.5 to 55.5 with its shadow 1.5 further on, and the "M" and
+      swish placed for that; `src/assets/favicon-64.svg` re-centres it with a
+      51px card. Redraw it to the board, decide whether `public/favicon.svg` (a
+      separate 16-unit drawing made for a browser tab) follows, then run
+      `npm run favicons`.
+- [ ] Check `public/og.png` against
+      `docs/design/reference/screens/og-image.html`: the board now sets "and
+      builder." at 84px (the old board was 88px) and takes its colours from the
+      tokens. Redraw the image if they differ.
 
 ### Features
 
@@ -100,7 +124,7 @@ there.
 - [ ] Redraw `public/og.png` when the years in product reach 17, in January
       2027: the sharing card bakes "16+ years in product" into the image, so it
       cannot derive the figure from `careerStart` as the page does. Its source
-      is `docs/design/reference/og-image.html`.
+      is `docs/design/reference/screens/og-image.html`.
 
 #### Redesign
 
