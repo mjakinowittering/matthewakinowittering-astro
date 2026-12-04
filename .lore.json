@@ -1,7 +1,7 @@
 {
     "repo": "https://github.com/mjakinowittering/lore",
     "layers": ["core", "astro"],
-    "commit": "7159304af3cff2be6a29c4a9cf432a91a175b2b7",
+    "commit": "033e46eae534ff1f6688ae747e7e4bfa6c7552de",
     "seeded": [
         "CLAUDE.md",
         "docs/design/README.md",
