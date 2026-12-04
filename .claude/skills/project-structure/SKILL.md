@@ -13,10 +13,13 @@ description:
 
 ```
 ├── CLAUDE.md                      always-on rules
-├── .claude/skills/                project skills, one folder each
+├── .lore.json                     what lore manages here, and the commit last pulled
+├── .nvmrc                         the Node version (22.18), read by both workflows
+├── .claude/skills/                skills, one folder each; lore's carry a project.md
 ├── .github/workflows/build-and-deploy.yml build + deploy to GitHub Pages on push to main
 ├── astro.config.mjs               the mdx integration, Tailwind and Paraglide Vite plugins, site
-├── docs/design/reference/         the approved mock-ups: the visual source of truth
+├── docs/design/reference/         the approved boards and manifest.json: the visual source of truth
+├── docs/features/                 one doc per feature, indexed in its README.md
 ├── messages/en.json               every UI string, read as m.<key>()
 ├── project.inlang/                Paraglide settings (English only), plugin loaded from node_modules
 ├── public/
@@ -25,7 +28,7 @@ description:
 │   ├── favicon.ico, favicon-32.png, apple-touch-icon.png  generated: npm run favicons
 │   ├── og.png                     the 1200 by 630 sharing card
 │   └── robots.txt
-├── scripts/compare.mjs           npm run compare: the build against the reference
+├── scripts/compare.ts            npm run compare: the build against the boards (from lore)
 ├── scripts/build-favicons.mjs    npm run favicons: the icon files from the two drawings
 └── src/
     ├── assets/                    images imported by components (the hero photo), and
