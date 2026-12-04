@@ -14,6 +14,9 @@
 //   <name>-diff.png   the pixelmatch diff on its own
 // and the same three for each section, cropped from both by the section's own
 // box, so a shift in one section doesn't show as a diff in every one below it.
+// With `sectionsAsBands`, a section is instead a full-width band from its top to
+// where the next one starts, the last to the end, so gaps between sections and
+// a footer after the last are compared too.
 //
 // [data-compare-mask], <video> and <canvas> are painted magenta on both sides
 // before diffing, so live media never counts but its size and place do.
@@ -66,6 +69,8 @@ interface Manifest {
     site?: Part;
     storybook?: Part;
     freeze?: string;
+    // Crop each section as a full-width band down to where the next begins
+    sectionsAsBands?: boolean;
     boards: Board[];
 }
 
@@ -262,32 +267,68 @@ async function capture(
             pair[side]
         ])
     );
-    const boxes = await page.evaluate((selectors: Record<string, string>) => {
-        const root = document.querySelector('[data-compare="root"]');
-        const scope = root ?? document;
-        const origin = root
-            ? root.getBoundingClientRect()
-            : { left: -scrollX, top: -scrollY };
-        const rel = (node: Element): Box => {
-            const box = node.getBoundingClientRect();
-            return {
-                x: Math.round(box.left - origin.left),
-                y: Math.round(box.top - origin.top),
-                w: Math.round(box.width),
-                h: Math.round(box.height)
+    const boxes = await page.evaluate(
+        ({
+            selectors,
+            bands
+        }: {
+            selectors: Record<string, string>;
+            bands: boolean;
+        }) => {
+            const root = document.querySelector('[data-compare="root"]');
+            const scope = root ?? document;
+            const origin = root
+                ? root.getBoundingClientRect()
+                : { left: -scrollX, top: -scrollY };
+            const rel = (node: Element): Box => {
+                const box = node.getBoundingClientRect();
+                return {
+                    x: Math.round(box.left - origin.left),
+                    y: Math.round(box.top - origin.top),
+                    w: Math.round(box.width),
+                    h: Math.round(box.height)
+                };
             };
-        };
-        const masks = [
-            ...scope.querySelectorAll('[data-compare-mask], video, canvas')
-        ].map(rel);
-        const sections = Object.fromEntries(
-            Object.entries(selectors).map(([name, selector]) => {
-                const node = scope.querySelector(selector);
-                return [name, node ? rel(node) : null];
-            })
-        );
-        return { masks, sections };
-    }, selectors);
+            const masks = [
+                ...scope.querySelectorAll('[data-compare-mask], video, canvas')
+            ].map(rel);
+            const found = Object.entries(selectors).map(
+                ([name, selector]) =>
+                    [name, scope.querySelector(selector)] as const
+            );
+            // As a band: from below the section's top border (one page draws the
+            // rule between two sections as the lower one's top border, the other
+            // as the upper one's bottom border) to where the next section starts,
+            // or the end of what's captured, never shorter than its own box
+            const top = (node: Element): number =>
+                rel(node).y +
+                Math.round(parseFloat(getComputedStyle(node).borderTopWidth));
+            const width = root
+                ? rel(root).w
+                : document.documentElement.scrollWidth;
+            const height = root
+                ? rel(root).h
+                : document.documentElement.scrollHeight;
+            const sections = Object.fromEntries(
+                found.map(([name, node], i) => {
+                    if (!node) return [name, null];
+                    const box = rel(node);
+                    if (!bands) return [name, box];
+                    const next = found[i + 1]?.[1];
+                    const end = Math.max(
+                        box.y + box.h,
+                        next ? top(next) : height
+                    );
+                    return [
+                        name,
+                        { x: 0, y: top(node), w: width, h: end - top(node) }
+                    ];
+                })
+            );
+            return { masks, sections };
+        },
+        { selectors, bands: manifest.sectionsAsBands === true }
+    );
     await page.close();
     return { png: PNG.sync.read(shot), ...boxes };
 }
