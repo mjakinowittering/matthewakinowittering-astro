@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Header below 900px, scroll storyboard</title>
+<style>
+/* Fonts, from reference/fonts/ */
+@font-face{font-family:Figtree;font-style:normal;font-weight:400;font-display:block;src:url(../fonts/figtree-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-style:normal;font-weight:500;font-display:block;src:url(../fonts/figtree-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-style:normal;font-weight:600;font-display:block;src:url(../fonts/figtree-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-style:normal;font-weight:700;font-display:block;src:url(../fonts/figtree-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-style:normal;font-weight:800;font-display:block;src:url(../fonts/figtree-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Permanent Marker';font-style:normal;font-weight:400;font-display:block;src:url(../fonts/permanent-marker-latin-400-normal.woff2) format('woff2')}
+
+/* tokens.css: the design system's tokens (docs/design/tokens.json) */
+/* Matthew Akino-Wittering: the design system's tokens (ds/matthewakinowittering/tokens.json) as CSS custom properties */
+:root {
+  --base: #f8f5ef;
+  --sand: #f7f0e3;
+  --card: #fdfbf7;
+  --ink: #17151f;
+  --muted: #46434f;
+  --rule: #e7e3dc;
+  --hairline: #d9d6e0;
+  --accent: #f07a2e;
+  --ic-yellow: #fbeaa5;
+  --ic-blue: #dce6f2;
+  --ic-green: #d8ecd5;
+  --ic-pink: #f7d8e0;
+  --ic-teal: #d7ebe7;
+  --ic-apricot: #fce3d0;
+  --shadow-offset: 0 4px 0 #17151f;
+  --shadow-offset-sm: 0 3px 0 #17151f;
+  --shadow-offset-press: 0 2px 0 #17151f;
+  --shadow-panel: 8px 8px 0 #17151f;
+  --gutter: 24px;
+  --section-y: 96px;
+  --section-y-phone: 64px;
+  --header-height: 77.5px;
+  --stack: 22px;
+  --grid-gap: 28px;
+  --tile-gap: 16px;
+  --control-gap: 14px;
+  --radius-card: 16px;
+  --radius-tile: 14px;
+  --radius-panel: 20px;
+  --radius-button: 10px;
+  --radius-pill: 9999px;
+  --stroke-outline: 1.5px;
+  --stroke-focus: 2px;
+  --underline: 2.5px;
+  --underline-hover: 4px;
+  --container-page: 1168px;
+  --column-career: 760px;
+  --panel-contact: 720px;
+  --column-404: 688px;
+  --breakpoint-nav: 900px;
+  --breakpoint-sm: 640px;
+  --photo: 280px;
+  --target: 44px;
+  --font-sans: Figtree, ui-sans-serif, system-ui, sans-serif;
+  --font-marker: "Permanent Marker", cursive;
+}
+
+/* bundle.css: the design system's components */
+/* Static renditions of the site's Astro components, for the previews.
+   Every value is a token from tokens.css; nothing here re-declares one. */
+.mw, .mw * { box-sizing: border-box; }
+.mw { font-family: var(--font-sans); color: var(--ink); background: var(--base); font-size: 16px; line-height: 1.5; padding: 24px; }
+.mw-sand { background: var(--sand); }
+.mw-row { display: flex; flex-wrap: wrap; gap: var(--control-gap); align-items: center; }
+.mw-col { display: flex; flex-direction: column; gap: 14px; }
+.mw-ic { width: 18px; height: 18px; flex: none; }
+
+/* Button: an outlined card on a hard ink edge */
+.mw-btn { display: inline-flex; align-items: center; gap: 8px; min-height: var(--target); padding: 0 18px; border: var(--stroke-outline) solid var(--ink); border-radius: var(--radius-button); box-shadow: var(--shadow-offset); color: var(--ink); font: 600 15px/1.5 var(--font-sans); text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.mw-btn--primary { background: var(--accent); }
+.mw-btn--ghost { background: var(--card); }
+.mw-btn--lg { min-height: 50px; padding: 0 22px; font-size: 16px; font-weight: 700; }
+.mw-btn:hover, .mw-btn.is-pressed { transform: translateY(2px); box-shadow: var(--shadow-offset-press); }
+.mw-square { display: inline-flex; align-items: center; justify-content: center; width: var(--target); height: var(--target); border: var(--stroke-outline) solid var(--ink); border-radius: var(--radius-button); background: var(--card); box-shadow: var(--shadow-offset-sm); color: var(--ink); }
+.mw-square .mw-ic { width: 20px; height: 20px; }
+:focus-visible, .is-focus { outline: var(--stroke-focus) solid var(--ink); outline-offset: 2px; }
+
+/* Content link: ink text, tangerine underline that thickens */
+.mw-link { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: var(--underline); text-underline-offset: 4px; }
+.mw-link:hover, .mw-link.is-hover { text-decoration-thickness: var(--underline-hover); }
+.mw-link--arrow { display: inline-flex; align-items: center; gap: 3px; font-size: 13.5px; }
+.mw-link--arrow .mw-ic { width: 14px; height: 14px; }
+
+/* Pill: a label above a section heading, or a link */
+.mw-pill { display: inline-flex; align-items: center; border: var(--stroke-outline) solid var(--ink); border-radius: var(--radius-pill); color: var(--ink); font-weight: 700; }
+.mw-pill--label { padding: 4px 12px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.mw-pill--link { min-height: 36px; padding: 0 14px; font-size: 14px; text-decoration: none; }
+.mw-pill--link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.t-yellow { background: var(--ic-yellow); } .t-blue { background: var(--ic-blue); } .t-green { background: var(--ic-green); } .t-pink { background: var(--ic-pink); } .t-teal { background: var(--ic-teal); }
+.mw-tag { display: inline-block; border: var(--stroke-outline) solid var(--ink); border-radius: var(--radius-pill); background: var(--base); padding: 3px 10px; font-size: 12.5px; font-weight: 600; }
+
+/* Card: the raised surface */
+.mw-card { border: var(--stroke-outline) solid var(--ink); background: var(--card); border-radius: var(--radius-card); }
+.mw-card--tile { border-radius: var(--radius-tile); }
+.mw-card--panel { border-radius: var(--radius-panel); }
+.mw-card--shadow { box-shadow: var(--shadow-panel); }
+
+/* Section head */
+.mw-head { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.mw-h2 { margin: 0; font-size: 40px; line-height: 1.15; font-weight: 800; letter-spacing: -.03em; }
+
+/* Marker */
+.mw-marker { font-family: var(--font-marker); font-weight: 400; }
+.mw-swish { position: relative; display: inline-block; white-space: nowrap; }
+.mw-swish svg { position: absolute; left: 0; bottom: -10px; width: 100%; height: 16px; }
+
+/* Stat card */
+.mw-stat { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; flex: 1 1 220px; }
+.mw-stat-n { font-family: var(--font-marker); font-size: 44px; line-height: 1.1; }
+.mw-stat-c { color: var(--muted); font-size: 14px; }
+
+/* Meta and body */
+.mw-meta { margin: 0; color: var(--muted); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.mw-body { margin: 0; color: var(--muted); }
+.mw-muted { color: var(--muted); }
+.mw-rule { border-top: var(--stroke-outline) solid var(--ink); }
+
+/* This board */
+body{margin:0}
+.frame{position:relative;width:390px;height:844px;flex:none;overflow:hidden;border:var(--stroke-outline) solid var(--ink);border-radius:32px;background:var(--base);box-shadow:var(--shadow-panel)}
+.page{position:absolute;left:0;width:390px;height:8525px;display:block}
+.bar{position:absolute;left:0;right:0;top:0;height:4px;background:var(--rule);z-index:3}
+.bar span{display:block;height:4px;background:var(--accent)}
+.hdr{position:absolute;left:0;right:0;top:4px;z-index:2;background:var(--base);border-bottom:var(--stroke-outline) solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
+.brand{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.totop{position:absolute;right:20px;bottom:24px;z-index:4;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border:var(--stroke-outline) solid var(--ink);border-radius:var(--radius-pill);background:var(--card);box-shadow:var(--shadow-offset-sm);color:var(--ink)}
+.step{display:flex;align-items:center;gap:10px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:var(--stroke-outline) solid var(--ink);border-radius:var(--radius-pill);background:var(--ic-yellow);font-weight:800;font-size:14px}
+.cap{margin:0;font-size:15px;line-height:1.55;color:var(--muted);max-width:390px}
+.rules{margin:16px 0 0;padding-left:20px;font-size:15px;line-height:1.55;color:var(--muted)}
+.rules li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<div style="width:2254px;height:1480px;box-sizing:border-box;padding:40px;background:var(--base);color:var(--ink);font-family:var(--font-sans);display:flex;flex-direction:column;gap:48px">
+
+<div style="display:flex;gap:56px;align-items:flex-start">
+
+<div style="display:flex;flex-direction:column;gap:18px">
+<div class="step"><span class="num">1</span><span style="font-size:18px;font-weight:800">At the top</span></div>
+<div class="frame">
+<img class="page" src="../img/header-storyboard-page.jpg" alt="The homepage at the top, on a phone" style="top:0">
+<div class="bar" aria-hidden="true"><span style="width:0"></span></div>
+<div class="hdr"><span class="brand">Matthew Akino-Wittering</span><span class="mw-square"><svg class="mw-ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" style="width:22px;height:22px"><path d="M4 5L20 5" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M4 12L20 12" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M4 19L20 19" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></svg></span></div>
+</div>
+<p class="cap">The full header: your name, the menu button, and the progress bar along its top edge, still empty. No back to top yet.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:18px">
+<div class="step"><span class="num">2</span><span style="font-size:18px;font-weight:800">Scrolling down ↓</span></div>
+<div class="frame">
+<img class="page" src="../img/header-storyboard-page.jpg" alt="The homepage scrolled into Projects, header hidden" style="top:-900px">
+<div class="bar" aria-hidden="true"><span style="width:11.7%"></span></div>
+</div>
+<p class="cap">After about 10px of downward movement the header slides up out of view. Only the 4px progress bar stays pinned, so the page gets almost the whole screen.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:18px">
+<div class="step"><span class="num">3</span><span style="font-size:18px;font-weight:800">Further down ↓</span></div>
+<div class="frame">
+<img class="page" src="../img/header-storyboard-page.jpg" alt="The homepage scrolled into How I work, back to top showing" style="top:-2900px">
+<div class="bar" aria-hidden="true"><span style="width:37.8%"></span></div>
+<span class="totop" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" style="width:24px;height:24px"><path d="M17.9998 15C17.9998 15 13.5809 9.00001 11.9998 9C10.4187 8.99999 5.99985 15 5.99985 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span>
+</div>
+<p class="cap">More than one screen down, the round back-to-top button fades in, bottom right. Tapping it glides to the top and moves focus there.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:18px">
+<div class="step"><span class="num">4</span><span style="font-size:18px;font-weight:800">Scrolling up ↑</span></div>
+<div class="frame">
+<img class="page" src="../img/header-storyboard-page.jpg" alt="The homepage scrolling back up, header returned" style="top:-2700px">
+<div class="bar" aria-hidden="true"><span style="width:35.2%"></span></div>
+<div class="hdr"><span class="brand">Matthew Akino-Wittering</span><span class="mw-square"><svg class="mw-ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" style="width:22px;height:22px"><path d="M4 5L20 5" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M4 12L20 12" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M4 19L20 19" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></svg></span></div>
+<span class="totop" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" style="width:24px;height:24px"><path d="M17.9998 15C17.9998 15 13.5809 9.00001 11.9998 9C10.4187 8.99999 5.99985 15 5.99985 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span>
+</div>
+<p class="cap">Any upward scroll of about 10px slides the full header back in under the bar, so the menu is always one small flick away.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:18px">
+<div class="step"><span class="num">5</span><span style="font-size:18px;font-weight:800">Menu open</span></div>
+<div class="frame">
+<img class="page" src="../img/header-storyboard-page.jpg" alt="The homepage with the menu open" style="top:-2700px">
+<div class="bar" aria-hidden="true"><span style="width:35.2%"></span></div>
+<div class="hdr"><span class="brand">Matthew Akino-Wittering</span><span class="mw-square"><svg class="mw-ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" style="width:22px;height:22px"><path d="M19 5L5 19M5 5L19 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></div>
+<nav aria-label="Sections" style="position:absolute;left:0;right:0;top:77.5px;z-index:2;background:var(--base);border-bottom:var(--stroke-outline) solid var(--ink);padding:8px 24px;font-size:16px;font-weight:600">
+<span style="display:block;padding:12px 0">Projects</span>
+<span style="display:block;padding:12px 0">How I work</span>
+<span style="display:block;padding:12px 0">Career</span>
+<span style="display:block;padding:12px 0">Learning</span>
+<span style="display:block;padding:12px 0">LinkedIn</span>
+<span style="display:block;padding:12px 0">GitHub</span>
+</nav>
+</div>
+<p class="cap">The menu button opens the sections, plus LinkedIn and GitHub, which move into the menu below 640px. While it is open the header never hides; a link, Escape or a tap outside closes it.</p>
+</div>
+
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px">
+<div class="mw-card" style="padding:24px 26px">
+<span class="mw-pill mw-pill--label t-blue">Where it applies</span>
+<ul class="rules">
+<li>Below 900px, wherever the menu button shows: phones and portrait tablets. Landscape tablets and desktops keep the always-visible header.</li>
+<li>The header always shows near the very top of the page.</li>
+<li>Back to top shows after one screen and hides within half a screen of the top, never flickering at the line.</li>
+</ul>
+</div>
+<div class="mw-card" style="padding:24px 26px">
+<span class="mw-pill mw-pill--label t-green">Every device</span>
+<ul class="rules">
+<li>Every "#" link in the header, and "See what I've built", glides to its section.</li>
+<li>A section lands just below what is showing at the top: the bar alone when the jump goes down, the full header when it goes up.</li>
+<li>Back to top is a real link to the page's start, so it works with no script.</li>
+</ul>
+</div>
+<div class="mw-card" style="padding:24px 26px">
+<span class="mw-pill mw-pill--label t-pink">Accessibility</span>
+<ul class="rules">
+<li>Focus anywhere in the header reveals it, so a keyboard user never lands on something hidden.</li>
+<li>With reduced motion turned on, scrolling jumps instead of gliding, and the header and button appear without sliding or fading.</li>
+<li>Back to top is labelled "Back to top"; the bar is decorative and hidden from screen readers.</li>
+</ul>
+</div>
+</div>
+
+</div>
+</body>
+</html>

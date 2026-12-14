@@ -173,7 +173,8 @@ measured contrast. The roles:
 - Scale at desktop: hero `<h1>` 58px, section `<h2>` 40px, the How I work
   statement 36px, card `<h3>` 24 to 28px, row `<h3>` 19 to 22px, lead body 18.5
   to 19px, body 16px, meta 12.5px in uppercase. Headings step down at phone
-  width (40px, 30px, 26px). The exact values are in **`styling`**.
+  width (40px, 30px, 26px). The exact values are in `docs/design/tokens.json`,
+  and how the code sets them in **`styling`**.
 
 ### The marker rule: human moments and building
 
@@ -264,19 +265,20 @@ tablet differences are noted per section.
   too, and the menu carries LinkedIn and GitHub. Navigation must work on a
   phone.
 - **Below 900px the header collapses as you read**, as
-  `docs/design/reference/mobile-scroll.png` draws it: scrolling down slides it
-  up out of view, leaving only the progress bar pinned to the top; any upward
-  scroll slides it back. It ignores movement under about 10px, always shows near
-  the top, never hides while the menu is open, and slides back whenever
-  something in it takes focus. On a small screen the header costs a lot of the
-  page; at 900px and wider, where the links sit inline, it stays as it is,
-  always visible. Without JavaScript it simply stays sticky.
-- **Back to top**, below 900px only: a round 52px card-white button with an ink
-  outline and the header buttons' `0 3px 0` edge, an up caret inside, 20px from
-  the right and 24px from the bottom (plus the safe area). It fades in once the
-  page is more than a screen down and out within half a screen of the top. It
-  returns to the very top and puts focus on the page's start, so a keyboard or
-  screen reader user begins again from there. Without JavaScript it never shows.
+  `docs/design/reference/components/header-storyboard.html` draws it: scrolling
+  down slides it up out of view, leaving only the progress bar pinned to the
+  top; any upward scroll slides it back. It ignores movement under about 10px,
+  always shows near the top, never hides while the menu is open, and slides back
+  whenever something in it takes focus. On a small screen the header costs a lot
+  of the page; at 900px and wider, where the links sit inline, it stays as it
+  is, always visible. Without JavaScript it simply stays sticky.
+- **Back to top**, below 900px only: a link drawn as a round 52px card-white
+  button with an ink outline and the header buttons' `0 3px 0` edge, an up caret
+  inside, 20px from the right and 24px from the bottom (plus the safe area). It
+  fades in once the page is more than a screen down and out within half a screen
+  of the top. It returns to the very top and puts focus on the page's start, so
+  a keyboard or screen reader user begins again from there. Without JavaScript
+  it never shows.
 - **In-page links glide** to their section at every width, and land just below
   whatever is showing at the top: the header, or on a phone the bar alone when
   the jump goes down. With reduced motion, jumps are instant and nothing slides
@@ -392,8 +394,8 @@ header without its progress bar, then a centred 640px column with a large "404"
 page you're looking for doesn't exist or has moved."), a larger primary "Back to
 the homepage" button, then "Or try one of these:" and the five sections as
 sentence-case pill links in their index-card colours (Projects, How I work,
-Career, Learning, Say hello). The footer sits under a hairline. No illustration,
-no doodles and no marker font.
+Career, Learning, Say hello). The footer sits under a `rule` edge. No
+illustration, no doodles and no marker font.
 
 ## Content and copy
 

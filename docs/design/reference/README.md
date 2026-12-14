@@ -1,53 +1,57 @@
 # Design reference
 
-The approved boards, exported from Claude design. **These are the source of
-truth for how the site looks.** Where these files and the code disagree, the
-code is wrong, unless the difference is listed under Intended differences.
-Where `design-brief` and these files disagree, these files win.
+The approved boards, exported from the "Matthew Akino-Wittering Website" canvas
+in Claude design. **These are the source of truth for how the site looks.**
+Where these files and the code disagree, the code is wrong, unless the
+difference is listed under Intended differences. Where `design-brief` and these
+files disagree, these files win.
 
-| Board                        | Size     | Renders from | What it is                        |
-| ---------------------------- | -------- | ------------ | --------------------------------- |
-| `home-phone.png` / `.html`   | 390px    | `/`          | Homepage, phone                   |
-| `home-tablet.png` / `.html`  | 1024px   | `/`          | Homepage, tablet and small laptop |
-| `home-desktop.png` / `.html` | 1280px   | `/`          | Homepage, desktop                 |
-| `404-phone.png` / `.html`    | 390px    | `/404`       | 404 page, phone                   |
-| `404-desktop.png` / `.html`  | 1280px   | `/404`       | 404 page, desktop                 |
-| `og-image.png` / `.html`     | 1200×630 | not compared | Open Graph image                  |
-| `mobile-scroll.png`          | 390px    | not compared | Header and back to top on scroll  |
+| Board                               | Size     | Renders from | What it is                            |
+| ----------------------------------- | -------- | ------------ | ------------------------------------- |
+| `screens/home-phone`                | 390px    | `/`          | Homepage, phone                       |
+| `screens/home-tablet`               | 1024px   | `/`          | Homepage, tablet and small laptop     |
+| `screens/home-desktop`              | 1280px   | `/`          | Homepage, desktop                     |
+| `screens/404-phone`                 | 390px    | `/404`       | 404 page, phone                       |
+| `screens/404-desktop`               | 1280px   | `/404`       | 404 page, desktop                     |
+| `screens/og-image`                  | 1200×630 | not compared | Open Graph image, `public/og.png`     |
+| `components/favicon`                | 1200×600 | not compared | Favicon and home-screen icon          |
+| `components/header-storyboard`      | 2254px   | not compared | The header and back to top on scroll  |
+
+Each board is a `.html`, with a `.png` of it rendered on this machine. The
+three homepage boards are the same mark-up, drawn at three widths.
+`npm run compare -- --render-references <name>` renders only boards in the
+manifest, so the last three were rendered by screenshotting each board's outer
+`<div>` at its size (README `## Todo`, Bugs).
 
 The first five are boards in `manifest.json`, compared by `npm run compare`
 section by section. Their sections are crop bands (`sectionsAsBands`): each
 runs from its top to the next one's, so the gaps between sections and the
 footer are compared too.
 
-`og-image` is not in the manifest: the build has no page that renders it. The
-sharing card is the static `public/og.png`, redrawn from this board by hand.
+The other three aren't in the manifest, because no page of the build renders
+them. `og-image` is the static `public/og.png`, redrawn from this board by hand.
+`favicon` draws `public/favicon.svg` and the icons `npm run favicons` makes from
+it. `header-storyboard` is a behaviour board: five phone frames of the header
+and back to top as you scroll, with the rules beneath them.
 
-`mobile-scroll.png` is a behaviour board: four phone frames of the header as
-you scroll, with the rules beneath them. It has no `.html` and no manifest
-entry.
-
-The `.html` files are the rendered mark-up of the boards. The homepage boards
-keep the design system's classes (`mw-card`, `mw-tag`, `mw-link--arrow`) and
-tokens in a `<style>` block; the 404 boards have every style inline. Read them
-for exact sizes, spacing, colours, borders, radii and shadows rather than
-measuring the images.
+Every board is standalone: the design system's tokens and component styles are
+inlined in a `<style>` block, keeping its classes (`mw-card`, `mw-pill`,
+`mw-btn`), and the fonts and images it loads sit beside it in `fonts/` and
+`img/`. Nothing loads from the network. Read them for exact sizes, spacing,
+colours, borders, radii and shadows rather than measuring the images.
 
 ## Intended differences
 
 The build differs from the boards only here.
 
-- **Scroll progress bar**: the board freezes it at 35%; the build tracks scroll.
-  The manifest's `freeze` holds the build's bar at 35% too.
-- **Download CV**: hidden until a CV exists.
-- **Photo**: the board shows a dashed placeholder. The build shows Matthew's
-  real photo in the same circular frame, with the same outline and offset
-  shadow.
-- **Years**: the board types "Sixteen years". The build derives the figure
-  ("16+ years") as plain text, styled like the rest of the paragraph.
+- **Scroll progress bar**: the board draws it empty; the build tracks scroll.
+  The manifest's `freeze` holds the build's bar empty too, so it never shows
+  as a difference.
+- **Favicon**: `src/assets/favicon-64.svg` is the board's drawing moved 3.5
+  units, so it sits centred in its 64-unit square rather than top left.
+  `public/favicon.svg`, for a 16px tab, keeps whole-pixel edges, so it rounds
+  the board's proportions to the nearest pixel.
 - **Copy and course lists** come from `src/content/` and `messages/`, so their
   text and length may differ from the board. Match the layout, not the words.
-
-Only the progress bar is frozen. The photo, the years and the copy are not
-masked, so they still show as differences and `npm run compare` does not exit 0
-on the homepage boards (README `## Todo`, Bugs).
+  This is not masked, so it still shows as a difference, and `npm run compare`
+  does not exit 0 on the homepage boards (README `## Todo`, Bugs).

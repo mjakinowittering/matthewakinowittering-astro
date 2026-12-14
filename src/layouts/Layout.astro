@@ -33,7 +33,7 @@ const title = titleText(metaData.title);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
 // The 1200 by 630 sharing card, public/og.png, drawn as
-// docs/design/reference/og-image.html
+// docs/design/reference/screens/og-image.html
 const ogImage = new URL('/og.png', Astro.site).href;
 
 const ogImageAlt = m.og_image_alt({ name: site });
@@ -78,7 +78,7 @@ const ogImageAlt = m.og_image_alt({ name: site });
             rel="stylesheet"
         />
     </head>
-    <body class="bg-base text-ink flex min-h-dvh flex-col font-sans text-[16px] leading-[1.6]">
+    <body class="bg-base text-ink flex min-h-dvh flex-col font-sans text-[16px] leading-normal">
         <a
             href="#main"
             class="bg-accent text-ink border-ink rounded-button sr-only border-[1.5px] text-sm font-bold no-underline focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-30 focus:px-5 focus:py-3"

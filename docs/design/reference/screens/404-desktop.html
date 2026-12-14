@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found, desktop</title>
+<style>
+/* Fonts, from reference/fonts/ */
+@font-face{font-family:Figtree;font-style:normal;font-weight:400;font-display:block;src:url(../fonts/figtree-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-style:normal;font-weight:500;font-display:block;src:url(../fonts/figtree-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-style:normal;font-weight:600;font-display:block;src:url(../fonts/figtree-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-style:normal;font-weight:700;font-display:block;src:url(../fonts/figtree-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-style:normal;font-weight:800;font-display:block;src:url(../fonts/figtree-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Permanent Marker';font-style:normal;font-weight:400;font-display:block;src:url(../fonts/permanent-marker-latin-400-normal.woff2) format('woff2')}
+
+/* tokens.css: the design system's tokens (docs/design/tokens.json) */
+/* Matthew Akino-Wittering: the design system's tokens (ds/matthewakinowittering/tokens.json) as CSS custom properties */
+:root {
+  --base: #f8f5ef;
+  --sand: #f7f0e3;
+  --card: #fdfbf7;
+  --ink: #17151f;
+  --muted: #46434f;
+  --rule: #e7e3dc;
+  --hairline: #d9d6e0;
+  --accent: #f07a2e;
+  --ic-yellow: #fbeaa5;
+  --ic-blue: #dce6f2;
+  --ic-green: #d8ecd5;
+  --ic-pink: #f7d8e0;
+  --ic-teal: #d7ebe7;
+  --ic-apricot: #fce3d0;
+  --shadow-offset: 0 4px 0 #17151f;
+  --shadow-offset-sm: 0 3px 0 #17151f;
+  --shadow-offset-press: 0 2px 0 #17151f;
+  --shadow-panel: 8px 8px 0 #17151f;
+  --gutter: 24px;
+  --section-y: 96px;
+  --section-y-phone: 64px;
+  --header-height: 77.5px;
+  --stack: 22px;
+  --grid-gap: 28px;
+  --tile-gap: 16px;
+  --control-gap: 14px;
+  --radius-card: 16px;
+  --radius-tile: 14px;
+  --radius-panel: 20px;
+  --radius-button: 10px;
+  --radius-pill: 9999px;
+  --stroke-outline: 1.5px;
+  --stroke-focus: 2px;
+  --underline: 2.5px;
+  --underline-hover: 4px;
+  --container-page: 1168px;
+  --column-career: 760px;
+  --panel-contact: 720px;
+  --column-404: 688px;
+  --breakpoint-nav: 900px;
+  --breakpoint-sm: 640px;
+  --photo: 280px;
+  --target: 44px;
+  --font-sans: Figtree, ui-sans-serif, system-ui, sans-serif;
+  --font-marker: "Permanent Marker", cursive;
+}
+
+/* bundle.css: the design system's components */
+/* Static renditions of the site's Astro components, for the previews.
+   Every value is a token from tokens.css; nothing here re-declares one. */
+.mw, .mw * { box-sizing: border-box; }
+.mw { font-family: var(--font-sans); color: var(--ink); background: var(--base); font-size: 16px; line-height: 1.5; padding: 24px; }
+.mw-sand { background: var(--sand); }
+.mw-row { display: flex; flex-wrap: wrap; gap: var(--control-gap); align-items: center; }
+.mw-col { display: flex; flex-direction: column; gap: 14px; }
+.mw-ic { width: 18px; height: 18px; flex: none; }
+
+/* Button: an outlined card on a hard ink edge */
+.mw-btn { display: inline-flex; align-items: center; gap: 8px; min-height: var(--target); padding: 0 18px; border: var(--stroke-outline) solid var(--ink); border-radius: var(--radius-button); box-shadow: var(--shadow-offset); color: var(--ink); font: 600 15px/1.5 var(--font-sans); text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.mw-btn--primary { background: var(--accent); }
+.mw-btn--ghost { background: var(--card); }
+.mw-btn--lg { min-height: 50px; padding: 0 22px; font-size: 16px; font-weight: 700; }
+.mw-btn:hover, .mw-btn.is-pressed { transform: translateY(2px); box-shadow: var(--shadow-offset-press); }
+.mw-square { display: inline-flex; align-items: center; justify-content: center; width: var(--target); height: var(--target); border: var(--stroke-outline) solid var(--ink); border-radius: var(--radius-button); background: var(--card); box-shadow: var(--shadow-offset-sm); color: var(--ink); }
+.mw-square .mw-ic { width: 20px; height: 20px; }
+:focus-visible, .is-focus { outline: var(--stroke-focus) solid var(--ink); outline-offset: 2px; }
+
+/* Content link: ink text, tangerine underline that thickens */
+.mw-link { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: var(--underline); text-underline-offset: 4px; }
+.mw-link:hover, .mw-link.is-hover { text-decoration-thickness: var(--underline-hover); }
+.mw-link--arrow { display: inline-flex; align-items: center; gap: 3px; font-size: 13.5px; }
+.mw-link--arrow .mw-ic { width: 14px; height: 14px; }
+
+/* Pill: a label above a section heading, or a link */
+.mw-pill { display: inline-flex; align-items: center; border: var(--stroke-outline) solid var(--ink); border-radius: var(--radius-pill); color: var(--ink); font-weight: 700; }
+.mw-pill--label { padding: 4px 12px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.mw-pill--link { min-height: 36px; padding: 0 14px; font-size: 14px; text-decoration: none; }
+.mw-pill--link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.t-yellow { background: var(--ic-yellow); } .t-blue { background: var(--ic-blue); } .t-green { background: var(--ic-green); } .t-pink { background: var(--ic-pink); } .t-teal { background: var(--ic-teal); }
+.mw-tag { display: inline-block; border: var(--stroke-outline) solid var(--ink); border-radius: var(--radius-pill); background: var(--base); padding: 3px 10px; font-size: 12.5px; font-weight: 600; }
+
+/* Card: the raised surface */
+.mw-card { border: var(--stroke-outline) solid var(--ink); background: var(--card); border-radius: var(--radius-card); }
+.mw-card--tile { border-radius: var(--radius-tile); }
+.mw-card--panel { border-radius: var(--radius-panel); }
+.mw-card--shadow { box-shadow: var(--shadow-panel); }
+
+/* Section head */
+.mw-head { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.mw-h2 { margin: 0; font-size: 40px; line-height: 1.15; font-weight: 800; letter-spacing: -.03em; }
+
+/* Marker */
+.mw-marker { font-family: var(--font-marker); font-weight: 400; }
+.mw-swish { position: relative; display: inline-block; white-space: nowrap; }
+.mw-swish svg { position: absolute; left: 0; bottom: -10px; width: 100%; height: 16px; }
+
+/* Stat card */
+.mw-stat { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; flex: 1 1 220px; }
+.mw-stat-n { font-family: var(--font-marker); font-size: 44px; line-height: 1.1; }
+.mw-stat-c { color: var(--muted); font-size: 14px; }
+
+/* Meta and body */
+.mw-meta { margin: 0; color: var(--muted); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.mw-body { margin: 0; color: var(--muted); }
+.mw-muted { color: var(--muted); }
+.mw-rule { border-top: var(--stroke-outline) solid var(--ink); }
+
+/* This board */
+body{margin:0;background:var(--base)}
+a{color:var(--ink)}
+.site{font-family:var(--font-sans);color:var(--ink);background:var(--base);font-size:16px;line-height:1.5;min-height:900px;display:flex;flex-direction:column}
+.site *{box-sizing:border-box}
+.site p,.site h1,.site ul{margin:0}
+.site ul{padding:0;list-style:none}
+.wrap{max-width:var(--container-page);margin:0 auto;padding:0 24px;width:100%}
+.navlinks{display:flex;gap:22px;font-size:15px;font-weight:600}
+.navlinks a{text-decoration:none}
+.navlinks a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.socials{display:flex;gap:10px}
+.menu{display:none}
+.nf{max-width:var(--column-404);margin:0 auto;padding:112px 24px 128px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.num{font-size:160px;line-height:.9;font-weight:800;letter-spacing:-.05em}
+.title{margin-top:8px !important;font-size:40px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+@media (max-width:899px){.navlinks{display:none}.menu{display:inline-flex}}
+@media (max-width:639px){.socials{display:none}.nf{padding:72px 20px 88px}.num{font-size:112px}.title{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="site">
+
+<header style="background:var(--base);border-bottom:var(--stroke-outline) solid var(--ink)">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:14px;padding-bottom:14px">
+<a href="home-desktop.html" style="font-size:19px;font-weight:800;letter-spacing:-.02em;text-decoration:none">Matthew Akino-Wittering</a>
+<nav aria-label="Sections"><ul class="navlinks"><li><a href="home-desktop.html">Projects</a></li><li><a href="home-desktop.html">How I work</a></li><li><a href="home-desktop.html">Career</a></li><li><a href="home-desktop.html">Learning</a></li></ul></nav>
+<ul class="socials">
+<li><a class="mw-square" href="https://www.linkedin.com/in/matthewwittering/" aria-label="LinkedIn (opens in a new tab)"><svg class="mw-ic" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M7 10V17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M11 13V17M11 13C11 11.3431 12.3431 10 14 10C15.6569 10 17 11.3431 17 13V17M11 13V10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M7.125 6.75H7M7.25 6.75C7.25 6.88807 7.13807 7 7 7C6.86193 7 6.75 6.88807 6.75 6.75C6.75 6.61193 6.86193 6.5 7 6.5C7.13807 6.5 7.25 6.61193 7.25 6.75Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M3 12C3 7.75736 3 5.63604 4.31802 4.31802C5.63604 3 7.75736 3 12 3C16.2426 3 18.364 3 19.682 4.31802C21 5.63604 21 7.75736 21 12C21 16.2426 21 18.364 19.682 19.682C18.364 21 16.2426 21 12 21C7.75736 21 5.63604 21 4.31802 19.682C3 18.364 3 16.2426 3 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a></li>
+<li><a class="mw-square" href="https://github.com/mjakinowittering" aria-label="GitHub (opens in a new tab)"><svg class="mw-ic" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6.51734 17.1132C6.91177 17.6905 8.10883 18.9228 9.74168 19.2333M9.86428 22C8.83582 21.8306 2 19.6057 2 12.0926C2 5.06329 8.0019 2 12.0008 2C15.9996 2 22 5.06329 22 12.0926C22 19.6057 15.1642 21.8306 14.1357 22C14.1357 22 13.9267 18.5826 14.0487 17.9969C14.1706 17.4113 13.7552 16.4688 13.7552 16.4688C14.7262 16.1055 16.2043 15.5847 16.7001 14.1874C17.0848 13.1032 17.3268 11.5288 16.2508 10.0489C16.2508 10.0489 16.5318 7.65809 15.9996 7.56548C15.4675 7.47287 13.8998 8.51192 13.8998 8.51192C13.4432 8.38248 12.4243 8.13476 12.0018 8.17939C11.5792 8.13476 10.5568 8.38248 10.1002 8.51192C10.1002 8.51192 8.53249 7.47287 8.00036 7.56548C7.46823 7.65809 7.74917 10.0489 7.74917 10.0489C6.67316 11.5288 6.91516 13.1032 7.2999 14.1874C7.79575 15.5847 9.27384 16.1055 10.2448 16.4688C10.2448 16.4688 9.82944 17.4113 9.95135 17.9969C10.0733 18.5826 9.86428 22 9.86428 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a></li>
+<li><a class="mw-square" href="mailto:matthew.akinowittering@gmail.com" aria-label="Email"><svg class="mw-ic" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M2 6L8.91302 9.91697C11.4616 11.361 12.5384 11.361 15.087 9.91697L22 6" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M2.01577 13.4756C2.08114 16.5412 2.11383 18.0739 3.24496 19.2094C4.37608 20.3448 5.95033 20.3843 9.09883 20.4634C11.0393 20.5122 12.9607 20.5122 14.9012 20.4634C18.0497 20.3843 19.6239 20.3448 20.7551 19.2094C21.8862 18.0739 21.9189 16.5412 21.9842 13.4756C22.0053 12.4899 22.0053 11.5101 21.9842 10.5244C21.9189 7.45886 21.8862 5.92609 20.7551 4.79066C19.6239 3.65523 18.0497 3.61568 14.9012 3.53657C12.9607 3.48781 11.0393 3.48781 9.09882 3.53656C5.95033 3.61566 4.37608 3.65521 3.24495 4.79065C2.11382 5.92608 2.08114 7.45885 2.01576 10.5244C1.99474 11.5101 1.99475 12.4899 2.01577 13.4756Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></svg></a></li>
+</ul>
+<button type="button" class="mw-square menu" aria-label="Menu" style="cursor:pointer"><svg class="mw-ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" style="width:22px;height:22px"><path d="M4 5L20 5" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M4 12L20 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M4 19L20 19" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></svg></button>
+</div>
+</header>
+
+<main style="flex:1">
+<div class="nf">
+<p class="num" aria-hidden="true">404</p>
+<h1 class="title">Page not found</h1>
+<p style="max-width:40ch;color:var(--muted);font-size:19px">Sorry, the page you're looking for doesn't exist or has moved.</p>
+<div style="display:flex;margin-top:8px"><a class="mw-btn mw-btn--primary mw-btn--lg" href="home-desktop.html">Back to the homepage</a></div>
+<nav aria-label="Sections" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:24px">
+<p style="color:var(--muted);font-size:14px;font-weight:700">Or try one of these:</p>
+<ul style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+<li style="display:flex"><a class="mw-pill mw-pill--link t-yellow" href="home-desktop.html">Projects</a></li>
+<li style="display:flex"><a class="mw-pill mw-pill--link t-blue" href="home-desktop.html">How I work</a></li>
+<li style="display:flex"><a class="mw-pill mw-pill--link t-green" href="home-desktop.html">Career</a></li>
+<li style="display:flex"><a class="mw-pill mw-pill--link t-pink" href="home-desktop.html">Learning</a></li>
+<li style="display:flex"><a class="mw-pill mw-pill--link t-teal" href="home-desktop.html">Say hello</a></li>
+</ul>
+</nav>
+</div>
+</main>
+
+<footer class="wrap" style="padding-top:28px;padding-bottom:36px;border-top:var(--stroke-outline) solid var(--rule);color:var(--muted);font-size:14px"><p>© 2026 Matthew Akino-Wittering</p></footer>
+
+</div>
+</body>
+</html>

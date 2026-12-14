@@ -77,14 +77,30 @@ there.
 #### Tooling
 
 - [ ] Make `npm run compare` exit 0. Lore's compare fails on any pixel that
-      differs from a board's `.html`, and the homepage boards still differ by 2
-      to 17% per section, the 404 boards by under 1%. Most of it is the intended
-      differences it doesn't mask: the real photo, the derived years, and copy
-      and course lists from `src/content/`. The old `compare.mjs` reported the
-      same differences but never failed. Masking needs `data-compare-mask` on
-      the board side too, and the boards are kept as exported, so the likely fix
-      is re-exporting the homepage boards from Claude design with the live copy
-      and photo. The 404 boards' small difference is still to be traced.
+      differs from a board's `.html`. With the body line height and the 404
+      pills fixed (4 December 2026), what is left is copy, course lists and
+      glyph rendering. By section (`vsHtml`, %): phone hero 4.5, projects 12.5,
+      how I work 0.7, career 1.8, learning 20.4, contact 1.2; tablet and desktop
+      hero, how I work, career and contact under 0.2; tablet projects 12.8,
+      learning 11.7; desktop projects 12.6, learning 10.9. Projects and Learning
+      are the copy and course lists from `src/content/`, which the boards froze,
+      and the hero is the years figure (the page derives 17+, the board froze
+      16+). The rest is single glyph pixels in text that sits at the same place
+      to the thousandth of a pixel on both sides: 22 in the tablet and desktop
+      nav links, 3 in each 404 board's main. The likely cause is the fonts: the
+      build loads Figtree from Google Fonts, the boards from their own static
+      woff2 files in `docs/design/reference/fonts/`. The YouDemo screenshot in
+      `src/content/projects/img/` is not the same file as the board's
+      `docs/design/reference/img/youdemo.png`; decide which is current. Then
+      either re-export the homepage boards from Claude design with the live copy
+      or mask the copy on both sides, and decide whether to self-host the
+      board's font files.
+- [ ] Let `npm run compare -- --render-references` render boards outside the
+      manifest: it only reaches manifest boards, so `screens/og-image`,
+      `components/favicon` and `components/header-storyboard` got their `.png`s
+      from a one-off Playwright screenshot of each board's outer `<div>`.
+      `scripts/compare.ts` comes from lore, so the fix belongs there (a
+      `references` list of extra board names and sizes, say), then `lore pull`.
 
 ### Features
 
@@ -97,10 +113,13 @@ there.
 
 #### Sharing
 
-- [ ] Redraw `public/og.png` when the years in product reach 17, in January
-      2027: the sharing card bakes "16+ years in product" into the image, so it
-      cannot derive the figure from `careerStart` as the page does. Its source
-      is `docs/design/reference/og-image.html`.
+- [ ] Redraw `public/og.png` with "17+ years in product": the sharing card bakes
+      the figure into the image, so it cannot derive it from `careerStart` as
+      the page does, and the page has read 17+ since December 2026
+      (`calcLengthInYears` counts the current month). Its source is
+      `docs/design/reference/screens/og-image.html`, which still draws 16+, so
+      the board needs the new figure first, from Claude design, then a 1200×630
+      render of it at device scale 1.
 
 #### Redesign
 
