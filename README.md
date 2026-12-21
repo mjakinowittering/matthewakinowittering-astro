@@ -76,28 +76,6 @@ there.
 
 #### Tooling
 
-- [ ] Make `npm run compare` exit 0. Lore's compare fails on any pixel that
-      differs from a board's `.html`. With the fonts self-hosted, the full run
-      on 21 December 2026 had 16 of 30 rows differing. The 404 boards, the
-      header and How I work match at every width, and Contact matches on tablet
-      and desktop. What remains, in pixels by section, as phone / tablet /
-      desktop:
-    - **Hero** 23,720 / 7 / 7: on the phone the build's stat cards sit 16px
-      higher (a 40px gap where the board has 56px); on tablet and desktop the
-      seven are scattered inside the photo, which the build serves as WebP
-    - **Projects** 7,419 / 15,823 / 13,175: nearly all inside the two
-      screenshots, the same artwork at the same size, but the build serves WebP
-      and the board a PNG
-    - **Career** 2,283 / 2,524 / 2,525: organisation links are weight 700 in the
-      build, 600 on the board
-    - **Learning** 65,199 / 85,747 / 94,739: `box-content` makes the degree icon
-      and each provider's toggle 3px bigger and the provider rows taller than
-      the board's; the spaces around the `·` between the degree's dates and
-      university are lost; on the phone, provider names start 6px further left
-      and course rows are 2px taller
-    - **Contact** 3,513 / 0 / 0: on the phone the build ends 8px lower, below
-      the footer text, and the heading's second line and the button labels sit
-      1px higher
 - [ ] Let `npm run compare -- --render-references` render boards outside the
       manifest: it only reaches manifest boards, so `screens/og-image`,
       `components/favicon` and `components/header-storyboard` got their `.png`s
@@ -124,11 +102,6 @@ there.
       `/resume`. Nothing renders it until there is a file to point at.
 - [ ] Replace the hero photo when Matthew supplies a new one: the hero still
       uses `src/assets/MatthewAkinoWittering-BW-Alpha.png`.
-- [ ] Refresh the design system's files from the site: its Brand group
-      (`favicon.svg`, `og.png`, `apple-touch-icon.png`) predates the redraw of 4
-      December 2026, its Screenshots group still holds the older dark YouDemo
-      image, and its README and Sticker card say "16+ years in product". Copy
-      the files from `public/` and `src/content/projects/img/` into it.
 
 #### Tooling
 

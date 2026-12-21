@@ -16,9 +16,9 @@ slots, and every section is assembled from them. Before writing markup for a
 wrapper, heading, card, button, pill, icon or external link, use the primitive.
 
 Their values come from the reference pack in `docs/design/reference/` (see
-**`design-brief`**). Where the reference's markup sizes a box as `content-box`
-(a `min-height` or `width` that excludes padding and border), the primitive says
-`box-content` so it measures the same; Tailwind's default is `border-box`.
+**`design-brief`**). The boards size every box as `border-box`, as Tailwind
+does, so a width or height read off a board includes its padding and border:
+never add `box-content`.
 
 ## Catalogue
 

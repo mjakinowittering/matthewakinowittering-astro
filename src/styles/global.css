@@ -147,7 +147,7 @@ header * {
 /* A content link: ink text on a tangerine underline that thickens on hover and
    focus. The underline, not its colour, is what marks it as a link. */
 @utility link {
-    @apply text-ink decoration-accent underline decoration-[2.5px] underline-offset-4 hover:decoration-4 focus-visible:decoration-4;
+    @apply text-ink decoration-accent font-semibold underline decoration-[2.5px] underline-offset-4 hover:decoration-4 focus-visible:decoration-4;
 }
 
 /* The skip link's target: focus lands here but it isn't a control, so no ring */
@@ -158,5 +158,5 @@ main:focus {
 /* A link written in a markdown body has no class of its own; give it the
    content link style */
 a:not([class]) {
-    @apply link font-semibold;
+    @apply link;
 }

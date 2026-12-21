@@ -23,7 +23,12 @@ const screenshot =
 <Card as="li" class="flex flex-col overflow-hidden">
     <div class="px-5.5 pt-5.5">
         {src ? (
-            <Image src={src} alt={alt ?? title} class={screenshot} />
+            <Image
+                src={src}
+                alt={alt ?? title}
+                class={screenshot}
+                data-compare-mask
+            />
         ) : (
             <div
                 class:list={[

@@ -27,7 +27,7 @@ const starburst =
     '59,2 69.5,13.2 83.7,7.6 88.3,22.3 103.6,23.5 101.3,38.6 114.6,46.3 106,59 114.6,71.7 101.3,79.4 103.6,94.5 88.3,95.7 83.7,110.4 69.5,104.8 59,116 48.5,104.8 34.3,110.4 29.7,95.7 14.4,94.5 16.7,79.4 3.4,71.7 12,59 3.4,46.3 16.7,38.6 14.4,23.5 29.7,22.3 34.3,7.6 48.5,13.2';
 ---
 
-<Section id="top" alt pad="hero" class="gap-10 sm:gap-14">
+<Section id="top" alt pad="hero" class="gap-14">
     <div class="flex flex-wrap-reverse items-center gap-12">
         <div class="flex min-w-0 flex-[999_1_520px] flex-col gap-5.5">
             <h1 class="text-[40px] leading-[1.08] font-extrabold tracking-[-0.035em] sm:text-[58px]">
@@ -71,6 +71,7 @@ const starburst =
                         src={Avatar}
                         alt={m.hero_photo_alt({ name: m.site_name() })}
                         loading="eager"
+                        data-compare-mask
                         class="size-full object-cover object-top"
                     />
                 </div>
