@@ -96,12 +96,16 @@ shadows, rather than measuring the `.png`. Open it in a browser and inspect it.
 - **`freeze`** is extra CSS for both sides, for a live value the board froze
   (`.progress { transform: scaleX(0.35) !important; }`). Animations, transitions
   and the caret are always frozen.
+- **`aria-busy="true"`** marks something the build is still drawing after the
+  network has gone quiet, such as a diagram. Compare waits until nothing on the
+  build is busy, and fails a board still busy after 15 seconds.
 
 On either side, an element with `data-compare="root"` is what gets captured;
 without one, the page is. `[data-compare-mask]`, `<video>` and `<canvas>` are
-painted magenta on both sides, so live media never counts but its size and place
-do. A game's canvas is masked this way: compare the frame around it, and test
-what it draws in Vitest.
+filled magenta on both sides, so live media never counts but its size and place
+do, and anything drawn over it, such as a dialog, is still compared. A game's
+canvas is masked this way: compare the frame around it, and test what it draws
+in Vitest.
 
 ## The loop
 
