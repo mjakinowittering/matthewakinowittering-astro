@@ -55,3 +55,8 @@ The build differs from the boards only here.
   homepage boards drew the site's copy on 21 December 2026; when the content
   changes, the site's copy is correct and is synced back into the canvas and
   the boards exported again, rather than masked.
+- **The hero photo and project screenshots** are the same artwork at the same
+  size, but the build serves them as WebP and the boards as PNG, so their pixels
+  differ. Both sides mark them `data-compare-mask`: their frame, size and place
+  still count, their pixels don't. A board exported again from Claude design
+  needs the attribute added back on those three `<img>`s.

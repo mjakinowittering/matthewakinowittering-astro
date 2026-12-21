@@ -124,11 +124,6 @@ there.
       `/resume`. Nothing renders it until there is a file to point at.
 - [ ] Replace the hero photo when Matthew supplies a new one: the hero still
       uses `src/assets/MatthewAkinoWittering-BW-Alpha.png`.
-- [ ] Refresh the design system's files from the site: its Brand group
-      (`favicon.svg`, `og.png`, `apple-touch-icon.png`) predates the redraw of 4
-      December 2026, its Screenshots group still holds the older dark YouDemo
-      image, and its README and Sticker card say "16+ years in product". Copy
-      the files from `public/` and `src/content/projects/img/` into it.
 
 #### Tooling
 
