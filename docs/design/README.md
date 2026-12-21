@@ -17,12 +17,12 @@ Precedence when they disagree: the reference boards, then `tokens.json` and
 ## Status
 
 Synced with the Website canvas and the design system on 21 December 2026.
-Neither had changed since the 4 December sync: the boards, `tokens.json` and
-`specs/` all still match, and `src/styles/global.css` agrees with every token.
-The YouDemo screenshot was the one gap: the site's artwork is current, so it
-replaced the older one on the canvas and in `reference/img/`. The canvas still
-holds older homepage copy and course lists, and the design system's Brand and
-Screenshots files predate the site's; both are README `## Todo` items.
+Neither had changed since 4 December: `tokens.json` and `specs/` still match,
+and `src/styles/global.css` agrees with every token. The homepage boards had
+frozen older copy and the older YouDemo screenshot; the site's are correct, so
+both were synced back into the canvas and the boards exported again. The design
+system's Brand and Screenshots files still predate the site's (README
+`## Todo`).
 
 Approved: the homepage at 390, 1024 and 1280px, the 404 page at 390 and 1280px,
 the Open Graph image, the favicon and home-screen icon, and the header's scroll

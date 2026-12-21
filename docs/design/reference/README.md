@@ -51,9 +51,7 @@ The build differs from the boards only here.
   units, so it sits centred in its 64-unit square rather than top left.
   `public/favicon.svg`, for a 16px tab, keeps whole-pixel edges, so it rounds
   the board's proportions to the nearest pixel.
-- **Copy and course lists** come from `src/content/` and `messages/`, and the
-  homepage boards froze an older version of them, years figure included. The
-  site's copy is correct: it is to be synced back into the canvas and the boards
-  exported again (README `## Todo`, Features, Redesign). Until then it is not
-  masked, so it still shows as a difference, and `npm run compare` does not
-  exit 0 on the homepage boards (README `## Todo`, Bugs).
+- **Copy and course lists** come from `src/content/` and `messages/`. The
+  homepage boards drew the site's copy on 21 December 2026; when the content
+  changes, the site's copy is correct and is synced back into the canvas and
+  the boards exported again, rather than masked.

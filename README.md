@@ -77,20 +77,13 @@ there.
 #### Tooling
 
 - [ ] Make `npm run compare` exit 0. Lore's compare fails on any pixel that
-      differs from a board's `.html`. With the body line height and the 404
-      pills fixed (4 December 2026), what is left is copy, course lists and
-      glyph rendering. By section (`vsHtml`, %): phone hero 4.5, projects 12.5,
-      how I work 0.7, career 1.8, learning 20.4, contact 1.2; tablet and desktop
-      hero, how I work, career and contact under 0.2; tablet projects 12.8,
-      learning 11.7; desktop projects 12.6, learning 10.9. Projects and Learning
-      are the copy and course lists from `src/content/`, which the boards froze,
-      and the hero is the years figure (the page derives 17+, the board froze
-      16+); syncing the copy back into the canvas fixes those (Features,
-      Redesign). The rest is single glyph pixels in text that sits at the same
-      place to the thousandth of a pixel on both sides: 22 in the tablet and
-      desktop nav links, 3 in each 404 board's main, most likely the fonts (the
-      next item). Projects may also have moved since 21 December 2026, when the
-      board took the site's YouDemo screenshot: re-run the compare to see.
+      differs from a board's `.html`. Since 21 December 2026 the homepage boards
+      draw the site's copy, course lists, gists, years figure and YouDemo
+      screenshot, so what is left should be glyph rendering: on 4 December, 22
+      single-pixel glyph differences in the tablet and desktop nav links and 3
+      in each 404 board's main, in text that sits at the same place on both
+      sides. The likely cause is the fonts (the next item). Re-run the full
+      compare once they are bundled and record what remains by section.
 - [ ] Bundle the fonts with the build: `Layout.astro` loads Figtree and
       Permanent Marker from Google Fonts, while the boards load the same faces
       from the woff2 files in `docs/design/reference/fonts/`, so the two render
@@ -99,7 +92,9 @@ there.
       `@font-face` in `src/styles/global.css`, drop the Google Fonts `<link>`s
       and preconnects, keep the fallbacks, and update the Type row in
       `CLAUDE.md`'s Stack and the `styling` skill. Check the nav and 404 glyph
-      diffs afterwards.
+      diffs afterwards. Until then `npm run compare` also needs
+      `fonts.googleapis.com`: where it is blocked, the build falls back to
+      system fonts and every section differs.
 - [ ] Let `npm run compare -- --render-references` render boards outside the
       manifest: it only reaches manifest boards, so `screens/og-image`,
       `components/favicon` and `components/header-storyboard` got their `.png`s
@@ -136,13 +131,6 @@ there.
       `/resume`. Nothing renders it until there is a file to point at.
 - [ ] Replace the hero photo when Matthew supplies a new one: the hero still
       uses `src/assets/MatthewAkinoWittering-BW-Alpha.png`.
-- [ ] Sync the site's copy back into the Website canvas: its homepage board
-      (`Main.dc.html`, which Tablet and Phone reuse) types every heading, role
-      row, course row and figure by hand, frozen at an older version, years
-      figure (16+) and sticker included. The site's copy in `src/content/` and
-      `messages/` is correct. Retype it on the canvas, then export the three
-      homepage boards again into `docs/design/reference/screens/` and render
-      their `.png`s, so `npm run compare` stops counting copy as a difference.
 - [ ] Refresh the design system's files from the site: its Brand group
       (`favicon.svg`, `og.png`, `apple-touch-icon.png`) predates the redraw of 4
       December 2026, its Screenshots group still holds the older dark YouDemo
