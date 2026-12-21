@@ -113,13 +113,13 @@ there.
 
 #### Sharing
 
-- [ ] Redraw `public/og.png` with "17+ years in product": the sharing card bakes
-      the figure into the image, so it cannot derive it from `careerStart` as
+- [ ] Render `public/og.png` from the og-image board: the sharing card bakes the
+      years figure into the image, so it cannot derive it from `careerStart` as
       the page does, and the page has read 17+ since December 2026
-      (`calcLengthInYears` counts the current month). Its source is
-      `docs/design/reference/screens/og-image.html`, which still draws 16+, so
-      the board needs the new figure first, from Claude design, then a 1200×630
-      render of it at device scale 1.
+      (`calcLengthInYears` counts the current month). The board,
+      `docs/design/reference/screens/og-image.html`, draws 17+ since 21 December
+      2026; what is left is a 1200×630 render of it at device scale 1, for both
+      `public/og.png` and the board's own `.png`.
 
 #### Redesign
 
