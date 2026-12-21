@@ -33,6 +33,7 @@ description:
 └── src/
     ├── assets/                    images imported by components (the hero photo), and
     │                              favicon-64.svg, the drawing for icons 48px and up
+    │   └── fonts/                 the self-hosted woff2 files and their licences
     ├── content.config.ts          the six collection schemas
     ├── content/
     │   ├── accomplishments/       one .md per hero stat
@@ -87,6 +88,7 @@ description:
 | any new `.astro` component               | also a line in its folder's `index.ts` barrel                      |
 | a helper (no DOM; may read a collection) | `src/lib/`                                                         |
 | an image a component imports             | `src/assets/`                                                      |
+| a font file `global.css` loads           | `src/assets/fonts/`                                                |
 | a file served at a fixed URL             | `public/`                                                          |
 
 `<org-folder>` is a readable folder for grouping and does not have to equal the
