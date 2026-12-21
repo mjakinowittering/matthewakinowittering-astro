@@ -27,14 +27,12 @@ const range = m.date_range({
     shadow
     class="flex flex-wrap items-start gap-x-8 gap-y-6 p-6 sm:p-8"
 >
-    <div class="border-ink bg-ic-pink rounded-tile box-content flex size-16 flex-none items-center justify-center border-[1.5px]">
+    <div class="border-ink bg-ic-pink rounded-tile flex size-16 flex-none items-center justify-center border-[1.5px]">
         <Icon icon={Mortarboard01Icon} class="size-8" />
     </div>
     <div class="flex min-w-0 flex-[999_1_420px] flex-col gap-2.5">
         <p class="text-muted text-[12.5px] font-bold tracking-[0.06em] uppercase">
-            {range}
-            <span aria-hidden="true">·</span>
-            {organisation.data.name}
+            {range} <span aria-hidden="true">·</span> {organisation.data.name}
         </p>
         <h3 class="text-[28px] leading-[1.2] font-extrabold tracking-[-0.02em]">
             {title}
@@ -43,10 +41,7 @@ const range = m.date_range({
             {Content ? <Content /> : <p>{m.content_not_found()}</p>}
         </div>
         {uri && (
-            <ExternalTextLink
-                href={uri}
-                class="link self-start text-[15px] font-semibold"
-            >
+            <ExternalTextLink href={uri} class="link self-start text-[15px]">
                 {m.learning_view_course()}
             </ExternalTextLink>
         )}
