@@ -18,11 +18,7 @@ const { title, filename, language, uri } = gist.data;
     </span>
     <span class="inline-flex items-center gap-3.5">
         <Tag>{language}</Tag>
-        <ExternalTextLink
-            href={uri}
-            arrow
-            class="link text-[15px] font-semibold"
-        >
+        <ExternalTextLink href={uri} arrow class="link text-[15px]">
             <span aria-hidden="true">{m.projects_gists_view()}</span>
             <span class="sr-only">{m.projects_gists_view_for({ title })}</span>
         </ExternalTextLink>

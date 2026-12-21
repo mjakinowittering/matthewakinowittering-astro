@@ -108,8 +108,9 @@ paragraphs sets the gap between them on the wrapper (`flex flex-col gap-2.5`, as
 the degree card does). There is no typography plugin.
 
 - A link written in a markdown body has no class, and `global.css` gives every
-  class-less `<a>` the `link` utility (ink text, tangerine underline that
-  thickens on hover and focus). Change that there, not per component
+  class-less `<a>` the `link` utility (ink text at weight 600, tangerine
+  underline that thickens on hover and focus). Change that there, not per
+  component
 - The `CareerLength` figure in the hero is plain text, styled like the rest of
   its paragraph
 
@@ -119,7 +120,9 @@ the degree card does). There is no typography plugin.
   ESLint's `tailwindcss` rules check the rest, with ordering left to Prettier
 - Conditional classes use `class:list={[base, cond && 'x', variants[variant]]}`
 - A text link outside prose takes the `link` utility (`ExternalTextLink` does by
-  default). Buttons use `Button`, pills `Pill`, outlined surfaces `Card`
+  default). It sets the weight, 600, so a link in a bold heading stays 600, as
+  the boards draw it; add only a size. Buttons use `Button`, pills `Pill`,
+  outlined surfaces `Card`
 - Focus needs nothing per component: one `:focus-visible` rule in `global.css`
   draws a 2px ink ring, offset onto the surrounding surface. Never set
   `outline-none` on a control
