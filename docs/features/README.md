@@ -5,4 +5,4 @@ to write one is in the `feature-docs` skill.
 
 | Feature          | What it is                                                 | Doc                                        |
 | ---------------- | ---------------------------------------------------------- | ------------------------------------------ |
-| Years in product | the "16+ years" figure, derived from the career start date | [years-in-product.md](years-in-product.md) |
+| Years in product | the "17+ years" figure, derived from the career start date | [years-in-product.md](years-in-product.md) |

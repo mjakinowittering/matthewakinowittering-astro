@@ -114,16 +114,6 @@ there.
       tablet and desktop widths in the redesign; confirm with VoiceOver or NVDA
       that the card reads in order and that its `alt` text reads well aloud.
 
-#### Sharing
-
-- [ ] Redraw `public/og.png` with "17+ years in product": the sharing card bakes
-      the figure into the image, so it cannot derive it from `careerStart` as
-      the page does, and the page has read 17+ since December 2026
-      (`calcLengthInYears` counts the current month). Its source is
-      `docs/design/reference/screens/og-image.html`, which still draws 16+, so
-      the board needs the new figure first, from Claude design, then a 1200×630
-      render of it at device scale 1.
-
 #### Redesign
 
 - [ ] Rewrite the How I work and contact copy in Matthew's own voice:
@@ -154,3 +144,13 @@ there.
       `leading-*` number as a multiple of `--spacing`, so its `--fix` would
       collapse every line height. Retry with `npm run lint` on each new plugin
       release; warnings on `leading-[…]` mean it is still wrong.
+
+### Manual testing
+
+#### Sharing
+
+- [ ] Check the sharing card shows 17+ on LinkedIn, after the release to `main`:
+      paste `https://matthew.akinowittering.com` into LinkedIn's
+      [Post Inspector](https://www.linkedin.com/post-inspector/), which also
+      refreshes LinkedIn's cached copy. The card's sticker should read "17+
+      years in product", not 16+.
