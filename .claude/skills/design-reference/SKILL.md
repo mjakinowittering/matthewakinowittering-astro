@@ -93,6 +93,9 @@ shadows, rather than measuring the `.png`. Open it in a browser and inspect it.
   below it. A name means `[data-section="<name>"]` on both sides. Where the
   board's mark-up can't carry the attribute, give selectors instead:
   `{ "contact": ["section:last-of-type", "#contact"] }`, board then build.
+- **`sectionsAsBands: true`** crops each section as a full-width band instead,
+  from its top to where the next one starts, the last to the end, so the gaps
+  between sections and a footer after the last are compared too.
 - **`freeze`** is extra CSS for both sides, for a live value the board froze
   (`.progress { transform: scaleX(0.35) !important; }`). Animations, transitions
   and the caret are always frozen.

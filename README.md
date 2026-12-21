@@ -77,24 +77,39 @@ there.
 #### Tooling
 
 - [ ] Make `npm run compare` exit 0. Lore's compare fails on any pixel that
-      differs from a board's `.html`. With the body line height and the 404
-      pills fixed (4 December 2026), what is left is copy, course lists and
-      glyph rendering. By section (`vsHtml`, %): phone hero 4.5, projects 12.5,
-      how I work 0.7, career 1.8, learning 20.4, contact 1.2; tablet and desktop
-      hero, how I work, career and contact under 0.2; tablet projects 12.8,
-      learning 11.7; desktop projects 12.6, learning 10.9. Projects and Learning
-      are the copy and course lists from `src/content/`, which the boards froze,
-      and the hero is the years figure (the page derives 17+, the board froze
-      16+). The rest is single glyph pixels in text that sits at the same place
-      to the thousandth of a pixel on both sides: 22 in the tablet and desktop
-      nav links, 3 in each 404 board's main. The likely cause is the fonts: the
-      build loads Figtree from Google Fonts, the boards from their own static
-      woff2 files in `docs/design/reference/fonts/`. The YouDemo screenshot in
-      `src/content/projects/img/` is not the same file as the board's
-      `docs/design/reference/img/youdemo.png`; decide which is current. Then
-      either re-export the homepage boards from Claude design with the live copy
-      or mask the copy on both sides, and decide whether to self-host the
-      board's font files.
+      differs from a board's `.html`. Since 21 December 2026 the homepage boards
+      draw the site's copy and screenshots, but the full run that day still had
+      28 of 30 rows differing, and not only in the glyphs. Pixels by section, as
+      phone / tablet / desktop:
+    - **Header** 0 / 22 / 22, **How I work** 1 / 1 / 1, **404** 3 on the phone
+      and 25 on desktop (22 header, 3 main): text in the same place on both
+      sides, so probably the fonts (the next item)
+    - **Hero** 23,740 / 41 / 41: on the phone the build's stat cards sit 16px
+      higher (a 40px gap where the board has 56px); the rest is glyph-sized
+    - **Projects** 7,527 / 15,931 / 13,283: nearly all inside the two
+      screenshots, the same artwork at the same size, but the build serves WebP
+      and the board a PNG
+    - **Career** 2,351 / 2,594 / 2,595: organisation links are weight 700 in the
+      build, 600 on the board
+    - **Learning** 65,129 / 85,717 / 94,709: `box-content` makes the degree icon
+      and each provider's toggle 3px bigger and the provider rows taller than
+      the board's; the spaces around the `·` between the degree's dates and
+      university are lost; on the phone, provider names start 6px further left
+      and course rows are 2px taller
+    - **Contact** 3,515 / 12 / 12: on the phone the build ends 8px lower, below
+      the footer text, and the heading's second line and the button labels sit
+      1px higher
+- [ ] Bundle the fonts with the build: `Layout.astro` loads Figtree and
+      Permanent Marker from Google Fonts, while the boards load the same faces
+      from the woff2 files in `docs/design/reference/fonts/`, so the two render
+      different glyphs and the page depends on a third-party request. Self-host
+      those woff2 files (400 to 800 for Figtree, 400 for Permanent Marker) with
+      `@font-face` in `src/styles/global.css`, drop the Google Fonts `<link>`s
+      and preconnects, keep the fallbacks, and update the Type row in
+      `CLAUDE.md`'s Stack and the `styling` skill. Check the nav and 404 glyph
+      diffs afterwards. Until then `npm run compare` also needs
+      `fonts.googleapis.com`: where it is blocked, the build falls back to
+      system fonts and every section differs.
 - [ ] Let `npm run compare -- --render-references` render boards outside the
       manifest: it only reaches manifest boards, so `screens/og-image`,
       `components/favicon` and `components/header-storyboard` got their `.png`s
@@ -131,6 +146,11 @@ there.
       `/resume`. Nothing renders it until there is a file to point at.
 - [ ] Replace the hero photo when Matthew supplies a new one: the hero still
       uses `src/assets/MatthewAkinoWittering-BW-Alpha.png`.
+- [ ] Refresh the design system's files from the site: its Brand group
+      (`favicon.svg`, `og.png`, `apple-touch-icon.png`) predates the redraw of 4
+      December 2026, its Screenshots group still holds the older dark YouDemo
+      image, and its README and Sticker card say "16+ years in product". Copy
+      the files from `public/` and `src/content/projects/img/` into it.
 
 #### Tooling
 
