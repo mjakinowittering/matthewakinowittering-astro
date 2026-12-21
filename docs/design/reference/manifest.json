@@ -64,5 +64,10 @@
                 "main": ["main", "main"]
             }
         }
+    ],
+    "references": [
+        { "name": "screens/og-image", "width": 1200, "height": 630 },
+        { "name": "components/favicon", "width": 1200, "height": 600 },
+        { "name": "components/header-storyboard", "width": 2254, "height": 1480 }
     ]
 }

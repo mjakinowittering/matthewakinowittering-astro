@@ -77,7 +77,8 @@ shadows, rather than measuring the `.png`. Open it in a browser and inspect it.
             "width": 960,
             "story": { "title": "Visual/Components", "name": "ShipStatus" }
         }
-    ]
+    ],
+    "references": [{ "name": "screens/og-image", "width": 1200, "height": 630 }]
 }
 ```
 
@@ -99,6 +100,11 @@ shadows, rather than measuring the `.png`. Open it in a browser and inspect it.
 - **`freeze`** is extra CSS for both sides, for a live value the board froze
   (`.progress { transform: scaleX(0.35) !important; }`). Animations, transitions
   and the caret are always frozen.
+- **`references`** are boards nothing in the build renders, such as an Open
+  Graph image or a behaviour storyboard: a `name`, `width` and `height` only.
+  `--render-references` renders their `.png` from their `.html` along with the
+  boards', by their `data-compare="root"` or else their outermost element; a
+  plain `npm run compare` never looks at them.
 - **`aria-busy="true"`** marks something the build is still drawing after the
   network has gone quiet, such as a diagram. Compare waits until nothing on the
   build is busy, and fails a board still busy after 15 seconds.
@@ -134,4 +140,5 @@ Playwright's own Chromium is used. `COMPARE_CHROMIUM=/path/to/chrome` points it
 at one already on the machine instead.
 
 Flags: words filter boards by name; `--no-build` skips the builds;
-`--render-references` re-exports each `.png` from its `.html`.
+`--render-references` re-exports each `.png` from its `.html`, for the boards
+and the `references`, filtered by the same words.

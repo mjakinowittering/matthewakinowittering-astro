@@ -98,12 +98,6 @@ there.
     - **Contact** 3,513 / 0 / 0: on the phone the build ends 8px lower, below
       the footer text, and the heading's second line and the button labels sit
       1px higher
-- [ ] Let `npm run compare -- --render-references` render boards outside the
-      manifest: it only reaches manifest boards, so `screens/og-image`,
-      `components/favicon` and `components/header-storyboard` got their `.png`s
-      from a one-off Playwright screenshot of each board's outer `<div>`.
-      `scripts/compare.ts` comes from lore, so the fix belongs there (a
-      `references` list of extra board names and sizes, say), then `lore pull`.
 
 ### Features
 

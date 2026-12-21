@@ -7,6 +7,11 @@
 //   npm run compare -- --no-build           compare what's already built
 //   npm run compare -- --render-references  re-export each board's .png from its .html
 //
+// `references` in manifest.json are boards nothing in the build renders, such
+// as an Open Graph image: --render-references renders their .png from their
+// .html too, by their [data-compare="root"] or else their outermost element,
+// and a plain compare never looks at them.
+//
 // Each board in manifest.json is rendered from a page of the built site
 // (`page`) or a Storybook story (`story`). Writes, per board, into .compare/:
 //   <name>.png        the build
@@ -74,6 +79,15 @@ interface Manifest {
     // Crop each section as a full-width band down to where the next begins
     sectionsAsBands?: boolean;
     boards: Board[];
+    // Boards only rendered to .png by --render-references, never compared
+    references?: Reference[];
+}
+
+interface Reference {
+    name: string;
+    file?: string;
+    width: number;
+    height: number;
 }
 
 interface Box {
@@ -144,12 +158,15 @@ const types: Record<string, string> = {
 const manifest = JSON.parse(
     await readFile(`${reference}/manifest.json`, 'utf8')
 ) as Manifest;
-const boards = manifest.boards.filter(
-    (board) =>
-        filters.length === 0 ||
-        filters.some((word) => board.name.includes(word))
-);
-if (boards.length === 0) {
+const named = <T extends { name: string }>(list: T[]): T[] =>
+    list.filter(
+        (board) =>
+            filters.length === 0 ||
+            filters.some((word) => board.name.includes(word))
+    );
+const boards = named(manifest.boards);
+const references = renderReferences ? named(manifest.references ?? []) : [];
+if (boards.length + references.length === 0) {
     console.log(
         manifest.boards.length
             ? `No board's name contains ${filters.join(' or ')}.`
@@ -253,16 +270,18 @@ async function untilDrawn(page: Page): Promise<void> {
 }
 
 // Loads a page at the board's size, freezes it, and returns a screenshot of
-// its [data-compare="root"] (or the page, when there's none) plus the boxes of
-// its masks and sections, relative to what was captured. Side 0 is the board,
-// side 1 the build. `masked` fills the masks in the page, so whatever is drawn
-// over one, such as a dialog, is still compared.
+// its [data-compare="root"] (or the page, when there's none, or with `outer`
+// the page's outermost element) plus the boxes of its masks and sections,
+// relative to what was captured. Side 0 is the board, side 1 the build.
+// `masked` fills the masks in the page, so whatever is drawn over one, such as
+// a dialog, is still compared.
 async function capture(
     browser: Browser,
     url: string,
     board: Board,
     side: 0 | 1,
-    masked: boolean
+    masked: boolean,
+    outer = false
 ): Promise<Captured> {
     const page = await browser.newPage({
         viewport: { width: board.width, height: board.height ?? 900 },
@@ -294,7 +313,9 @@ async function capture(
             requestAnimationFrame(() => requestAnimationFrame(done))
         );
     });
-    const root = await page.$('[data-compare="root"]');
+    const root =
+        (await page.$('[data-compare="root"]')) ??
+        (outer ? await page.$('body > *') : null);
     const shot = root
         ? await root.screenshot({ animations: 'disabled' })
         : await page.screenshot({
@@ -486,9 +507,9 @@ async function compare(
     };
 }
 
-const boardHtml = (board: Board): string =>
+const boardHtml = (board: Board | Reference): string =>
     resolve(reference, `${board.file ?? board.name}.html`);
-const boardPng = (board: Board): string =>
+const boardPng = (board: Board | Reference): string =>
     join(reference, `${board.file ?? board.name}.png`);
 
 const needsSite = boards.some((board) => board.page !== undefined);
@@ -513,6 +534,18 @@ if (renderReferences) {
             false
         );
         await mkdir(dirname(boardPng(board)), { recursive: true });
+        await writeFile(boardPng(board), PNG.sync.write(png));
+        console.log(`rendered ${boardPng(board)}`);
+    }
+    for (const board of references) {
+        const { png } = await capture(
+            browser,
+            `file://${boardHtml(board)}`,
+            board,
+            0,
+            false,
+            true
+        );
         await writeFile(boardPng(board), PNG.sync.write(png));
         console.log(`rendered ${boardPng(board)}`);
     }
