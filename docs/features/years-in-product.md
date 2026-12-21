@@ -22,7 +22,8 @@ copy it is a `<time>` whose tooltip gives the start month and year.
 - **A blurb shows the figure with `<CareerLength />`**, which is why `hero.mdx`
   is `.mdx`. A component or page reads the date through `getCareerStart()`.
 - **`public/og.png` is the exception**: the sharing card is a static image, so
-  its figure is baked in and redrawn by hand (README `## Todo`, Sharing).
+  its figure is baked in and redrawn by hand each December, from its board
+  (`docs/design/specs/assets.md`).
 
 ## Lives in
 
