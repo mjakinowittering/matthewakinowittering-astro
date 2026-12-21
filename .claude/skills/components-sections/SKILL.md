@@ -127,7 +127,6 @@ Takes `metaData: { title?, description?, additionalMetaTags?, noindex? }`.
   Twitter card (`summary_large_image`, with the same image and alt).
   `noindex: true` swaps the canonical and `og:url` for
   `<meta name="robots" content="noindex">`
-- Figtree and Permanent Marker load from Google Fonts here
 
 It is also the page shell `CLAUDE.md`'s Accessibility section sets out:
 `<html lang="en-GB">`, the viewport tag, and the "Skip to content" link as the

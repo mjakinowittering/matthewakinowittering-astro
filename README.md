@@ -77,39 +77,27 @@ there.
 #### Tooling
 
 - [ ] Make `npm run compare` exit 0. Lore's compare fails on any pixel that
-      differs from a board's `.html`. Since 21 December 2026 the homepage boards
-      draw the site's copy and screenshots, but the full run that day still had
-      28 of 30 rows differing, and not only in the glyphs. Pixels by section, as
-      phone / tablet / desktop:
-    - **Header** 0 / 22 / 22, **How I work** 1 / 1 / 1, **404** 3 on the phone
-      and 25 on desktop (22 header, 3 main): text in the same place on both
-      sides, so probably the fonts (the next item)
-    - **Hero** 23,740 / 41 / 41: on the phone the build's stat cards sit 16px
-      higher (a 40px gap where the board has 56px); the rest is glyph-sized
-    - **Projects** 7,527 / 15,931 / 13,283: nearly all inside the two
+      differs from a board's `.html`. With the fonts self-hosted, the full run
+      on 21 December 2026 had 16 of 30 rows differing. The 404 boards, the
+      header and How I work match at every width, and Contact matches on tablet
+      and desktop. What remains, in pixels by section, as phone / tablet /
+      desktop:
+    - **Hero** 23,720 / 7 / 7: on the phone the build's stat cards sit 16px
+      higher (a 40px gap where the board has 56px); on tablet and desktop the
+      seven are scattered inside the photo, which the build serves as WebP
+    - **Projects** 7,419 / 15,823 / 13,175: nearly all inside the two
       screenshots, the same artwork at the same size, but the build serves WebP
       and the board a PNG
-    - **Career** 2,351 / 2,594 / 2,595: organisation links are weight 700 in the
+    - **Career** 2,283 / 2,524 / 2,525: organisation links are weight 700 in the
       build, 600 on the board
-    - **Learning** 65,129 / 85,717 / 94,709: `box-content` makes the degree icon
+    - **Learning** 65,199 / 85,747 / 94,739: `box-content` makes the degree icon
       and each provider's toggle 3px bigger and the provider rows taller than
       the board's; the spaces around the `·` between the degree's dates and
       university are lost; on the phone, provider names start 6px further left
       and course rows are 2px taller
-    - **Contact** 3,515 / 12 / 12: on the phone the build ends 8px lower, below
+    - **Contact** 3,513 / 0 / 0: on the phone the build ends 8px lower, below
       the footer text, and the heading's second line and the button labels sit
       1px higher
-- [ ] Bundle the fonts with the build: `Layout.astro` loads Figtree and
-      Permanent Marker from Google Fonts, while the boards load the same faces
-      from the woff2 files in `docs/design/reference/fonts/`, so the two render
-      different glyphs and the page depends on a third-party request. Self-host
-      those woff2 files (400 to 800 for Figtree, 400 for Permanent Marker) with
-      `@font-face` in `src/styles/global.css`, drop the Google Fonts `<link>`s
-      and preconnects, keep the fallbacks, and update the Type row in
-      `CLAUDE.md`'s Stack and the `styling` skill. Check the nav and 404 glyph
-      diffs afterwards. Until then `npm run compare` also needs
-      `fonts.googleapis.com`: where it is blocked, the build falls back to
-      system fonts and every section differs.
 - [ ] Let `npm run compare -- --render-references` render boards outside the
       manifest: it only reaches manifest boards, so `screens/og-image`,
       `components/favicon` and `components/header-storyboard` got their `.png`s

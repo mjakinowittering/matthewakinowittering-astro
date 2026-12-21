@@ -165,11 +165,11 @@ measured contrast. The roles:
 
 ### Type
 
-- **Figtree** (Google Fonts) for everything: headings 800, buttons and labels
-  600 to 700, body 400 to 500. It replaces Public Sans. Fallback
+- **Figtree** for everything: headings 800, buttons and labels 600 to 700, body
+  400 to 500. It replaces Public Sans. Fallback
   `ui-sans-serif, system-ui, sans-serif`.
-- **Permanent Marker** (Google Fonts, weight 400) is the sharpie, used only
-  under the marker rule below. Fallback ending in `cursive`.
+- **Permanent Marker** (weight 400) is the sharpie, used only under the marker
+  rule below. Fallback ending in `cursive`.
 - Scale at desktop: hero `<h1>` 58px, section `<h2>` 40px, the How I work
   statement 36px, card `<h3>` 24 to 28px, row `<h3>` 19 to 22px, lead body 18.5
   to 19px, body 16px, meta 12.5px in uppercase. Headings step down at phone
