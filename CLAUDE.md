@@ -130,22 +130,22 @@ invariants; the skill is the _how_.
 
 ## Stack
 
-| Concern         | Choice                                                           |
-| --------------- | ---------------------------------------------------------------- |
-| Framework       | Astro 7, static output                                           |
-| Language        | TypeScript                                                       |
-| Runtime         | Node 22.18 or later, pinned in `.nvmrc`                          |
-| Content         | Markdown in Astro content collections, validated with Zod        |
-| UI copy         | Paraglide JS, English only, in `messages/en.json`                |
-| Styling         | Tailwind CSS v4 via `@tailwindcss/vite`                          |
-| Type            | Figtree, and Permanent Marker for the marker rule (Google Fonts) |
-| Icons           | HugeIcons Free (`@hugeicons/core-free-icons`), as static SVG     |
-| Dates           | date-fns                                                         |
-| Formatting      | Prettier (Astro, import-sort and Tailwind plugins), from lore    |
-| Linting         | ESLint 10 (TypeScript, Astro, Tailwind)                          |
-| Visual checks   | Playwright and pixelmatch `npm run compare`, from lore           |
-| Package manager | npm                                                              |
-| Hosting         | GitHub Pages, `matthew.akinowittering.com`                       |
+| Concern         | Choice                                                         |
+| --------------- | -------------------------------------------------------------- |
+| Framework       | Astro 7, static output                                         |
+| Language        | TypeScript                                                     |
+| Runtime         | Node 22.18 or later, pinned in `.nvmrc`                        |
+| Content         | Markdown in Astro content collections, validated with Zod      |
+| UI copy         | Paraglide JS, English only, in `messages/en.json`              |
+| Styling         | Tailwind CSS v4 via `@tailwindcss/vite`                        |
+| Type            | Figtree, and Permanent Marker for the marker rule, self-hosted |
+| Icons           | HugeIcons Free (`@hugeicons/core-free-icons`), as static SVG   |
+| Dates           | date-fns                                                       |
+| Formatting      | Prettier (Astro, import-sort and Tailwind plugins), from lore  |
+| Linting         | ESLint 10 (TypeScript, Astro, Tailwind)                        |
+| Visual checks   | Playwright and pixelmatch `npm run compare`, from lore         |
+| Package manager | npm                                                            |
+| Hosting         | GitHub Pages, `matthew.akinowittering.com`                     |
 
 There is no test suite. The build and a link check are the tests: every content
 file is parsed against its schema, so a bad date, a missing field or a malformed

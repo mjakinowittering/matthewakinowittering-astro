@@ -74,10 +74,12 @@ they only ever divide. A new token or pairing is measured and added here.
 
 ## Type
 
-`font-sans` is Figtree and `font-marker` is Permanent Marker, both loaded in
-`Layout.astro` from Google Fonts. The marker is only for the five places the
-marker rule in **`design-brief`** names, always real text, never body copy.
-Sizes in use; reuse a step rather than adding one:
+`font-sans` is Figtree and `font-marker` is Permanent Marker, both self-hosted:
+`@font-face` rules in `global.css` load the Latin woff2 files in
+`src/assets/fonts/`, the same files the boards load from
+`docs/design/reference/fonts/`. Nothing loads from Google Fonts. The marker is
+only for the five places the marker rule in **`design-brief`** names, always
+real text, never body copy. Sizes in use; reuse a step rather than adding one:
 
 | Role                           | Classes                                                                                 |
 | ------------------------------ | --------------------------------------------------------------------------------------- |
