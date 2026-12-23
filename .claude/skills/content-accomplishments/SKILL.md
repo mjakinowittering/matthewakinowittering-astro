@@ -1,8 +1,8 @@
 ---
 name: content-accomplishments
-description:
+description: >-
     The stat figures in src/content/accomplishments/ that the hero shows as
-    cards (1,200+, 250+, 150+). Use whenever the user wants to add, update or
+    cards (1,200+, 250+, 150+). Load when the user wants to add, update or
     remove a headline number, a stat, a metric or an achievement figure, or asks
     how the stat cards are ordered or formatted.
 ---

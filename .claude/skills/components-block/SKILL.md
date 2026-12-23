@@ -2,11 +2,11 @@
 name: components-block
 description: >-
     The shared primitives in src/components/ui/ (Section, SectionHead, Pill,
-    Card, Button, ExternalTextLink, Icon, Doodle), the page chrome in site/
+    Card, Tag, Button, ExternalTextLink, Icon, Doodle), the page chrome in site/
     (Nav, SiteFooter, BackToTop): their props, when to use each, and when a new
-    primitive is justified. Use whenever building or editing any section or
-    card, adding a button, link, pill or icon, changing the nav or footer, or
-    tempted to write a section wrapper, heading or link by hand.
+    primitive is justified. Load when building or editing any section or card,
+    adding a button, link, pill or icon, changing the nav or footer, or tempted
+    to write a section wrapper, heading or link by hand.
 ---
 
 # Block components

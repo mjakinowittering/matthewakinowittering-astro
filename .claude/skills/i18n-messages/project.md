@@ -1,4 +1,4 @@
-# Paraglide messages: this project
+# Paraglide messages: Matthew's site
 
 The site ships English only (`locales: ["en"]` in
 `project.inlang/settings.json`), with no locale switcher and no second file.

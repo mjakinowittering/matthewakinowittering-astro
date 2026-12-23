@@ -14,8 +14,8 @@ Live at [matthew.akinowittering.com](https://matthew.akinowittering.com).
 
 ## Setup
 
-Needs Node 22.18 or later, pinned in `.nvmrc` (`nvm use` picks it up), so
-`npm run compare` can run its TypeScript directly. Then:
+Needs Node 22.23.4 or later, as Astro does. `.nvmrc` asks for the current LTS,
+which is what CI runs, so `nvm install` then `nvm use` picks it up. Then:
 
 ```sh
 npm install
@@ -66,9 +66,8 @@ an existing organisation. Add the organisation under
 ## Deployment
 
 Pushing to `main` builds and deploys to GitHub Pages via
-`.github/workflows/build-and-deploy.yml`. There is no separate staging
-environment, so work is merged into `develop` first and released to `main` from
-there.
+`.github/workflows/deploy.yml`. There is no separate staging environment, so
+work is merged into `develop` first and released to `main` from there.
 
 ## Todo
 
@@ -100,7 +99,7 @@ there.
       allow: the `image()` schema infers `format` as optional, though Astro's
       own `ImageFunction` declares it required, so the card copies `img` with
       `format` narrowed rather than passing it straight to `<Image>`. Still
-      needed on Astro 7.3.8; retry after the next upgrade with
+      needed on Astro 7.5.3; retry after the next upgrade with
       `npm run astro check`.
 - [ ] Unpin `eslint-plugin-tailwindcss` from exactly `4.0.6` once it understands
       Tailwind v4 line heights: from 4.4.0 its `no-unnecessary-arbitrary-value`
@@ -108,6 +107,17 @@ there.
       `leading-*` number as a multiple of `--spacing`, so its `--fix` would
       collapse every line height. Retry with `npm run lint` on each new plugin
       release; warnings on `leading-[…]` mean it is still wrong.
+- [ ] Decide whether to take Hugeicons 4.5's redrawn mail icon:
+      `@hugeicons/core-free-icons` is pinned at exactly `4.3.5` because 4.5.1
+      redraws the mail icon, which fails `npm run compare` on every header and
+      contact board. Either keep the pin, or take the new icon and re-export the
+      boards from Claude design (`design-reference`) before unpinning.
+- [ ] Split the project skills that run past `writing-skills`' guide of about
+      150 lines: `design-brief` (447) and `components-block` (239). Split where
+      the triggers differ, such as `design-brief`'s look and rules apart from
+      its section-by-section layout and copy, so each loads only for its own
+      work. Lore's own `handoff` and `todo` run long too, but those are a
+      `lore push`, not a change here.
 
 ### Manual testing
 

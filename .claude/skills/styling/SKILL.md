@@ -1,9 +1,9 @@
 ---
 name: styling
-description:
+description: >-
     Colour tokens, typography scale, content body styling and Tailwind v4
-    conventions, with src/styles/global.css as their home. Use whenever writing
-    or changing class strings, picking a colour, font size or spacing, styling
+    conventions, with src/styles/global.css as their home. Load when writing or
+    changing class strings, picking a colour, font size or spacing, styling
     content body text, adding a token, or fixing anything that looks
     off-palette.
 ---
