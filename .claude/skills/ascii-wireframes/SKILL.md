@@ -1,6 +1,6 @@
 ---
 name: ascii-wireframes
-description:
+description: >-
     Draw ASCII wireframes of UI changes, and sequence diagrams of data flows,
     for the user to approve before anything is built. Load before planning or
     building any change a user will see (a new screen, component, state, or a

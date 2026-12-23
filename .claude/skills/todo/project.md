@@ -1,4 +1,4 @@
-# Todo review: this project
+# Todo: this project
 
 ## The lists
 
