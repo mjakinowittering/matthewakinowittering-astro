@@ -1,8 +1,8 @@
 ---
 name: project-structure
-description:
+description: >-
     The folder tree, where each kind of file belongs, and the page's section
-    order and anchor ids. Use whenever locating a file, deciding where a new
+    order and anchor ids. Load when locating a file, deciding where a new
     component, content file, image or helper should go, or changing the order or
     navigation of the page sections, even if the task only mentions one file.
 ---
@@ -14,9 +14,9 @@ description:
 ```
 ├── CLAUDE.md                      always-on rules
 ├── .lore.json                     what lore manages here, and the commit last pulled
-├── .nvmrc                         the Node version (22.18), read by both workflows
+├── .nvmrc                         lts/*, for nvm use; CI's workflows pick the LTS themselves
 ├── .claude/skills/                skills, one folder each; lore's carry a project.md
-├── .github/workflows/build-and-deploy.yml build + deploy to GitHub Pages on push to main
+├── .github/workflows/             ci, compare and deploy from lore, links our own (CLAUDE.md, Stack)
 ├── astro.config.mjs               the mdx integration, Tailwind and Paraglide Vite plugins, site
 ├── docs/design/reference/         the approved boards and manifest.json: the visual source of truth
 ├── docs/features/                 one doc per feature, indexed in its README.md

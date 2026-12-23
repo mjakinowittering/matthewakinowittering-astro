@@ -1,8 +1,8 @@
 ---
 name: content-projects
-description:
+description: >-
     The project cards in src/content/projects/, with their description, tags,
-    screenshot and live/source links. Use whenever the user wants to add a side
+    screenshot and live/source links. Load when the user wants to add a side
     project, app, tool or build to the site, update a project's screenshot or
     links, reorder projects, or remove one.
 ---

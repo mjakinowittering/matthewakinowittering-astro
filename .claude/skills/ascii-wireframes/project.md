@@ -1,4 +1,4 @@
-# ASCII wireframes: this project
+# ASCII wireframes: Matthew's site
 
 **Load `design-brief` before drawing**, and check each drawing against it before
 showing it. Where a board in `docs/design/reference/` already draws the element,

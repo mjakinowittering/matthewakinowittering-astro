@@ -87,36 +87,6 @@ specifics, and any rule it overrides under `## Overrides`.
 
 <!-- /lore:core/skills -->
 
-## Project skills
-
-Each domain's full patterns, worked examples and workflows. **Load the matching
-skill before substantive work in its domain**: the rules in this file are the
-invariants; the skill is the _how_.
-
-| Skill                     | Load when working on…                                                                                                                                               |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `design-brief`            | why the page looks and reads as it does: any visible change, the section order, or hero, how-I-work, projects, learning or contact copy                             |
-| `project-structure`       | locating a file, deciding where a new file belongs, the page's section order and anchors                                                                            |
-| `content-blurbs`          | the section copy in `src/content/blurbs/`: hero, How I work, Career intro, contact                                                                                  |
-| `content-organisations`   | adding or editing an employer, trainer or university in `src/content/organisations/`                                                                                |
-| `content-accomplishments` | the hero's stat figures in `src/content/accomplishments/`, their values, captions and order                                                                         |
-| `content-events`          | adding or editing a role, course or degree in `src/content/events/`, its dates, link and body copy                                                                  |
-| `rewrite-course`          | turning pasted course material into the house style for one training event (`/rewrite-course <path>`)                                                               |
-| `content-projects`        | the project cards in `src/content/projects/`, their screenshots, tags and links                                                                                     |
-| `content-gists`           | the "Notes and snippets" rows in `src/content/gists/`                                                                                                               |
-| `components-block`        | the shared primitives in `src/components/ui/` (Section, SectionHead, Pill, Card, Tag, Button, ExternalTextLink, Icon, Doodle), `site/` (Nav, SiteFooter, BackToTop) |
-| `components-sections`     | the page sections in `src/components/sections/` and their `entries/`, joining events to organisations, `Layout.astro`, `pages/`, adding a section                   |
-| `styling`                 | colour tokens, typography, content body styling, Tailwind v4 in `src/styles/global.css` and class strings                                                           |
-
-> When a skill contradicts a stale line here, the skill is the more detailed
-> source, but the rules in this file always hold regardless of which skill is
-> loaded.
-
-> **Why versus how.** `design-brief` is the record of the design and why it is
-> so; `design-reference` covers the boards that draw it exactly; the domain
-> skills describe how the code does it today. A visible change follows all
-> three, and updates the domain skill in the same PR.
-
 ---
 
 ## Stack
@@ -125,7 +95,7 @@ invariants; the skill is the _how_.
 | --------------- | -------------------------------------------------------------- |
 | Framework       | Astro 7, static output                                         |
 | Language        | TypeScript                                                     |
-| Runtime         | Node 22.18 or later, pinned in `.nvmrc`                        |
+| Runtime         | Node 22.23.4 or later, as Astro needs; `.nvmrc` picks the LTS  |
 | Content         | Markdown in Astro content collections, validated with Zod      |
 | UI copy         | Paraglide JS, English only, in `messages/en.json`              |
 | Styling         | Tailwind CSS v4 via `@tailwindcss/vite`                        |
@@ -140,8 +110,18 @@ invariants; the skill is the _how_.
 
 There is no test suite. The build and a link check are the tests: every content
 file is parsed against its schema, so a bad date, a missing field or a malformed
-URL fails the build, and lychee checks every link on the built page. Both run on
-every PR in `.github/workflows/ci.yml`, with lint and the type check.
+URL fails the build, and lychee checks every link on the built page.
+
+| Workflow      | Runs                                       | From          |
+| ------------- | ------------------------------------------ | ------------- |
+| `ci.yml`      | lint, `astro check` and build, on every PR | lore, `astro` |
+| `compare.yml` | `npm run compare`, on every PR             | lore, `web`   |
+| `links.yml`   | build, then lychee over `dist/`, every PR  | this project  |
+| `deploy.yml`  | build and deploy, on every push to `main`  | lore, `pages` |
+
+Each PR check (`Lint · Check · Build`, `Compare boards`, `Check links`) is
+required by a ruleset on both `main` and `develop`, so a red check blocks the
+merge. A renamed job must be renamed in both rulesets too.
 
 ### Commands
 
@@ -158,13 +138,11 @@ every PR in `.github/workflows/ci.yml`, with lint and the type check.
 
 ### Deployment
 
-`.github/workflows/build-and-deploy.yml` builds and deploys to GitHub Pages on
-every push to `main`. There is no staging environment: **pushing to** `main`
-**publishes**. Work lands on `develop` through PRs, and `main` only moves when
-`develop` is released into it (see `branch-and-commit`). `ci.yml` checks every
-PR and is a required check on both `main` and `develop`. The domain's one home
-is `public/CNAME`; `site` in `astro.config.mjs` and `Host` in
-`public/robots.txt` must agree with it.
+`deploy.yml` builds and deploys to GitHub Pages on every push to `main`. There
+is no staging environment: **pushing to** `main` **publishes**. Work lands on
+`develop` through PRs, and `main` only moves when `develop` is released into it
+(see `branch-and-commit`). The domain's one home is `public/CNAME`; `site` in
+`astro.config.mjs` and `Host` in `public/robots.txt` must agree with it.
 
 ## Data model
 
@@ -242,7 +220,6 @@ but never break a rule here because a skill wasn't loaded.
 
 ### Writing
 
-- British English throughout, as lore's Code block says
 - **No em dashes** in site copy (anything under `src/content/`), use a comma or
   restructure the sentence. The en dash `–` in a date range
   (`Aug 2019 – Present`) is correct and stays
@@ -333,11 +310,12 @@ these rules and the code is a Bugs item in `README.md`'s Todo list.
 
 ### Workflow, for this site
 
-- A visible change follows `design-brief` as well as the wireframe and the
-  boards
+- A visible change follows all three records of the design: `design-brief` for
+  what it is and why, the boards and wireframe for exactly how it looks
+  (`design-reference`, `ascii-wireframes`), and the domain skill for how the
+  code does it today, which is updated in the same PR
 - The project's checks before committing, after format and lint, are
-  `npx astro check` and `npm run build`, with `npm run compare` for anything a
-  board draws
+  `npx astro check` and `npm run build`
 - Before opening a PR with a visible change: a keyboard-only pass and a screen
   reader pass (VoiceOver or NVDA) over what changed. Automated checks such as
   axe are welcome, but raise them first: they are new tooling

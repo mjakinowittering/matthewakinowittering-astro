@@ -1,10 +1,10 @@
 ---
 name: content-gists
-description:
+description: >-
     The GitHub gists in src/content/gists/, listed as "Notes and snippets" at
-    the bottom of the Projects section. Use whenever the user wants to add,
-    rename, reorder or remove a gist, a snippet or a setup guide on the site, or
-    a gist's language tag or link needs changing.
+    the bottom of the Projects section. Load when the user wants to add, rename,
+    reorder or remove a gist, a snippet or a setup guide on the site, or a
+    gist's language tag or link needs changing.
 ---
 
 # Gists

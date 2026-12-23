@@ -1,10 +1,4 @@
-# Branch and commit: this project
-
-## Deploy target
-
-Every push to `main` builds and deploys the live site to GitHub Pages through
-`.github/workflows/build-and-deploy.yml`. There is no staging environment, so a
-release is a publish. Before one, build `develop` and look at the page.
+# Branch and commit: Matthew's site
 
 ## Prefixes
 
@@ -28,12 +22,7 @@ docs/sync-skills-with-claude-md
 On top of the checks in `CLAUDE.md` (Workflow), anything added to `src/content/`
 has been found on the built page. There is no pre-commit hook.
 
-## PR checks
-
-`.github/workflows/ci.yml` runs on every PR and is a required check on both
-`main` and `develop`: `npm run lint` (Prettier, then ESLint), `npx astro check`,
-`npm run build`, and a lychee check of every link in `dist/`. It does not run
-`npm run compare`.
+## PR body
 
 A PR with a visible change also needs the keyboard-only pass and the screen
 reader pass (VoiceOver or NVDA) that `CLAUDE.md` asks for. Say in the PR body
