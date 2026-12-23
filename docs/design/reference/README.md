@@ -6,30 +6,29 @@ Where these files and the code disagree, the code is wrong, unless the
 difference is listed under Intended differences. Where `design-brief` and these
 files disagree, these files win.
 
-| Board                               | Size     | Renders from | What it is                            |
-| ----------------------------------- | -------- | ------------ | ------------------------------------- |
-| `screens/home-phone`                | 390px    | `/`          | Homepage, phone                       |
-| `screens/home-tablet`               | 1024px   | `/`          | Homepage, tablet and small laptop     |
-| `screens/home-desktop`              | 1280px   | `/`          | Homepage, desktop                     |
-| `screens/404-phone`                 | 390px    | `/404`       | 404 page, phone                       |
-| `screens/404-desktop`               | 1280px   | `/404`       | 404 page, desktop                     |
-| `screens/og-image`                  | 1200×630 | not compared | Open Graph image, `public/og.png`     |
-| `components/favicon`                | 1200×600 | not compared | Favicon and home-screen icon          |
-| `components/header-storyboard`      | 2254px   | not compared | The header and back to top on scroll  |
+| Board                          | Size      | Renders from | What it is                           |
+| ------------------------------ | --------- | ------------ | ------------------------------------ |
+| `screens/home-phone`           | 390px     | `/`          | Homepage, phone                      |
+| `screens/home-tablet`          | 1024px    | `/`          | Homepage, tablet and small laptop    |
+| `screens/home-desktop`         | 1280px    | `/`          | Homepage, desktop                    |
+| `screens/404-phone`            | 390px     | `/404`       | 404 page, phone                      |
+| `screens/404-desktop`          | 1280px    | `/404`       | 404 page, desktop                    |
+| `screens/og-image`             | 1200×630  | not compared | Open Graph image, `public/og.png`    |
+| `components/favicon`           | 1200×600  | not compared | Favicon and home-screen icon         |
+| `components/header-storyboard` | 2254×1480 | not compared | The header and back to top on scroll |
 
-Each board is a `.html`, with a `.png` of it rendered on this machine. The
-three homepage boards are the same mark-up, drawn at three widths.
-`npm run compare -- --render-references <name>` renders only boards in the
-manifest, so the last three were rendered by screenshotting each board's outer
-`<div>` at its size (README `## Todo`, Bugs).
+Each board is a `.html`, with a `.png` of it rendered on this machine by
+`npm run compare -- --render-references <name>`. The three homepage boards are
+the same mark-up, drawn at three widths.
 
 The first five are boards in `manifest.json`, compared by `npm run compare`
 section by section. Their sections are crop bands (`sectionsAsBands`): each
 runs from its top to the next one's, so the gaps between sections and the
 footer are compared too.
 
-The other three aren't in the manifest, because no page of the build renders
-them. `og-image` is the static `public/og.png`, redrawn from this board by hand.
+The other three are `references` in `manifest.json`: never compared, because
+no page of the build renders them, but rendered to `.png` with the rest.
+`og-image` is the static `public/og.png`, redrawn from this board by hand.
 `favicon` draws `public/favicon.svg` and the icons `npm run favicons` makes from
 it. `header-storyboard` is a behaviour board: five phone frames of the header
 and back to top as you scroll, with the rules beneath them.
