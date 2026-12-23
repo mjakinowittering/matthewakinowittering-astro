@@ -108,10 +108,6 @@ work is merged into `develop` first and released to `main` from there.
       its `--fix` would break every line height. Still wrong in 4.4.0 and
       4.4.1-beta.1, and the rule has no options. Retry with `npm run lint` on
       each new plugin release; warnings on `leading-[…]` mean it is still wrong.
-- [ ] Take Hugeicons 4.5's redrawn icons: `@hugeicons/core-free-icons` is pinned
-      at exactly `4.3.5`, while the Website canvas and the boards now draw
-      4.5.1's mail, navigation, briefcase and chat bubble. Upgrade the package
-      and unpin it, so the build matches the boards again.
 - [ ] Split the project skills that run past `writing-skills`' guide of about
       150 lines: `design-brief` (447) and `components-block` (239). Split where
       the triggers differ, such as `design-brief`'s look and rules apart from
