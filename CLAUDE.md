@@ -78,21 +78,12 @@ lives elsewhere:
 
 <!-- lore:core/skills -->
 
-## Shared skills
+## Skills
 
-These come from lore. **Load the matching skill before substantive work in its
-domain.** Where a skill folder holds a `project.md`, read that too: it carries
-this project's specifics.
-
-| Skill               | Load when…                                                                                      |
-| ------------------- | ----------------------------------------------------------------------------------------------- |
-| `handoff`           | handing a feature from Claude.ai to Claude Code on a branch; a kickoff prompt or a `HANDOFF.md` |
-| `todo-review`       | entering plan mode, for any plan; the README `## Todo` section: show, plan, add or prune        |
-| `branch-and-commit` | starting an approved plan, naming a branch, staging, writing a commit, pushing, a PR, a release |
-| `ascii-wireframes`  | any change a user will see, before it's built; a data flow worth a sequence diagram             |
-| `design-reference`  | a design export from Claude design arrives, a board changes, or `npm run compare` runs          |
-| `feature-docs`      | a feature is added or changes how it behaves; finding where a feature's rules live              |
-| `i18n-messages`     | adding or editing a UI string or message key in `messages/en.json`                              |
+Claude Code lists every skill, lore's and this project's own, with when to load
+it. **Load the matching skill before substantive work in its domain.** Where a
+skill folder holds a `project.md`, read that too: it carries this project's
+specifics, and any rule it overrides under `## Overrides`.
 
 <!-- /lore:core/skills -->
 
@@ -364,13 +355,26 @@ these rules and the code is a Bugs item in `README.md`'s Todo list.
 - No `console.log` in committed code; `console.error` only for genuine,
   otherwise-invisible failures.
 - A fire-and-forget promise (`void doThing()`) always carries a `.catch`.
-- All UI copy goes through Paraglide (`m.*`), errors included (`i18n-messages`).
 - **British English** in copy, docs and comments: organisation, prioritise,
   behaviour.
 - Formatting, import order and class order are Prettier's job. A PostToolUse
   hook runs `npm run format` after every edit; never hand-sort.
 
 <!-- /lore:core/code -->
+
+<!-- lore:web/ui -->
+
+## UI
+
+- All UI copy goes through Paraglide (`m.*`), errors included (`i18n-messages`).
+- **Draw before building**: any change a user will see gets an ASCII wireframe
+  the user approves first (`ascii-wireframes`), unless an approved board in
+  `docs/design/reference/` already draws it.
+- **Match the boards**: anything with a board is checked with `npm run compare`
+  until every row reads 0 pixels, and the whole run exits 0 before committing
+  and handing over (`design-reference`).
+
+<!-- /lore:web/ui -->
 
 ---
 
@@ -379,22 +383,18 @@ these rules and the code is a Bugs item in `README.md`'s Todo list.
 ## Workflow
 
 - **Plan against the current `develop`**: check `git status`, then
-  `git switch develop && git pull --ff-only` before exploring for a plan
-  (`todo-review` holds the plan's shape).
+  `git switch develop && git pull --ff-only` before exploring for a plan (`todo`
+  holds the plan's shape).
 - **Designed on Claude.ai, built in Claude Code**: a feature talked through and
   drawn on Claude.ai reaches Claude Code as a pushed branch with a `HANDOFF.md`
   plan, picked up from a kickoff prompt (`handoff`).
-- **Draw before building**: any change a user will see gets an ASCII wireframe
-  the user approves first (`ascii-wireframes`), unless an approved board in
-  `docs/design/reference/` already draws it.
-- **Match the boards**: anything with a board is checked with `npm run compare`
-  until every row reads 0 pixels, and the whole run exits 0 before handing over
-  (`design-reference`).
 - **One branch per plan**: `feature/…`, `bug/…` or `docs/…`, cut off `develop`
   as the plan's first step. PRs target `develop`; `main` is production and only
   moves in a release (`branch-and-commit`).
 - **Before committing**: `npm run format`, `npm run lint`, then the project's
-  check and test scripts and `npm run compare`, all clean.
+  check and test scripts, all clean.
+- **CI checks every PR**: the stack's `ci.yml` and web's `compare.yml` run the
+  same checks again, and a PR merges only once they pass.
 - **Hand over** by listing every file created or modified, and any assumption
   the request didn't make explicit. Kaizen fixes in files you touched are
   welcome: name them in the handover rather than slipping them in.

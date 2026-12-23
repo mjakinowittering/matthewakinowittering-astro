@@ -1,6 +1,6 @@
 ---
-name: todo-review
-description:
+name: todo
+description: >-
     Work through the `## Todo` section in README.md and its three lists, `###
     Bugs` (something already built that doesn't behave as intended), `###
     Features` (work not yet built, plus the decisions and chores that go with
@@ -8,12 +8,11 @@ description:
     by hand once released). Pick one or more items and plan them together, write
     a new item into the right list, or prune items that are already done or
     redundant. Load whenever plan mode is entered, since it holds the plan's
-    shape, and when the user runs `/todo-review`, or asks to review the todo
-    list, pick up a todo or a bug, add to the features or bugs, or clear out
-    stale ones.
+    shape, and when the user runs `/todo`, or asks to review the todo list, pick
+    up a todo or a bug, add to the features or bugs, or clear out stale ones.
 ---
 
-# Todo review
+# Todo
 
 `README.md`'s final `## Todo` section holds three lists. If it doesn't exist
 yet, add it with all three headings, empty.
@@ -155,9 +154,8 @@ user disagrees, just move it.
 
 ## 2c. Prune the list
 
-Default scope is all three lists; the user may name items
-(`/todo-review prune 3,7`) or a list (`prune the bugs`). A named item is still
-only a candidate.
+Default scope is all three lists; the user may name items (`/todo prune 3,7`) or
+a list (`prune the bugs`). A named item is still only a candidate.
 
 Check every candidate **against the code**, never memory. Remove only on
 evidence:

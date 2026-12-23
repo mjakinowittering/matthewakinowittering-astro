@@ -1,39 +1,7 @@
 // Managed by lore. Screenshots what the build renders and compares it, pixel by
-// pixel, with the approved boards in docs/design/reference/. How boards, the
-// manifest and this loop work is in the design-reference skill.
-//
-//   npm run compare                         build what's needed, compare every board
-//   npm run compare -- title scores         only boards whose name contains a word
-//   npm run compare -- --no-build           compare what's already built
-//   npm run compare -- --render-references  re-export each board's .png from its .html
-//
-// `references` in manifest.json are boards nothing in the build renders, such
-// as an Open Graph image: --render-references renders their .png from their
-// .html too, by their [data-compare="root"] or else their outermost element,
-// and a plain compare never looks at them.
-//
-// Each board in manifest.json is rendered from a page of the built site
-// (`page`) or a Storybook story (`story`). Writes, per board, into .compare/:
-//   <name>.png        the build
-//   <name>-side.png   board | build | diff, side by side
-//   <name>-diff.png   the pixelmatch diff on its own
-// and the same three for each section, cropped from both by the section's own
-// box, so a shift in one section doesn't show as a diff in every one below it.
-// With `sectionsAsBands`, a section is instead a full-width band from its top to
-// where the next one starts, the last to the end, so gaps between sections and
-// a footer after the last are compared too.
-//
-// [data-compare-mask], <video> and <canvas> are filled magenta on both sides
-// before diffing, so live media never counts but its size and place do.
-// The build is waited for while anything on it is aria-busy, as a diagram is
-// while it draws.
-//
-// `vsHtml` (the board's .html rendered here, on this machine) is the number to
-// drive to zero. `percent` compares with the exported .png, which carries the
-// exporting machine's text antialiasing. Any pixel that differs from the
-// .html (or more than COMPARE_MAX percent, if set), or any missing story, page
-// or section, fails the run.
-// Playwright's own Chromium is used unless COMPARE_CHROMIUM names another.
+// pixel, with the approved boards in docs/design/reference/. The manifest, the
+// flags, what it writes and how to read it are in the design-reference skill,
+// their one home: change them there with any change here.
 //
 // Node runs this TypeScript directly (type stripping, Node 22.18 and later).
 import { spawnSync } from 'node:child_process';
@@ -271,7 +239,7 @@ async function untilDrawn(page: Page): Promise<void> {
 
 // Loads a page at the board's size, freezes it, and returns a screenshot of
 // its [data-compare="root"] (or the page, when there's none, or with `outer`
-// the page's outermost element) plus the boxes of its masks and sections,
+// the page's outermost visible element) plus the boxes of its masks and sections,
 // relative to what was captured. Side 0 is the board, side 1 the build.
 // `masked` fills the masks in the page, so whatever is drawn over one, such as
 // a dialog, is still compared.
@@ -315,7 +283,11 @@ async function capture(
     });
     const root =
         (await page.$('[data-compare="root"]')) ??
-        (outer ? await page.$('body > *') : null);
+        (outer
+            ? await page.$(
+                  'body > :not(style, script, link, meta, template, noscript)'
+              )
+            : null);
     const shot = root
         ? await root.screenshot({ animations: 'disabled' })
         : await page.screenshot({

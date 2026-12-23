@@ -62,9 +62,8 @@ Branch `<prefix>/<description>`, cut from `develop` at `<short sha>`.
 - Anything not settled, and who decides it (or "None")
 ```
 
-The plan takes the shape `todo-review` gives a plan (files touched, tests and
-stories added, the docs it updates). Its first step, the branch, is already
-done.
+The plan takes the shape `todo` gives a plan (files touched, tests and stories
+added, the docs it updates). Its first step, the branch, is already done.
 
 ## On Claude.ai: prepare the branch
 
@@ -81,7 +80,7 @@ done.
       entries and README rows, and the fonts and images they load
       (`design-reference`). If a board has no `.png`, add a Plan step to run
       `npm run compare -- --render-references <name>`
-    - the README Todo items the branch closes or adds (`todo-review`)
+    - the README Todo items the branch closes or adds (`todo`)
     - any `CLAUDE.md` or skill change the feature brings
     - `HANDOFF.md`
 
@@ -126,11 +125,11 @@ own branch, never stacked on this one.
     run `npm install`.
 
 3. **Read HANDOFF.md**, everything under Read first, and the skills it names.
-   Then check its claims against the code, as `todo-review` checks a Todo item.
-   If one doesn't hold, or an open question blocks a step, stop and ask. Don't
-   plan around it.
+   Then check its claims against the code, as `todo` checks a Todo item. If one
+   doesn't hold, or an open question blocks a step, stop and ask. Don't plan
+   around it.
 4. **Name the session** with one pasteable `/rename <what it builds>` line, as
-   `todo-review` does.
+   `todo` does.
 5. **Build to the plan.** It was approved on Claude.ai, so don't ask for
    approval again. Draw a wireframe only for a visible change no board or
    approved wireframe covers. The Workflow in `CLAUDE.md` holds: boards match at
