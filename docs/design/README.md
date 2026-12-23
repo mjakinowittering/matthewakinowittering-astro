@@ -16,6 +16,10 @@ Precedence when they disagree: the reference boards, then `tokens.json` and
 
 ## Status
 
+On 23 December 2026 the mail, navigation, briefcase and chat bubble icons were
+redrawn from Hugeicons 4.5.1, in the Website canvas and in the homepage and 404
+boards alike. Nothing else on them changed.
+
 Synced with the Website canvas and the design system on 21 December 2026.
 Neither had changed since 4 December: `tokens.json` and `specs/` still match,
 and `src/styles/global.css` agrees with every token. The homepage boards had

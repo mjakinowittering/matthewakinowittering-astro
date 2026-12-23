@@ -102,16 +102,12 @@ work is merged into `develop` first and released to `main` from there.
       needed on Astro 7.5.3; retry after the next upgrade with
       `npm run astro check`.
 - [ ] Unpin `eslint-plugin-tailwindcss` from exactly `4.0.6` once it understands
-      Tailwind v4 line heights: from 4.4.0 its `no-unnecessary-arbitrary-value`
-      rule suggests `leading-1.2` for `leading-[1.2]`, but v4 reads a bare
-      `leading-*` number as a multiple of `--spacing`, so its `--fix` would
-      collapse every line height. Retry with `npm run lint` on each new plugin
-      release; warnings on `leading-[…]` mean it is still wrong.
-- [ ] Decide whether to take Hugeicons 4.5's redrawn mail icon:
-      `@hugeicons/core-free-icons` is pinned at exactly `4.3.5` because 4.5.1
-      redraws the mail icon, which fails `npm run compare` on every header and
-      contact board. Either keep the pin, or take the new icon and re-export the
-      boards from Claude design (`design-reference`) before unpinning.
+      Tailwind v4 line heights: from 4.1.0 its `no-unnecessary-arbitrary-value`
+      rule suggests `leading-1.2` for `leading-[1.2]`, but v4 makes no CSS for
+      `leading-1.2`, and reads `leading-1.25` as a multiple of `--spacing`, so
+      its `--fix` would break every line height. Still wrong in 4.4.0 and
+      4.4.1-beta.1, and the rule has no options. Retry with `npm run lint` on
+      each new plugin release; warnings on `leading-[…]` mean it is still wrong.
 - [ ] Split the project skills that run past `writing-skills`' guide of about
       150 lines: `design-brief` (447) and `components-block` (239). Split where
       the triggers differ, such as `design-brief`'s look and rules apart from
