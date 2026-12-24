@@ -1,8 +1,8 @@
 ---
 name: content-organisations
-description:
+description: >-
     Adding or editing an employer, course provider or university in
-    src/content/organisations/. Use whenever a new company, training provider or
+    src/content/organisations/. Load when a new company, training provider or
     university needs to appear on the site, when an organisation's name or link
     changes, or before adding a role or course for an organisation that doesn't
     exist yet.

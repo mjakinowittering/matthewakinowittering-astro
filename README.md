@@ -14,8 +14,8 @@ Live at [matthew.akinowittering.com](https://matthew.akinowittering.com).
 
 ## Setup
 
-Needs Node 22.18 or later, pinned in `.nvmrc` (`nvm use` picks it up), so
-`npm run compare` can run its TypeScript directly. Then:
+Needs Node 22.23.4 or later, as Astro does. `.nvmrc` asks for the current LTS,
+which is what CI runs, so `nvm install` then `nvm use` picks it up. Then:
 
 ```sh
 npm install
@@ -66,41 +66,12 @@ an existing organisation. Add the organisation under
 ## Deployment
 
 Pushing to `main` builds and deploys to GitHub Pages via
-`.github/workflows/build-and-deploy.yml`. There is no separate staging
-environment, so work is merged into `develop` first and released to `main` from
-there.
+`.github/workflows/deploy.yml`. There is no separate staging environment, so
+work is merged into `develop` first and released to `main` from there.
 
 ## Todo
 
 ### Bugs
-
-#### Tooling
-
-- [ ] Make `npm run compare` exit 0. Lore's compare fails on any pixel that
-      differs from a board's `.html`. With the body line height and the 404
-      pills fixed (4 December 2026), what is left is copy, course lists and
-      glyph rendering. By section (`vsHtml`, %): phone hero 4.5, projects 12.5,
-      how I work 0.7, career 1.8, learning 20.4, contact 1.2; tablet and desktop
-      hero, how I work, career and contact under 0.2; tablet projects 12.8,
-      learning 11.7; desktop projects 12.6, learning 10.9. Projects and Learning
-      are the copy and course lists from `src/content/`, which the boards froze,
-      and the hero is the years figure (the page derives 17+, the board froze
-      16+). The rest is single glyph pixels in text that sits at the same place
-      to the thousandth of a pixel on both sides: 22 in the tablet and desktop
-      nav links, 3 in each 404 board's main. The likely cause is the fonts: the
-      build loads Figtree from Google Fonts, the boards from their own static
-      woff2 files in `docs/design/reference/fonts/`. The YouDemo screenshot in
-      `src/content/projects/img/` is not the same file as the board's
-      `docs/design/reference/img/youdemo.png`; decide which is current. Then
-      either re-export the homepage boards from Claude design with the live copy
-      or mask the copy on both sides, and decide whether to self-host the
-      board's font files.
-- [ ] Let `npm run compare -- --render-references` render boards outside the
-      manifest: it only reaches manifest boards, so `screens/og-image`,
-      `components/favicon` and `components/header-storyboard` got their `.png`s
-      from a one-off Playwright screenshot of each board's outer `<div>`.
-      `scripts/compare.ts` comes from lore, so the fix belongs there (a
-      `references` list of extra board names and sizes, say), then `lore pull`.
 
 ### Features
 
@@ -110,16 +81,6 @@ there.
       `CLAUDE.md` asks for is still owed. Its layout has been checked at phone,
       tablet and desktop widths in the redesign; confirm with VoiceOver or NVDA
       that the card reads in order and that its `alt` text reads well aloud.
-
-#### Sharing
-
-- [ ] Redraw `public/og.png` with "17+ years in product": the sharing card bakes
-      the figure into the image, so it cannot derive it from `careerStart` as
-      the page does, and the page has read 17+ since December 2026
-      (`calcLengthInYears` counts the current month). Its source is
-      `docs/design/reference/screens/og-image.html`, which still draws 16+, so
-      the board needs the new figure first, from Claude design, then a 1200×630
-      render of it at device scale 1.
 
 #### Redesign
 
@@ -138,11 +99,28 @@ there.
       allow: the `image()` schema infers `format` as optional, though Astro's
       own `ImageFunction` declares it required, so the card copies `img` with
       `format` narrowed rather than passing it straight to `<Image>`. Still
-      needed on Astro 7.3.8; retry after the next upgrade with
+      needed on Astro 7.5.3; retry after the next upgrade with
       `npm run astro check`.
 - [ ] Unpin `eslint-plugin-tailwindcss` from exactly `4.0.6` once it understands
-      Tailwind v4 line heights: from 4.4.0 its `no-unnecessary-arbitrary-value`
-      rule suggests `leading-1.2` for `leading-[1.2]`, but v4 reads a bare
-      `leading-*` number as a multiple of `--spacing`, so its `--fix` would
-      collapse every line height. Retry with `npm run lint` on each new plugin
-      release; warnings on `leading-[…]` mean it is still wrong.
+      Tailwind v4 line heights: from 4.1.0 its `no-unnecessary-arbitrary-value`
+      rule suggests `leading-1.2` for `leading-[1.2]`, but v4 makes no CSS for
+      `leading-1.2`, and reads `leading-1.25` as a multiple of `--spacing`, so
+      its `--fix` would break every line height. Still wrong in 4.4.0 and
+      4.4.1-beta.1, and the rule has no options. Retry with `npm run lint` on
+      each new plugin release; warnings on `leading-[…]` mean it is still wrong.
+- [ ] Split the project skills that run past `writing-skills`' guide of about
+      150 lines: `design-brief` (447) and `components-block` (239). Split where
+      the triggers differ, such as `design-brief`'s look and rules apart from
+      its section-by-section layout and copy, so each loads only for its own
+      work. Lore's own `handoff` and `todo` run long too, but those are a
+      `lore push`, not a change here.
+
+### Manual testing
+
+#### Sharing
+
+- [ ] Check the sharing card shows 17+ on LinkedIn, after the release to `main`:
+      paste `https://matthew.akinowittering.com` into LinkedIn's
+      [Post Inspector](https://www.linkedin.com/post-inspector/), which also
+      refreshes LinkedIn's cached copy. The card's sticker should read "17+
+      years in product", not 16+.

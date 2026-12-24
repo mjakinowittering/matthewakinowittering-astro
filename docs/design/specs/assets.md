@@ -16,9 +16,9 @@ The brand's files and the rules for each, distilled from Claude design's
 `npm run favicons` builds the favicon files from `public/favicon.svg` and
 `src/assets/favicon-64.svg`.
 
-The sharing card bakes in "16+ years in product", so it is redrawn from its
-board whenever the figure changes. Its text alternative is the `og_image_alt`
-message.
+The sharing card bakes in the years figure ("17+ years in product"), so it is
+redrawn from its board whenever the figure changes, each December. Its text
+alternative is the `og_image_alt` message.
 
 ## Photography
 

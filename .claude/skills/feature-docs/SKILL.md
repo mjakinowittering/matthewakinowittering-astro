@@ -16,13 +16,9 @@ that feature, and update it in the same PR as the change.
 
 ## What goes where
 
-| It is…                                                    | It goes in                   |
-| --------------------------------------------------------- | ---------------------------- |
-| a rule that holds everywhere in the project               | `CLAUDE.md`                  |
-| how a feature behaves, its states, its own rules and why  | `docs/features/<feature>.md` |
-| how to build in a domain: patterns, code, worked examples | a skill                      |
-| how it looks                                              | `docs/design/`               |
-| work not done yet, or broken                              | README `## Todo`             |
+Where each kind of knowledge lives is mapped once, in `CLAUDE.md`'s "Where
+things are written down". The line this skill draws is between `CLAUDE.md` and a
+feature doc.
 
 The test for a rule in `CLAUDE.md`: would breaking it hurt work far from this
 feature? If not, it belongs in the feature's doc. Move it there, and leave

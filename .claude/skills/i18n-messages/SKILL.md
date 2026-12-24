@@ -1,6 +1,6 @@
 ---
 name: i18n-messages
-description:
+description: >-
     Authoring Paraglide message keys in messages/en.json with copy whose length
     and register match the existing sibling strings. Use whenever adding or
     editing a title, label, button text, alt text, error, page metadata or any

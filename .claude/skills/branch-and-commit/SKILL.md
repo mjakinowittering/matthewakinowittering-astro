@@ -1,6 +1,6 @@
 ---
 name: branch-and-commit
-description:
+description: >-
     How work is branched, committed, pushed and released, with a branch cut off
     develop as the first step of an approved plan, a short imperative subject
     plus a bulleted commit body, a PR offered into develop, and develop released

@@ -78,79 +78,50 @@ lives elsewhere:
 
 <!-- lore:core/skills -->
 
-## Shared skills
+## Skills
 
-These come from lore. **Load the matching skill before substantive work in its
-domain.** Where a skill folder holds a `project.md`, read that too: it carries
-this project's specifics.
-
-| Skill               | Load when…                                                                                      |
-| ------------------- | ----------------------------------------------------------------------------------------------- |
-| `handoff`           | handing a feature from Claude.ai to Claude Code on a branch; a kickoff prompt or a `HANDOFF.md` |
-| `todo-review`       | entering plan mode, for any plan; the README `## Todo` section: show, plan, add or prune        |
-| `branch-and-commit` | starting an approved plan, naming a branch, staging, writing a commit, pushing, a PR, a release |
-| `ascii-wireframes`  | any change a user will see, before it's built; a data flow worth a sequence diagram             |
-| `design-reference`  | a design export from Claude design arrives, a board changes, or `npm run compare` runs          |
-| `feature-docs`      | a feature is added or changes how it behaves; finding where a feature's rules live              |
-| `i18n-messages`     | adding or editing a UI string or message key in `messages/en.json`                              |
+Claude Code lists every skill, lore's and this project's own, with when to load
+it. **Load the matching skill before substantive work in its domain.** Where a
+skill folder holds a `project.md`, read that too: it carries this project's
+specifics, and any rule it overrides under `## Overrides`.
 
 <!-- /lore:core/skills -->
-
-## Project skills
-
-Each domain's full patterns, worked examples and workflows. **Load the matching
-skill before substantive work in its domain**: the rules in this file are the
-invariants; the skill is the _how_.
-
-| Skill                     | Load when working on…                                                                                                                                               |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `design-brief`            | why the page looks and reads as it does: any visible change, the section order, or hero, how-I-work, projects, learning or contact copy                             |
-| `project-structure`       | locating a file, deciding where a new file belongs, the page's section order and anchors                                                                            |
-| `content-blurbs`          | the section copy in `src/content/blurbs/`: hero, How I work, Career intro, contact                                                                                  |
-| `content-organisations`   | adding or editing an employer, trainer or university in `src/content/organisations/`                                                                                |
-| `content-accomplishments` | the hero's stat figures in `src/content/accomplishments/`, their values, captions and order                                                                         |
-| `content-events`          | adding or editing a role, course or degree in `src/content/events/`, its dates, link and body copy                                                                  |
-| `rewrite-course`          | turning pasted course material into the house style for one training event (`/rewrite-course <path>`)                                                               |
-| `content-projects`        | the project cards in `src/content/projects/`, their screenshots, tags and links                                                                                     |
-| `content-gists`           | the "Notes and snippets" rows in `src/content/gists/`                                                                                                               |
-| `components-block`        | the shared primitives in `src/components/ui/` (Section, SectionHead, Pill, Card, Tag, Button, ExternalTextLink, Icon, Doodle), `site/` (Nav, SiteFooter, BackToTop) |
-| `components-sections`     | the page sections in `src/components/sections/` and their `entries/`, joining events to organisations, `Layout.astro`, `pages/`, adding a section                   |
-| `styling`                 | colour tokens, typography, content body styling, Tailwind v4 in `src/styles/global.css` and class strings                                                           |
-
-> When a skill contradicts a stale line here, the skill is the more detailed
-> source, but the rules in this file always hold regardless of which skill is
-> loaded.
-
-> **Why versus how.** `design-brief` is the record of the design and why it is
-> so; `design-reference` covers the boards that draw it exactly; the domain
-> skills describe how the code does it today. A visible change follows all
-> three, and updates the domain skill in the same PR.
 
 ---
 
 ## Stack
 
-| Concern         | Choice                                                           |
-| --------------- | ---------------------------------------------------------------- |
-| Framework       | Astro 7, static output                                           |
-| Language        | TypeScript                                                       |
-| Runtime         | Node 22.18 or later, pinned in `.nvmrc`                          |
-| Content         | Markdown in Astro content collections, validated with Zod        |
-| UI copy         | Paraglide JS, English only, in `messages/en.json`                |
-| Styling         | Tailwind CSS v4 via `@tailwindcss/vite`                          |
-| Type            | Figtree, and Permanent Marker for the marker rule (Google Fonts) |
-| Icons           | HugeIcons Free (`@hugeicons/core-free-icons`), as static SVG     |
-| Dates           | date-fns                                                         |
-| Formatting      | Prettier (Astro, import-sort and Tailwind plugins), from lore    |
-| Linting         | ESLint 10 (TypeScript, Astro, Tailwind)                          |
-| Visual checks   | Playwright and pixelmatch `npm run compare`, from lore           |
-| Package manager | npm                                                              |
-| Hosting         | GitHub Pages, `matthew.akinowittering.com`                       |
+| Concern         | Choice                                                         |
+| --------------- | -------------------------------------------------------------- |
+| Framework       | Astro 7, static output                                         |
+| Language        | TypeScript                                                     |
+| Runtime         | Node 22.23.4 or later, as Astro needs; `.nvmrc` picks the LTS  |
+| Content         | Markdown in Astro content collections, validated with Zod      |
+| UI copy         | Paraglide JS, English only, in `messages/en.json`              |
+| Styling         | Tailwind CSS v4 via `@tailwindcss/vite`                        |
+| Type            | Figtree, and Permanent Marker for the marker rule, self-hosted |
+| Icons           | HugeIcons Free (`@hugeicons/core-free-icons`), as static SVG   |
+| Dates           | date-fns                                                       |
+| Formatting      | Prettier (Astro, import-sort and Tailwind plugins), from lore  |
+| Linting         | ESLint 10 (TypeScript, Astro, Tailwind)                        |
+| Visual checks   | Playwright and pixelmatch `npm run compare`, from lore         |
+| Package manager | npm                                                            |
+| Hosting         | GitHub Pages, `matthew.akinowittering.com`                     |
 
 There is no test suite. The build and a link check are the tests: every content
 file is parsed against its schema, so a bad date, a missing field or a malformed
-URL fails the build, and lychee checks every link on the built page. Both run on
-every PR in `.github/workflows/ci.yml`, with lint and the type check.
+URL fails the build, and lychee checks every link on the built page.
+
+| Workflow      | Runs                                       | From          |
+| ------------- | ------------------------------------------ | ------------- |
+| `ci.yml`      | lint, `astro check` and build, on every PR | lore, `astro` |
+| `compare.yml` | `npm run compare`, on every PR             | lore, `web`   |
+| `links.yml`   | build, then lychee over `dist/`, every PR  | this project  |
+| `deploy.yml`  | build and deploy, on every push to `main`  | lore, `pages` |
+
+Each PR check (`Lint · Check · Build`, `Compare boards`, `Check links`) is
+required by a ruleset on both `main` and `develop`, so a red check blocks the
+merge. A renamed job must be renamed in both rulesets too.
 
 ### Commands
 
@@ -167,13 +138,11 @@ every PR in `.github/workflows/ci.yml`, with lint and the type check.
 
 ### Deployment
 
-`.github/workflows/build-and-deploy.yml` builds and deploys to GitHub Pages on
-every push to `main`. There is no staging environment: **pushing to** `main`
-**publishes**. Work lands on `develop` through PRs, and `main` only moves when
-`develop` is released into it (see `branch-and-commit`). `ci.yml` checks every
-PR and is a required check on both `main` and `develop`. The domain's one home
-is `public/CNAME`; `site` in `astro.config.mjs` and `Host` in
-`public/robots.txt` must agree with it.
+`deploy.yml` builds and deploys to GitHub Pages on every push to `main`. There
+is no staging environment: **pushing to** `main` **publishes**. Work lands on
+`develop` through PRs, and `main` only moves when `develop` is released into it
+(see `branch-and-commit`). The domain's one home is `public/CNAME`; `site` in
+`astro.config.mjs` and `Host` in `public/robots.txt` must agree with it.
 
 ## Data model
 
@@ -251,7 +220,6 @@ but never break a rule here because a skill wasn't loaded.
 
 ### Writing
 
-- British English throughout, as lore's Code block says
 - **No em dashes** in site copy (anything under `src/content/`), use a comma or
   restructure the sentence. The en dash `–` in a date range
   (`Aug 2019 – Present`) is correct and stays
@@ -342,11 +310,12 @@ these rules and the code is a Bugs item in `README.md`'s Todo list.
 
 ### Workflow, for this site
 
-- A visible change follows `design-brief` as well as the wireframe and the
-  boards
+- A visible change follows all three records of the design: `design-brief` for
+  what it is and why, the boards and wireframe for exactly how it looks
+  (`design-reference`, `ascii-wireframes`), and the domain skill for how the
+  code does it today, which is updated in the same PR
 - The project's checks before committing, after format and lint, are
-  `npx astro check` and `npm run build`, with `npm run compare` for anything a
-  board draws
+  `npx astro check` and `npm run build`
 - Before opening a PR with a visible change: a keyboard-only pass and a screen
   reader pass (VoiceOver or NVDA) over what changed. Automated checks such as
   axe are welcome, but raise them first: they are new tooling
@@ -364,13 +333,26 @@ these rules and the code is a Bugs item in `README.md`'s Todo list.
 - No `console.log` in committed code; `console.error` only for genuine,
   otherwise-invisible failures.
 - A fire-and-forget promise (`void doThing()`) always carries a `.catch`.
-- All UI copy goes through Paraglide (`m.*`), errors included (`i18n-messages`).
 - **British English** in copy, docs and comments: organisation, prioritise,
   behaviour.
 - Formatting, import order and class order are Prettier's job. A PostToolUse
   hook runs `npm run format` after every edit; never hand-sort.
 
 <!-- /lore:core/code -->
+
+<!-- lore:web/ui -->
+
+## UI
+
+- All UI copy goes through Paraglide (`m.*`), errors included (`i18n-messages`).
+- **Draw before building**: any change a user will see gets an ASCII wireframe
+  the user approves first (`ascii-wireframes`), unless an approved board in
+  `docs/design/reference/` already draws it.
+- **Match the boards**: anything with a board is checked with `npm run compare`
+  until every row reads 0 pixels, and the whole run exits 0 before committing
+  and handing over (`design-reference`).
+
+<!-- /lore:web/ui -->
 
 ---
 
@@ -379,22 +361,18 @@ these rules and the code is a Bugs item in `README.md`'s Todo list.
 ## Workflow
 
 - **Plan against the current `develop`**: check `git status`, then
-  `git switch develop && git pull --ff-only` before exploring for a plan
-  (`todo-review` holds the plan's shape).
+  `git switch develop && git pull --ff-only` before exploring for a plan (`todo`
+  holds the plan's shape).
 - **Designed on Claude.ai, built in Claude Code**: a feature talked through and
   drawn on Claude.ai reaches Claude Code as a pushed branch with a `HANDOFF.md`
   plan, picked up from a kickoff prompt (`handoff`).
-- **Draw before building**: any change a user will see gets an ASCII wireframe
-  the user approves first (`ascii-wireframes`), unless an approved board in
-  `docs/design/reference/` already draws it.
-- **Match the boards**: anything with a board is checked with `npm run compare`
-  until every row reads 0 pixels, and the whole run exits 0 before handing over
-  (`design-reference`).
 - **One branch per plan**: `feature/…`, `bug/…` or `docs/…`, cut off `develop`
   as the plan's first step. PRs target `develop`; `main` is production and only
   moves in a release (`branch-and-commit`).
 - **Before committing**: `npm run format`, `npm run lint`, then the project's
-  check and test scripts and `npm run compare`, all clean.
+  check and test scripts, all clean.
+- **CI checks every PR**: the stack's `ci.yml` and web's `compare.yml` run the
+  same checks again, and a PR merges only once they pass.
 - **Hand over** by listing every file created or modified, and any assumption
   the request didn't make explicit. Kaizen fixes in files you touched are
   welcome: name them in the handover rather than slipping them in.

@@ -1,8 +1,8 @@
 ---
 name: content-events
-description:
+description: >-
     Adding or editing a role, course or degree in src/content/events/, including
-    its frontmatter, dates, link and body copy. Use whenever the user mentions a
+    its frontmatter, dates, link and body copy. Load when the user mentions a
     new job, promotion, leaving a role, a course, certificate, certification,
     badge or degree, or wants to update their career history, CV or training
     list on the site, even if they don't say "event".

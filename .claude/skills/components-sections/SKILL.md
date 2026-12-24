@@ -1,9 +1,9 @@
 ---
 name: components-sections
-description:
+description: >-
     The page sections in src/components/sections/ and the entries/ they render,
     how Career and Learning join events to organisations, Layout.astro and the
-    pages. Use whenever changing how a section renders, debugging an event or
+    pages. Load when changing how a section renders, debugging an event or
     organisation missing from the page, changing sort order, adding a new
     section, editing <head> metadata or sharing tags, or touching the 404 page.
 ---
@@ -127,7 +127,6 @@ Takes `metaData: { title?, description?, additionalMetaTags?, noindex? }`.
   Twitter card (`summary_large_image`, with the same image and alt).
   `noindex: true` swaps the canonical and `og:url` for
   `<meta name="robots" content="noindex">`
-- Figtree and Permanent Marker load from Google Fonts here
 
 It is also the page shell `CLAUDE.md`'s Accessibility section sets out:
 `<html lang="en-GB">`, the viewport tag, and the "Skip to content" link as the

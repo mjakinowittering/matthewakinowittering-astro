@@ -1,9 +1,10 @@
 ---
 name: rewrite-course
-description:
+description: >-
     Rewrite the body of a course .md under src/content/events/courses into the
     site's house style, preserving frontmatter. Invoke as /rewrite-course
-    <path-to-file>.
+    <path-to-file>. Load when the user pastes course material or a syllabus to
+    turn into a training event's body, or asks to rewrite a course's copy.
 ---
 
 # Rewrite course description

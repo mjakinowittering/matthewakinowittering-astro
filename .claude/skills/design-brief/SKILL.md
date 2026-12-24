@@ -165,11 +165,11 @@ measured contrast. The roles:
 
 ### Type
 
-- **Figtree** (Google Fonts) for everything: headings 800, buttons and labels
-  600 to 700, body 400 to 500. It replaces Public Sans. Fallback
+- **Figtree** for everything: headings 800, buttons and labels 600 to 700, body
+  400 to 500. It replaces Public Sans. Fallback
   `ui-sans-serif, system-ui, sans-serif`.
-- **Permanent Marker** (Google Fonts, weight 400) is the sharpie, used only
-  under the marker rule below. Fallback ending in `cursive`.
+- **Permanent Marker** (weight 400) is the sharpie, used only under the marker
+  rule below. Fallback ending in `cursive`.
 - Scale at desktop: hero `<h1>` 58px, section `<h2>` 40px, the How I work
   statement 36px, card `<h3>` 24 to 28px, row `<h3>` 19 to 22px, lead body 18.5
   to 19px, body 16px, meta 12.5px in uppercase. Headings step down at phone
@@ -225,7 +225,7 @@ strongest builder proof.
 - Doodles decorate and never carry information: `aria-hidden="true"`, and hidden
   below 640px.
 - **One sticker**: the apricot 14-point starburst on the hero photo's top left,
-  "16+ years in product" in small bold capitals on two lines. The number is
+  "17+ years in product" in small bold capitals on two lines. The number is
   derived, never stored (see `CLAUDE.md`).
 
 ### Links and controls
@@ -291,7 +291,7 @@ tablet differences are noted per section.
   with the role. No current-employer pill.
 - A lead paragraph qualifying it with the hireable angle: data-heavy B2B SaaS, 0
   to 1, AI, and happy writing the query or the spec as well as the strategy. The
-  years figure ("16+ years") is plain text, styled like the rest of it.
+  years figure ("17+ years") is plain text, styled like the rest of it.
 - Two buttons: "See what I've built" (primary, a trailing chevron, to Projects)
   and "Get in touch" (ghost, a leading mail icon, to contact).
 - A round 280px photo of Matthew, outlined, on the 8px offset shadow, with the
@@ -441,7 +441,7 @@ Raise these before building the part they touch:
 - **The Ignite figures**: they are both in the Acorn-i role body and on the stat
   cards; whether the role body keeps them.
 - **A new photo**: when Matthew supplies one, it replaces the hero photo.
-- **The sharing card's years**: `og.png` bakes in "16+ years", so it needs
-  redrawing when the figure changes (a Features item in `README.md`).
+- **The sharing card's years**: `og.png` bakes in the years figure, so its board
+  and the image are redrawn each December, when the figure changes.
 - **The CV**: when one exists, the button and where the file lives (`/resume` is
   reserved in `robots.txt`).

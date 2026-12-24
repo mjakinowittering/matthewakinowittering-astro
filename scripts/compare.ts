@@ -1,32 +1,7 @@
 // Managed by lore. Screenshots what the build renders and compares it, pixel by
-// pixel, with the approved boards in docs/design/reference/. How boards, the
-// manifest and this loop work is in the design-reference skill.
-//
-//   npm run compare                         build what's needed, compare every board
-//   npm run compare -- title scores         only boards whose name contains a word
-//   npm run compare -- --no-build           compare what's already built
-//   npm run compare -- --render-references  re-export each board's .png from its .html
-//
-// Each board in manifest.json is rendered from a page of the built site
-// (`page`) or a Storybook story (`story`). Writes, per board, into .compare/:
-//   <name>.png        the build
-//   <name>-side.png   board | build | diff, side by side
-//   <name>-diff.png   the pixelmatch diff on its own
-// and the same three for each section, cropped from both by the section's own
-// box, so a shift in one section doesn't show as a diff in every one below it.
-// With `sectionsAsBands`, a section is instead a full-width band from its top to
-// where the next one starts, the last to the end, so gaps between sections and
-// a footer after the last are compared too.
-//
-// [data-compare-mask], <video> and <canvas> are painted magenta on both sides
-// before diffing, so live media never counts but its size and place do.
-//
-// `vsHtml` (the board's .html rendered here, on this machine) is the number to
-// drive to zero. `percent` compares with the exported .png, which carries the
-// exporting machine's text antialiasing. Any pixel that differs from the
-// .html (or more than COMPARE_MAX percent, if set), or any missing story, page
-// or section, fails the run.
-// Playwright's own Chromium is used unless COMPARE_CHROMIUM names another.
+// pixel, with the approved boards in docs/design/reference/. The manifest, the
+// flags, what it writes and how to read it are in the design-reference skill,
+// their one home: change them there with any change here.
 //
 // Node runs this TypeScript directly (type stripping, Node 22.18 and later).
 import { spawnSync } from 'node:child_process';
@@ -37,7 +12,7 @@ import type { AddressInfo } from 'node:net';
 import { dirname, extname, join, resolve } from 'node:path';
 
 import pixelmatch from 'pixelmatch';
-import { chromium, type Browser } from 'playwright';
+import { chromium, type Browser, type Page } from 'playwright';
 import { PNG } from 'pngjs';
 
 interface Story {
@@ -72,6 +47,15 @@ interface Manifest {
     // Crop each section as a full-width band down to where the next begins
     sectionsAsBands?: boolean;
     boards: Board[];
+    // Boards only rendered to .png by --render-references, never compared
+    references?: Reference[];
+}
+
+interface Reference {
+    name: string;
+    file?: string;
+    width: number;
+    height: number;
 }
 
 interface Box {
@@ -142,12 +126,15 @@ const types: Record<string, string> = {
 const manifest = JSON.parse(
     await readFile(`${reference}/manifest.json`, 'utf8')
 ) as Manifest;
-const boards = manifest.boards.filter(
-    (board) =>
-        filters.length === 0 ||
-        filters.some((word) => board.name.includes(word))
-);
-if (boards.length === 0) {
+const named = <T extends { name: string }>(list: T[]): T[] =>
+    list.filter(
+        (board) =>
+            filters.length === 0 ||
+            filters.some((word) => board.name.includes(word))
+    );
+const boards = named(manifest.boards);
+const references = renderReferences ? named(manifest.references ?? []) : [];
+if (boards.length + references.length === 0) {
     console.log(
         manifest.boards.length
             ? `No board's name contains ${filters.join(' or ')}.`
@@ -206,6 +193,22 @@ function build(part: Part | undefined, label: string): void {
     if (status !== 0) throw new Error(`${label} build failed`);
 }
 
+// Fills each mask magenta where it stands: its own text and border
+// blended in, its children hidden, and a canvas's or video's own picture moved
+// out of its box
+const maskMedia = `
+    [data-compare-mask], video, canvas {
+        background: rgb(${magenta.slice(0, 3).join(' ')}) !important;
+        border-color: rgb(${magenta.slice(0, 3).join(' ')}) !important;
+        -webkit-text-fill-color: transparent !important;
+        text-shadow: none !important;
+        object-fit: none !important;
+        object-position: -99999px 0 !important;
+    }
+    [data-compare-mask]::before, [data-compare-mask]::after,
+    [data-compare-mask] * { visibility: hidden !important; }
+`;
+
 // A board's sections as { name: [board selector, build selector] }
 function sectionSelectors(board: Board): Record<string, [string, string]> {
     const sections = board.sections ?? [];
@@ -222,15 +225,31 @@ function sectionSelectors(board: Board): Record<string, [string, string]> {
     );
 }
 
+// Waits until nothing on the page is aria-busy, or fails after 15 seconds
+async function untilDrawn(page: Page): Promise<void> {
+    await page
+        .waitForFunction(() => !document.querySelector('[aria-busy="true"]'), {
+            timeout: 15_000
+        })
+        .catch(async () => {
+            await page.close();
+            throw new Error('still drawing after 15 seconds');
+        });
+}
+
 // Loads a page at the board's size, freezes it, and returns a screenshot of
-// its [data-compare="root"] (or the page, when there's none) plus the boxes of
-// its masks and sections, relative to what was captured. Side 0 is the board,
-// side 1 the build.
+// its [data-compare="root"] (or the page, when there's none, or with `outer`
+// the page's outermost visible element) plus the boxes of its masks and sections,
+// relative to what was captured. Side 0 is the board, side 1 the build.
+// `masked` fills the masks in the page, so whatever is drawn over one, such as
+// a dialog, is still compared.
 async function capture(
     browser: Browser,
     url: string,
     board: Board,
-    side: 0 | 1
+    side: 0 | 1,
+    masked: boolean,
+    outer = false
 ): Promise<Captured> {
     const page = await browser.newPage({
         viewport: { width: board.width, height: board.height ?? 900 },
@@ -238,7 +257,9 @@ async function capture(
         reducedMotion: 'reduce'
     });
     await page.goto(url, { waitUntil: 'networkidle' });
-    await page.addStyleTag({ content: freezeAll + (manifest.freeze ?? '') });
+    await page.addStyleTag({
+        content: freezeAll + (manifest.freeze ?? '') + (masked ? maskMedia : '')
+    });
     await page.evaluate(async () => {
         await document.fonts.ready;
         // Scroll every lazy image into view, then wait for each to decode
@@ -247,6 +268,12 @@ async function capture(
             await new Promise((done) => setTimeout(done, 50));
         }
         scrollTo(0, 0);
+    });
+    // The build draws some things after the network has gone quiet, such as a
+    // diagram, and marks them aria-busy until they are done. A board is
+    // static, so only the build is waited for.
+    if (side === 1) await untilDrawn(page);
+    await page.evaluate(async () => {
         await Promise.all(
             [...document.images].map((img) => img.decode().catch(() => {}))
         );
@@ -254,7 +281,13 @@ async function capture(
             requestAnimationFrame(() => requestAnimationFrame(done))
         );
     });
-    const root = await page.$('[data-compare="root"]');
+    const root =
+        (await page.$('[data-compare="root"]')) ??
+        (outer
+            ? await page.$(
+                  'body > :not(style, script, link, meta, template, noscript)'
+              )
+            : null);
     const shot = root
         ? await root.screenshot({ animations: 'disabled' })
         : await page.screenshot({
@@ -352,6 +385,10 @@ function paint(png: PNG, boxes: Box[]): PNG {
     return png;
 }
 
+function copy(png: PNG): PNG {
+    return crop(png, { x: 0, y: 0, w: png.width, h: png.height });
+}
+
 function crop(png: PNG, { x, y, w, h }: Box): PNG {
     const left = Math.max(0, x);
     const top = Math.max(0, y);
@@ -420,7 +457,8 @@ async function compare(
     label: string,
     html: PNG,
     built: PNG,
-    png: PNG | null
+    png: PNG | null,
+    guide: PNG | null
 ): Promise<Result> {
     const vs = match(html, built);
     await writeFile(
@@ -437,13 +475,13 @@ async function compare(
         build: `${built.width}×${built.height}`,
         pixels: vs.mismatched,
         vsHtml: percentOf(vs),
-        percent: png ? percentOf(match(png, built)) : null
+        percent: png && guide ? percentOf(match(png, guide)) : null
     };
 }
 
-const boardHtml = (board: Board): string =>
+const boardHtml = (board: Board | Reference): string =>
     resolve(reference, `${board.file ?? board.name}.html`);
-const boardPng = (board: Board): string =>
+const boardPng = (board: Board | Reference): string =>
     join(reference, `${board.file ?? board.name}.png`);
 
 const needsSite = boards.some((board) => board.page !== undefined);
@@ -464,9 +502,22 @@ if (renderReferences) {
             browser,
             `file://${boardHtml(board)}`,
             board,
-            0
+            0,
+            false
         );
         await mkdir(dirname(boardPng(board)), { recursive: true });
+        await writeFile(boardPng(board), PNG.sync.write(png));
+        console.log(`rendered ${boardPng(board)}`);
+    }
+    for (const board of references) {
+        const { png } = await capture(
+            browser,
+            `file://${boardHtml(board)}`,
+            board,
+            0,
+            false,
+            true
+        );
         await writeFile(boardPng(board), PNG.sync.write(png));
         console.log(`rendered ${boardPng(board)}`);
     }
@@ -527,27 +578,35 @@ try {
             rows.push({ label, note: 'no board .html' });
             continue;
         }
-        const built = await capture(browser, url, board, 1);
+        const built = await capture(browser, url, board, 1, true).catch(
+            (error: unknown) =>
+                error instanceof Error ? error.message : String(error)
+        );
+        if (typeof built === 'string') {
+            rows.push({ label, note: built });
+            continue;
+        }
         const ref = await capture(
             browser,
             `file://${boardHtml(board)}`,
             board,
-            0
+            0,
+            true
         );
         const refPng = existsSync(boardPng(board))
             ? PNG.sync.read(await readFile(boardPng(board)))
             : null;
 
-        // Each side paints its own media; the exported .png takes the board's
-        paint(built.png, built.masks);
-        paint(ref.png, ref.masks);
+        // The exported .png was drawn unmasked, so its guide paints the board's
+        // masks over both, along with whatever is drawn on top of them
         if (refPng) paint(refPng, ref.masks);
+        const guide = refPng ? paint(copy(built.png), built.masks) : null;
         await writeFile(
             `${out}/${fileName(label)}.png`,
             PNG.sync.write(built.png)
         );
 
-        rows.push(await compare(label, ref.png, built.png, refPng));
+        rows.push(await compare(label, ref.png, built.png, refPng, guide));
         for (const section of Object.keys(sectionSelectors(board))) {
             const r = ref.sections[section];
             const b = built.sections[section];
@@ -563,7 +622,8 @@ try {
                     `${label}-${section}`,
                     crop(ref.png, r),
                     crop(built.png, b),
-                    refPng ? crop(refPng, r) : null
+                    refPng ? crop(refPng, r) : null,
+                    guide ? crop(guide, b) : null
                 )
             );
         }

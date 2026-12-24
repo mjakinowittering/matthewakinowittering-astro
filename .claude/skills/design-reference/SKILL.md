@@ -1,6 +1,6 @@
 ---
 name: design-reference
-description:
+description: >-
     How approved designs from Claude design live in docs/design/, how they are
     the source of truth for how the project looks, and the npm run compare loop
     that checks the build against them pixel by pixel. Load when a design export
@@ -77,7 +77,8 @@ shadows, rather than measuring the `.png`. Open it in a browser and inspect it.
             "width": 960,
             "story": { "title": "Visual/Components", "name": "ShipStatus" }
         }
-    ]
+    ],
+    "references": [{ "name": "screens/og-image", "width": 1200, "height": 630 }]
 }
 ```
 
@@ -93,15 +94,27 @@ shadows, rather than measuring the `.png`. Open it in a browser and inspect it.
   below it. A name means `[data-section="<name>"]` on both sides. Where the
   board's mark-up can't carry the attribute, give selectors instead:
   `{ "contact": ["section:last-of-type", "#contact"] }`, board then build.
+- **`sectionsAsBands: true`** crops each section as a full-width band instead,
+  from its top to where the next one starts, the last to the end, so the gaps
+  between sections and a footer after the last are compared too.
 - **`freeze`** is extra CSS for both sides, for a live value the board froze
   (`.progress { transform: scaleX(0.35) !important; }`). Animations, transitions
   and the caret are always frozen.
+- **`references`** are boards nothing in the build renders, such as an Open
+  Graph image or a behaviour storyboard: a `name`, `width` and `height` only.
+  `--render-references` renders their `.png` from their `.html` along with the
+  boards', by their `data-compare="root"` or else their outermost element (style
+  and script tags skipped); a plain `npm run compare` never looks at them.
+- **`aria-busy="true"`** marks something the build is still drawing after the
+  network has gone quiet, such as a diagram. Compare waits until nothing on the
+  build is busy, and fails a board still busy after 15 seconds.
 
 On either side, an element with `data-compare="root"` is what gets captured;
 without one, the page is. `[data-compare-mask]`, `<video>` and `<canvas>` are
-painted magenta on both sides, so live media never counts but its size and place
-do. A game's canvas is masked this way: compare the frame around it, and test
-what it draws in Vitest.
+filled magenta on both sides, so live media never counts but its size and place
+do, and anything drawn over it, such as a dialog, is still compared. A game's
+canvas is masked this way: compare the frame around it, and test what it draws
+in Vitest.
 
 ## The loop
 
@@ -123,8 +136,15 @@ machine's text antialiasing, so it is a guide rather than a gate.
 `COMPARE_MAX=0.5` allows up to that percentage instead, while a board's
 differences are still being settled; never leave it set.
 
+Each run starts `.compare/` afresh. It writes the build of each board as
+`<name>.png`; for each board, and each section as `<name>-<section>`, the board,
+build and diff side by side as `-side.png` and the diff alone as `-diff.png`;
+and every row in `report.json`. A `/` in a board's name is written as `--`.
+
 Playwright's own Chromium is used. `COMPARE_CHROMIUM=/path/to/chrome` points it
-at one already on the machine instead.
+at one already on the machine instead. Node runs `scripts/compare.ts` directly,
+so it needs Node 22.18 or later.
 
 Flags: words filter boards by name; `--no-build` skips the builds;
-`--render-references` re-exports each `.png` from its `.html`.
+`--render-references` re-exports each `.png` from its `.html`, for the boards
+and the `references`, filtered by the same words.
