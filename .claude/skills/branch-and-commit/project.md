@@ -17,6 +17,19 @@ docs/sync-skills-with-claude-md
 On top of the checks in `CLAUDE.md` (Workflow), anything added to `src/content/`
 has been found on the built page. There is no pre-commit hook.
 
+## PR checks
+
+| Workflow      | Runs                                       | From          |
+| ------------- | ------------------------------------------ | ------------- |
+| `ci.yml`      | lint, `astro check` and build, on every PR | lore, `astro` |
+| `compare.yml` | `npm run compare`, on every PR             | lore, `web`   |
+| `links.yml`   | build, then lychee over `dist/`, every PR  | this project  |
+| `deploy.yml`  | build and deploy, on every push to `main`  | lore, `pages` |
+
+Each PR check (`Lint · Check · Build`, `Compare boards`, `Check links`) is
+required by a ruleset on both `main` and `develop`, so a red check blocks the
+merge. A renamed job must be renamed in both rulesets too.
+
 ## PR body
 
 A PR with a visible change also needs the keyboard-only pass and the screen

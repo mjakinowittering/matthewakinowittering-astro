@@ -10,8 +10,8 @@ description: >-
 # Gists
 
 Each file is one row of the "Notes and snippets" list under the project cards:
-the title over the file name, then the language tag and a "View gist" link. Why
-the block looks as it does is in **`design-brief`**, and how it is rendered in
+the title over the file name, then the language tag and a "View gist" link. How
+the block is laid out is in **`design-layout`**, and how it is rendered in
 **`components-sections`**.
 
 ## Frontmatter

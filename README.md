@@ -87,7 +87,7 @@ work is merged into `develop` first and released to `main` from there.
 - [ ] Rewrite the How I work and contact copy in Matthew's own voice:
       `blurbs/how-i-work.md` and `blurbs/contact.md` hold draft copy for the
       redesign, kept as written until he rewrites it.
-- [ ] Add a "Download CV" button to Career once a CV exists: `design-brief`
+- [ ] Add a "Download CV" button to Career once a CV exists: `design-layout`
       places it under the Career intro, and `robots.txt` already reserves
       `/resume`. Nothing renders it until there is a file to point at.
 - [ ] Replace the hero photo when Matthew supplies a new one: the hero still
@@ -108,25 +108,6 @@ work is merged into `develop` first and released to `main` from there.
       its `--fix` would break every line height. Still wrong in 4.4.0 and
       4.4.1-beta.1, and the rule has no options. Retry with `npm run lint` on
       each new plugin release; warnings on `leading-[…]` mean it is still wrong.
-- [ ] Split the project skills that run past `writing-skills`' guide of about
-      150 lines: `design-brief` (447) and `components-block` (239). Split where
-      the triggers differ, such as `design-brief`'s look and rules apart from
-      its section-by-section layout and copy, so each loads only for its own
-      work. Lore's own `handoff` and `todo` run long too, but those are a
-      `lore push`, not a change here.
-- [ ] Slim the project's own text in `CLAUDE.md`: about 270 lines sit outside
-      the lore blocks, against `writing-skills`' guide of about 100. The
-      Commands table repeats the README's, whose home it is; Stack's workflow
-      table, Data model's join walkthrough and the Content, Code and Styling
-      rules each have a skill (`components-sections`, the `content-*` skills,
-      `styling`) that could hold their depth. Decide with Matthew which rules
-      must stay always-on before moving any.
-- [ ] Replace the copied folder tree in `project-structure` with what the tree
-      can't tell: `writing-skills` says never copy the file tree, as it goes
-      stale faster than the skill. The tree is accurate today; keep "Where a new
-      file goes", the page order and the anchor couplings, and the few notes the
-      tree carries that `ls` can't show (generated favicons, the git-ignored
-      `src/paraglide/`).
 
 ### Manual testing
 

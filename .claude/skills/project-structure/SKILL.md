@@ -1,74 +1,45 @@
 ---
 name: project-structure
 description: >-
-    The folder tree, where each kind of file belongs, and the page's section
-    order and anchor ids. Load when locating a file, deciding where a new
-    component, content file, image or helper should go, or changing the order or
-    navigation of the page sections, even if the task only mentions one file.
+    What the folders can't tell you (generated files, what lore brings, each
+    fact's one home, the helpers in src/lib/), where each kind of new file
+    belongs, how components are imported through barrels and aliases, and the
+    page's section order and anchor ids. Load when locating a file, deciding
+    where a new component, content file, image or helper should go, writing an
+    import, or changing the order or navigation of the page sections, even if
+    the task only mentions one file.
 ---
 
 # Project structure
 
-## Tree
+Where things are and where a new one goes. The rule that matters most: each fact
+has one home, so a new file joins the folder that already holds its kind rather
+than starting a second.
 
-```
-├── CLAUDE.md                      always-on rules
-├── .lore.json                     what lore manages here, and the commit last pulled
-├── .nvmrc                         lts/*, for nvm use; CI's workflows pick the LTS themselves
-├── .claude/skills/                skills, one folder each; lore's carry a project.md
-├── .github/workflows/             ci, compare and deploy from lore, links our own (CLAUDE.md, Stack)
-├── astro.config.mjs               the mdx integration, Tailwind and Paraglide Vite plugins, site
-├── docs/design/reference/         the approved boards and manifest.json: the visual source of truth
-├── docs/features/                 one doc per feature, indexed in its README.md
-├── messages/en.json               every UI string, read as m.<key>()
-├── project.inlang/                Paraglide settings (English only), plugin loaded from node_modules
-├── public/
-│   ├── CNAME                      the domain's one home
-│   ├── favicon.svg                the 16-unit favicon, drawn for a 16px tab; also a source
-│   ├── favicon.ico, favicon-32.png, apple-touch-icon.png  generated: npm run favicons
-│   ├── og.png                     the 1200 by 630 sharing card
-│   └── robots.txt
-├── scripts/compare.ts            npm run compare: the build against the boards (from lore)
-├── scripts/build-favicons.mjs    npm run favicons: the icon files from the two drawings
-└── src/
-    ├── assets/                    images imported by components (the hero photo), and
-    │                              favicon-64.svg, the drawing for icons 48px and up
-    │   └── fonts/                 the self-hosted woff2 files and their licences
-    ├── content.config.ts          the six collection schemas
-    ├── content/
-    │   ├── accomplishments/       one .md per hero stat
-    │   ├── blurbs/                one file per section's copy, keyed by name
-    │   ├── organisations/
-    │   │   ├── employer/          one .md per employer
-    │   │   ├── trainer/           one .md per course provider
-    │   │   └── university/        one .md per university
-    │   ├── events/
-    │   │   ├── employment/<yyyy-mm>/<org>/  one .md per role
-    │   │   └── courses/<yyyy-mm>/<org>/     one .md per course or degree
-    │   ├── gists/                 one .md per gist
-    │   └── projects/              one .md per project + img/
-    ├── components/
-    │   ├── ui/                    shared primitives, no content knowledge
-    │   ├── site/                  page chrome: Nav, SiteFooter, BackToTop
-    │   ├── content/               components content files import (CareerLength)
-    │   ├── sections/              one file per page section: Hero, Projects,
-    │   │                          HowIWork, Career, Learning, Contact
-    │   └── entries/               one content entry each: Project, Gist,
-    │                              Role, Degree, Provider
-    ├── layouts/Layout.astro       <head>, sharing tags, fonts, body shell
-    ├── lib/
-    │   ├── accomplishments.ts     stats sorted largest first, and their formatting
-    │   ├── career.ts              the career start date, from the careerStart event
-    │   ├── organisations.ts       an event's organisation, or a build failure
-    │   ├── sections.ts            the linkable sections: label, href, pill tone
-    │   ├── socials.ts             the email address, LinkedIn and GitHub links
-    │   └── utils.ts               date formatting and the years-in-product figure
-    ├── paraglide/                 compiled messages; generated, git-ignored
-    ├── pages/
-    │   ├── index.astro            composes the sections in order
-    │   └── 404.astro
-    └── styles/global.css          Tailwind import, @theme tokens, link, progress bar
-```
+## What the folders can't tell you
+
+The tree itself is `ls`; these are the facts it doesn't show.
+
+- **Generated, never edited**: `src/paraglide/` (compiled messages,
+  git-ignored), and `public/favicon.ico`, `favicon-32.png` and
+  `apple-touch-icon.png`, made by `npm run favicons` from two drawings:
+  `public/favicon.svg`, drawn for a 16px tab, and `src/assets/favicon-64.svg`
+  for icons 48px and up
+- **From lore** (`.lore.json` lists them): `scripts/compare.ts`, the `ci`,
+  `compare` and `deploy` workflows, and the shared skills; `links.yml` is the
+  project's own. A shared skill's `project.md` is this project's
+- **One home each**: the domain in `public/CNAME`, the schemas in
+  `src/content.config.ts`, every UI string in `messages/en.json`, the tokens in
+  `src/styles/global.css`, and the boards in `docs/design/reference/`, the
+  visual source of truth
+- **`src/lib/`** holds the helpers: `accomplishments.ts` (stats sorted largest
+  first), `career.ts` (the career start date), `organisations.ts` (an event's
+  organisation, or a build failure), `sections.ts` (the linkable sections),
+  `socials.ts` (email, LinkedIn and GitHub) and `utils.ts` (date formatting and
+  the years-in-product figure)
+- `project.inlang/` is Paraglide's settings, English only, with its plugin
+  loaded from `node_modules`
+- `.nvmrc` asks for the LTS; CI's workflows pick it themselves
 
 ## Where a new file goes
 
@@ -94,6 +65,18 @@ description: >-
 `<org-folder>` is a readable folder for grouping and does not have to equal the
 organisation's `id` (`andalucia.com/` holds `organisationId: andalucia`). The
 `organisationId` inside the file is what joins it.
+
+## Imports and barrels
+
+- Each component file is named for what it is, never `index.astro`. Each folder
+  under `src/components/` has an `index.ts` barrel re-exporting its `.astro`
+  components by name; a new component is added to its folder's barrel
+- Import components by name from their folder's barrel
+  (`import { Button, Section } from '@components/ui'`), but relatively
+  (`./Icon.astro`) from inside the same folder, so a barrel never imports itself
+- Import `src/lib/`, `src/layouts/` and `src/assets/` through `@lib/*`,
+  `@layouts/*` and `@assets/*`, and messages through `@paraglide/messages.js`;
+  never a `../` chain
 
 ## Page order and anchors
 

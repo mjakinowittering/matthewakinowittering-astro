@@ -13,7 +13,7 @@ and what he has studied.
 announcing it: nothing on the page says "open to work", and nothing would be
 awkward if a current colleague landed on it. Getting in touch is easy but
 understated. The page positions him as a **product leader and builder**; how
-that shows up in layout, copy and look is in `design-brief`.
+that shows up is in `design-brief`, `design-look` and `design-layout`.
 
 The bar for this project is **the content being right**. A wrong date, a broken
 link, or a role silently missing from the timeline costs more than any visual
@@ -110,38 +110,11 @@ specifics, and any rule it overrides under `## Overrides`.
 
 There is no test suite. The build and a link check are the tests: every content
 file is parsed against its schema, so a bad date, a missing field or a malformed
-URL fails the build, and lychee checks every link on the built page.
+URL fails the build, and lychee checks every link on the built page. Every PR
+check must pass before a merge (`branch-and-commit`).
 
-| Workflow      | Runs                                       | From          |
-| ------------- | ------------------------------------------ | ------------- |
-| `ci.yml`      | lint, `astro check` and build, on every PR | lore, `astro` |
-| `compare.yml` | `npm run compare`, on every PR             | lore, `web`   |
-| `links.yml`   | build, then lychee over `dist/`, every PR  | this project  |
-| `deploy.yml`  | build and deploy, on every push to `main`  | lore, `pages` |
-
-Each PR check (`Lint · Check · Build`, `Compare boards`, `Check links`) is
-required by a ruleset on both `main` and `develop`, so a red check blocks the
-merge. A renamed job must be renamed in both rulesets too.
-
-### Commands
-
-| Command            | Action                                     |
-| ------------------ | ------------------------------------------ |
-| `npm run dev`      | Local dev server at `localhost:4321`       |
-| `npm run build`    | Production build to `./dist/`              |
-| `npm run preview`  | Preview the build locally                  |
-| `npm run lint`     | `prettier --check .` then `eslint .`       |
-| `npm run format`   | Format everything with Prettier            |
-| `npx astro check`  | Type check                                 |
-| `npm run compare`  | Build, then diff against the boards        |
-| `npm run favicons` | Regenerate the favicon files from the SVGs |
-
-### Deployment
-
-`deploy.yml` builds and deploys to GitHub Pages on every push to `main`. There
-is no staging environment: **pushing to** `main` **publishes**. Work lands on
-`develop` through PRs, and `main` only moves when `develop` is released into it
-(see `branch-and-commit`). The domain's one home is `public/CNAME`; `site` in
+**Pushing to `main` publishes**: `deploy.yml` deploys it to GitHub Pages, with
+no staging. The domain's one home is `public/CNAME`; `site` in
 `astro.config.mjs` and `Host` in `public/robots.txt` must agree with it.
 
 ## Data model
@@ -159,34 +132,13 @@ detail lives in each collection's skill.
 | `projects`        | things built and shipped                                     | `entries/Project`                                           |
 | `gists`           | GitHub gists, one row each                                   | `entries/Gist`                                              |
 
-### How events meet organisations
+Each event points at its organisation by the organisation's **frontmatter**
+`id`, not its file path, and a mistyped `organisationId` fails the build
+(`content-events`, `components-sections`).
 
-```
-organisations/employer/acorn-i.md         events/employment/2019-08/acorn-i/product-lead.md
----                                       ---
-id: acorn-i            <───────────────   organisationId: acorn-i
-type: employer                            type: employment
----                                       ---
-```
-
-| Event `type` | Organisation `type` | Section  | Event file lives in                  |
-| ------------ | ------------------- | -------- | ------------------------------------ |
-| `employment` | `employer`          | Career   | `events/employment/<yyyy-mm>/<org>/` |
-| `training`   | `trainer`           | Learning | `events/courses/<yyyy-mm>/<org>/`    |
-| `education`  | `university`        | Learning | `events/courses/<yyyy-mm>/<org>/`    |
-
-The join is on the organisation's **frontmatter** `id`, not its file path: the
-`organisations` loader keys each entry by that `id`. A mistyped `organisationId`
-fails the build: the sections resolve each event through `getOrganisation()` in
-`src/lib/organisations.ts`, which throws on a missing one. See
-`components-sections`.
-
-### Derived, never stored
-
-These are computed at render time and must never be written into a content file:
-a provider's course count and latest course date, and the "N+ years" figure. How
-the years figure is derived, and its rules, are in
-`docs/features/years-in-product.md`.
+**Derived, never stored**: a provider's course count and latest course date, and
+the "N+ years" figure, are computed at render time and never written into a
+content file (`docs/features/years-in-product.md`).
 
 ---
 
@@ -200,33 +152,22 @@ but never break a rule here because a skill wasn't loaded.
 
 - **Facts about Matthew live in** `src/content/`, never in a component
 - **UI copy lives in** `messages/en.json`, never as English in a component, a
-  page or `src/lib/`: section titles, button text, `alt` text, page metadata.
-  Read it as `m.<key>()`; details in `i18n-messages`
+  page or `src/lib/`: section titles, button text, `alt` text, page metadata
+  (`i18n-messages`)
 - **Site-wide facts have one home**, imported, never retyped: his name is the
-  `site_name` message, and the social links are `src/lib/socials.ts`. A fact
-  still retyped in two places is a Todo item in `README.md`
-- Content files are `.md`. Use `.mdx` only when the body must import or compute
-  something (`hero.mdx` derives the years in product)
-- A new frontmatter field is added to its schema in `content.config.ts` **in the
-  same commit** as the first file that uses it, and rendered by the component in
-  that commit too. A field nothing renders is dead weight, not "for later"
-- Dates are **quoted ISO 8601 strings with an offset**:
-  `'2019-08-05T00:00:00+00:00'`. An ongoing role or course has **no** `dateTo`,
-  never a far-future date
+  `site_name` message, and the social links are `src/lib/socials.ts`
+- Content files are `.md`; `.mdx` only when the body must import or compute
+  something
+- A new frontmatter field joins its schema, and the component that renders it,
+  **in the same commit** as the first file that uses it
+- Dates are quoted ISO 8601 strings with an offset, and an ongoing role or
+  course has **no** `dateTo` (`content-events`)
 - After adding or renaming an event or organisation, **build and look for it on
   the page**
-- Order comes from data: `index` for projects, dates for the timelines. Never
-  reorder by moving markup around
-
-### Writing
-
-- **No em dashes** in site copy (anything under `src/content/`), use a comma or
-  restructure the sentence. The en dash `–` in a date range
-  (`Aug 2019 – Present`) is correct and stays
-- Bodies are flowing prose: no headings, no bullet lists, no "About this course"
-  scaffolding. Each content skill sets the voice, tense and length for its type
-- Never invent a metric, outcome or detail. Every number on the page is
-  Matthew's
+- Order comes from data: `index` for projects, dates for the timelines, never
+  the order of the markup
+- Bodies are flowing prose: no headings, no bullet lists. Each content skill
+  sets the voice, tense and length for its type
 
 ### Code, for this site
 
@@ -235,19 +176,9 @@ but never break a rule here because a skill wasn't loaded.
 - Components are `.astro`, and the page ships no UI framework. A value that must
   stay live after the build would need an island and a framework: raise it
   before adding one
-- **Destructure once, spread once.** Pull shared values out of `entry.data` once
-  in the frontmatter and reuse them; pass a shared props object with
-  `{...props}` rather than retyping the same props
-- Each component file is named for what it is, never `index.astro`. Each folder
-  under `src/components/` has an `index.ts` barrel re-exporting its `.astro`
-  components by name; a new component is added to its folder's barrel
-- Import components by name from their folder's barrel
-  (`import { Button, Section } from '@components/ui'`), but relatively
-  (`./Icon.astro`) from inside the same folder, so a barrel never imports itself
-- Import `src/lib/`, `src/layouts/` and `src/assets/` through `@lib/*`,
-  `@layouts/*` and `@assets/*`, and messages through `@paraglide/messages.js`;
-  never a `../` chain. `src/paraglide/` is compiled by the Vite plugin and
-  ignored by git; never edit it
+- Components are imported from their folder's barrel, and `src/` through the `@`
+  aliases, never a `../` chain (`project-structure`). Never edit
+  `src/paraglide/`: it is compiled
 - Every collection entry is read through `getCollection` / `getEntry` and
   rendered with `render()`, never read from disk directly
 - An explicit `interface Props` on every component that takes props
@@ -255,22 +186,15 @@ but never break a rule here because a skill wasn't loaded.
 ### Styling and assets
 
 - **Colours are tokens in** `src/styles/global.css`, never a hex value or a
-  stock Tailwind palette colour (`gray-300`) in a component; stock colours are
-  switched off, so they don't compile. A new colour gets a token there with a
-  comment saying what it is for. Details in `styling`
-- **Type is Figtree.** Permanent Marker is for the marker rule in `design-brief`
+  stock Tailwind colour in a component (`styling`)
+- **Type is Figtree.** Permanent Marker is for the marker rule in `design-look`
   only: short accents, always real text, never body copy
-- Images go through `astro:assets` `<Image>` with meaningful `alt` text. A
-  collection's images sit in an `img/` folder beside its content files and are
-  referenced relatively (`./img/youdemo.png`)
-- Every external link opens in a new tab with `rel="noopener"`: use
-  `ExternalTextLink` or `Button external` rather than writing the attributes by
-  hand
-- Icons come from Hugeicons Free, rendered as static inline SVG through
-  `ui/Icon.astro`; never mix in another set. How icons are labelled is under
-  Accessibility below
-- **One theme, light.** The site has no dark mode: no theme toggle, no `dark:`
-  variants, no `prefers-color-scheme` styles
+- Images go through `astro:assets` `<Image>` with meaningful `alt` text
+- External links go through `ExternalTextLink` or `Button external`, never
+  `target="_blank"` by hand (`components-block`)
+- Icons are Hugeicons Free through `ui/Icon.astro`; never mix in another set
+- **One theme, light.** No dark mode: no theme toggle, no `dark:` variants, no
+  `prefers-color-scheme` styles
 - **Mobile first.** Base styles are for a phone (320px to 390px wide), and `sm:`
   / `md:` / `lg:` add to them. Check every visible change at phone, tablet and
   desktop widths
@@ -310,10 +234,10 @@ these rules and the code is a Bugs item in `README.md`'s Todo list.
 
 ### Workflow, for this site
 
-- A visible change follows all three records of the design: `design-brief` for
-  what it is and why, the boards and wireframe for exactly how it looks
-  (`design-reference`, `ascii-wireframes`), and the domain skill for how the
-  code does it today, which is updated in the same PR
+- A visible change follows the design skills for what it is and why
+  (`design-brief`, `design-look`, `design-layout`), the boards and wireframe for
+  exactly how it looks (`design-reference`, `ascii-wireframes`), and the domain
+  skill for how the code does it today, which is updated in the same PR
 - The project's checks before committing, after format and lint, are
   `npx astro check` and `npm run build`
 - Before opening a PR with a visible change: a keyboard-only pass and a screen

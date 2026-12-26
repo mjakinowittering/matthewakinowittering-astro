@@ -3,7 +3,7 @@
 The design system's foundations, distilled from Claude design's "Matthew
 Akino-Wittering Design System". Every value is in `../tokens.json`, by name;
 this page says how the names are used. Why the page looks as it does (the
-surfaces, colour roles, the marker rule, icons, doodles) is in `design-brief`,
+surfaces, colour roles, the marker rule, icons, doodles) is in `design-look`,
 and how the code applies the tokens is in `styling`. Neither is repeated here.
 
 ## Tokens

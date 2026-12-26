@@ -88,7 +88,8 @@ its own.
 
 ## Body copy, per type
 
-General writing rules are in `CLAUDE.md`, Writing. On top of those:
+General writing rules are in `house-style` and `CLAUDE.md`, Content. On top of
+those:
 
 ### `employment`
 

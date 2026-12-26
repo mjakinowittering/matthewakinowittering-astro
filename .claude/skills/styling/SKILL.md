@@ -13,7 +13,7 @@ description: >-
 Tailwind CSS v4, loaded through the `@tailwindcss/vite` plugin in
 `astro.config.mjs` (not an Astro integration). There is no `tailwind.config.*`:
 theme values are declared in CSS. Why the site looks as it does is in
-**`design-brief`**; this skill is how the code does it.
+**`design-brief`** and **`design-look`**; this skill is how the code does it.
 
 ## Tokens
 
@@ -78,8 +78,8 @@ they only ever divide. A new token or pairing is measured and added here.
 `@font-face` rules in `global.css` load the Latin woff2 files in
 `src/assets/fonts/`, the same files the boards load from
 `docs/design/reference/fonts/`. Nothing loads from Google Fonts. The marker is
-only for the five places the marker rule in **`design-brief`** names, always
-real text, never body copy. Sizes in use; reuse a step rather than adding one:
+only for the five places the marker rule in **`design-look`** names, always real
+text, never body copy. Sizes in use; reuse a step rather than adding one:
 
 | Role                           | Classes                                                                                 |
 | ------------------------------ | --------------------------------------------------------------------------------------- |
