@@ -95,6 +95,18 @@ description: >-
 organisation's `id` (`andalucia.com/` holds `organisationId: andalucia`). The
 `organisationId` inside the file is what joins it.
 
+## Imports and barrels
+
+- Each component file is named for what it is, never `index.astro`. Each folder
+  under `src/components/` has an `index.ts` barrel re-exporting its `.astro`
+  components by name; a new component is added to its folder's barrel
+- Import components by name from their folder's barrel
+  (`import { Button, Section } from '@components/ui'`), but relatively
+  (`./Icon.astro`) from inside the same folder, so a barrel never imports itself
+- Import `src/lib/`, `src/layouts/` and `src/assets/` through `@lib/*`,
+  `@layouts/*` and `@assets/*`, and messages through `@paraglide/messages.js`;
+  never a `../` chain
+
 ## Page order and anchors
 
 `src/pages/index.astro` is the only place the order is set:

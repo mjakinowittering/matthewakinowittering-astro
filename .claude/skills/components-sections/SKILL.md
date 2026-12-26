@@ -34,6 +34,10 @@ description: >-
    most two `Doodle`s. Short labels are messages (see **`i18n-messages`**);
    longer copy is a blurb (see **`content-blurbs`**)
 
+**Destructure once, spread once.** Pull shared values out of `entry.data` once
+in the frontmatter and reuse them, and pass a shared props object with
+`{...props}` rather than retyping the same props.
+
 A rendered content body sits in a plain wrapper that sets its size and colour,
 for example `<div class="text-muted max-w-[64ch] text-[15.5px]">`, with the
 values taken from the reference for that place (see **`styling`**, Content

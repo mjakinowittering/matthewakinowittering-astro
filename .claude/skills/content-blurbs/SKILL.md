@@ -39,11 +39,11 @@ Plain Markdown, except `hero.mdx`, which is MDX because it shows the years in
 product. It imports `CareerLength` from `@components/content` and writes
 `<CareerLength />` where the figure goes; it renders "17+ years" inside a
 `<time>`, as plain text styled like the rest of the paragraph, counted from the
-`careerStart` event (see `CLAUDE.md`, "Derived, never stored"). Never type the
-number or the date. Turn a blurb into `.mdx` only when it has to compute too,
-and keep the computing in a component or `src/lib/`, not the blurb. Every MDX
-entry draws a `MODULE_LEVEL_DIRECTIVE` warning from Astro itself (a Bugs item in
-`README.md`), another reason to keep to `.md`.
+`careerStart` event (see `CLAUDE.md`, Data model, "Derived, never stored").
+Never type the number or the date. Turn a blurb into `.mdx` only when it has to
+compute too, and keep the computing in a component or `src/lib/`, not the blurb.
+Every MDX entry draws a `MODULE_LEVEL_DIRECTIVE` warning from Astro itself (a
+Bugs item in `README.md`), another reason to keep to `.md`.
 
 ## Voice
 
