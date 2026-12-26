@@ -11,13 +11,10 @@ description: >-
 # Events: roles, courses and degrees
 
 An event is one thing Matthew did at one organisation. Its `type` decides which
-section shows it and which component renders it.
-
-| `type`       | Section  | Rendered by                               | Lives in                             |
-| ------------ | -------- | ----------------------------------------- | ------------------------------------ |
-| `employment` | Career   | `career/Role.astro`, one row per role     | `events/employment/<yyyy-mm>/<org>/` |
-| `training`   | Learning | a course row in `learning/Provider.astro` | `events/courses/<yyyy-mm>/<org>/`    |
-| `education`  | Learning | `learning/Degree.astro`, a featured card  | `events/courses/<yyyy-mm>/<org>/`    |
+section shows it, its organisation's type and where its file lives: the table is
+in `CLAUDE.md`, Data model. Each type is rendered from `entries/`: a role as one
+row in `Role`, a course as a row in its provider's `Provider`, and a degree as a
+featured `Degree` card.
 
 `<yyyy-mm>` is the year and month of the event's `dateFrom`, so a folder listing
 reads in date order. If `dateFrom` changes, move the file to match. The folder
