@@ -107,7 +107,8 @@ shadows, rather than measuring the `.png`. Open it in a browser and inspect it.
   and script tags skipped); a plain `npm run compare` never looks at them.
 - **`aria-busy="true"`** marks something the build is still drawing after the
   network has gone quiet, such as a diagram. Compare waits until nothing on the
-  build is busy, and fails a board still busy after 15 seconds.
+  build is busy, and a story's play function has finished, and fails a board
+  still busy after 15 seconds or whose story threw.
 
 On either side, an element with `data-compare="root"` is what gets captured;
 without one, the page is. `[data-compare-mask]`, `<video>` and `<canvas>` are

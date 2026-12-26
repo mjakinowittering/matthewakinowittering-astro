@@ -114,6 +114,19 @@ work is merged into `develop` first and released to `main` from there.
       its section-by-section layout and copy, so each loads only for its own
       work. Lore's own `handoff` and `todo` run long too, but those are a
       `lore push`, not a change here.
+- [ ] Slim the project's own text in `CLAUDE.md`: about 270 lines sit outside
+      the lore blocks, against `writing-skills`' guide of about 100. The
+      Commands table repeats the README's, whose home it is; Stack's workflow
+      table, Data model's join walkthrough and the Content, Code and Styling
+      rules each have a skill (`components-sections`, the `content-*` skills,
+      `styling`) that could hold their depth. Decide with Matthew which rules
+      must stay always-on before moving any.
+- [ ] Replace the copied folder tree in `project-structure` with what the tree
+      can't tell: `writing-skills` says never copy the file tree, as it goes
+      stale faster than the skill. The tree is accurate today; keep "Where a new
+      file goes", the page order and the anchor couplings, and the few notes the
+      tree carries that `ls` can't show (generated favicons, the git-ignored
+      `src/paraglide/`).
 
 ### Manual testing
 

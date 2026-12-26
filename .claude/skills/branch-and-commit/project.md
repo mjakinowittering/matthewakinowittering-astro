@@ -2,16 +2,11 @@
 
 ## Prefixes
 
-As well as `bug/`, `feature/` and `docs/`:
-
-- **`fix/`** is accepted in place of `bug/`; either is fine, and a `### Bugs`
-  item may take either.
-- **`content/`** is for content changes: a new role or course, a rewritten
-  blurb, a project card, a gist.
+As well as `bug/`, `feature/` and `docs/`, **`content/`** is for content
+changes: a new role or course, a rewritten blurb, a project card, a gist.
 
 ```
 bug/view-source-button-without-source
-fix/learning-provider-sort-order
 feature/open-graph-tags
 content/add-claude-code-101-course
 docs/sync-skills-with-claude-md

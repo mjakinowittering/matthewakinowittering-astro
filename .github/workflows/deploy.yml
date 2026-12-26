@@ -1,5 +1,5 @@
 # Builds the site and deploys it to GitHub Pages on every push to main. The
-# build must read BASE_PATH: see lore's layers/pages/README.md.
+# build must read BASE_PATH: see lore's src/layers/pages/README.md.
 name: Deploy
 
 on:

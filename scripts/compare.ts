@@ -225,16 +225,45 @@ function sectionSelectors(board: Board): Record<string, [string, string]> {
     );
 }
 
-// Waits until nothing on the page is aria-busy, or fails after 15 seconds
+// Waits until the story's play function, if any, has finished and nothing on
+// the page is aria-busy, or fails after 15 seconds. A play function that opens
+// a menu or hovers an item otherwise races the screenshot. Storybook keeps the
+// story's render on the window, its phase `finished` once the play function is
+// done, and shows its error display if the story threw.
 async function untilDrawn(page: Page): Promise<void> {
     await page
-        .waitForFunction(() => !document.querySelector('[aria-busy="true"]'), {
-            timeout: 15_000
-        })
+        .waitForFunction(
+            () => {
+                const preview = (
+                    window as {
+                        __STORYBOOK_PREVIEW__?: {
+                            currentRender?: { phase?: string };
+                        };
+                    }
+                ).__STORYBOOK_PREVIEW__;
+                // A page of the built site has no story to wait for
+                const done =
+                    !preview ||
+                    ['finished', 'errored', 'aborted'].includes(
+                        preview.currentRender?.phase ?? ''
+                    );
+                return done && !document.querySelector('[aria-busy="true"]');
+            },
+            undefined,
+            { timeout: 15_000 }
+        )
         .catch(async () => {
             await page.close();
             throw new Error('still drawing after 15 seconds');
         });
+    if (
+        await page.evaluate(() =>
+            document.body.classList.contains('sb-show-errordisplay')
+        )
+    ) {
+        await page.close();
+        throw new Error('the story threw');
+    }
 }
 
 // Loads a page at the board's size, freezes it, and returns a screenshot of

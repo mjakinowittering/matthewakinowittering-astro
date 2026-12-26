@@ -54,8 +54,8 @@ Rules:
   a tangerine fill is ink
 - `text-base` would be ambiguous now that `base` is a colour, and ESLint flags
   it; write a font size as `text-[16px]`
-- There is no dark mode, and that is decided (`CLAUDE.md`, Styling): no `dark:`
-  variants, no second palette
+- There is no dark mode, and that is decided (`CLAUDE.md`, Styling and assets):
+  no `dark:` variants, no second palette
 
 ### Contrast
 

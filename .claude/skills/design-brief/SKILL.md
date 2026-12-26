@@ -3,20 +3,19 @@ name: design-brief
 description: >-
     The design of Matthew's site and why: who it is for, how it positions him,
     the friendly stationery look, the colour, type, icon and doodle rules, and
-    the section-by-section layout of the page. Load before any visible change,
-    any restyling work, reordering sections, drawing a wireframe, or writing
+    the section-by-section layout of the page. Load when making any visible
+    change or restyling, reordering sections, drawing a wireframe, or writing
     hero, projects, how-I-work, career, learning or contact copy, so the change
     serves the brief rather than drifting from it.
 ---
 
 # Design brief
 
-Agreed with Matthew over a long design conversation and a canvas mock-up at
-phone (390px), tablet (1024px) and desktop (1280px) widths, built in the
-redesign PR (`feature/redesign`) and matched to the mock-up pixel for pixel in
-`fix/pixel-perfect`. This brief is the record of what the page is and why; the
-domain skills describe how the code does it (see "Why versus how" in
-`CLAUDE.md`). A visible change follows both and updates the domain skill.
+The record of what the page is and why, agreed with Matthew at phone (390px),
+tablet (1024px) and desktop (1280px) widths. The boards say exactly how it looks
+and win where they differ; the domain skills say how the code does it
+(`CLAUDE.md`, Where things are written down). A visible change follows all three
+and updates the domain skill.
 
 ## The reference is the source of truth
 
