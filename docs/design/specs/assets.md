@@ -2,7 +2,7 @@
 
 The brand's files and the rules for each, distilled from Claude design's
 "Matthew Akino-Wittering Design System". Icons, doodles and drawn marks are in
-`design-brief`; the sizes they are drawn at are in `components.md`.
+`design-look`; the sizes they are drawn at are in `components.md`.
 
 ## Brand
 

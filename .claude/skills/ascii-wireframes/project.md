@@ -1,9 +1,9 @@
 # ASCII wireframes: Matthew's site
 
-**Load `design-brief` before drawing**, and check each drawing against it before
-showing it. Where a board in `docs/design/reference/` already draws the element,
-the wireframe follows the board. After building, measure with `npm run compare`
-(`design-reference`).
+**Load `design-brief` and `design-layout` before drawing**, and check each
+drawing against it before showing it. Where a board in `docs/design/reference/`
+already draws the element, the wireframe follows the board. After building,
+measure with `npm run compare` (`design-reference`).
 
 ## States to draw
 

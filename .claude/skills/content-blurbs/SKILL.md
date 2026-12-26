@@ -48,7 +48,7 @@ entry draws a `MODULE_LEVEL_DIRECTIVE` warning from Astro itself (a Bugs item in
 ## Voice
 
 General writing rules are in `CLAUDE.md`; what each section is for is in
-**`design-brief`**. For blurbs:
+**`design-layout`**. For blurbs:
 
 - First person, present tense: these describe who Matthew is now
 - **hero**: one short paragraph qualifying the heading with the hireable angle:

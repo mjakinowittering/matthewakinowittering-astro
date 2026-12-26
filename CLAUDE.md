@@ -13,7 +13,7 @@ and what he has studied.
 announcing it: nothing on the page says "open to work", and nothing would be
 awkward if a current colleague landed on it. Getting in touch is easy but
 understated. The page positions him as a **product leader and builder**; how
-that shows up in layout, copy and look is in `design-brief`.
+that shows up is in `design-brief`, `design-look` and `design-layout`.
 
 The bar for this project is **the content being right**. A wrong date, a broken
 link, or a role silently missing from the timeline costs more than any visual
@@ -258,7 +258,7 @@ but never break a rule here because a skill wasn't loaded.
   stock Tailwind palette colour (`gray-300`) in a component; stock colours are
   switched off, so they don't compile. A new colour gets a token there with a
   comment saying what it is for. Details in `styling`
-- **Type is Figtree.** Permanent Marker is for the marker rule in `design-brief`
+- **Type is Figtree.** Permanent Marker is for the marker rule in `design-look`
   only: short accents, always real text, never body copy
 - Images go through `astro:assets` `<Image>` with meaningful `alt` text. A
   collection's images sit in an `img/` folder beside its content files and are
