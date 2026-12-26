@@ -32,7 +32,10 @@ git switch develop && git pull --ff-only && git switch -c <prefix>/<description>
 
 If `develop` doesn't exist yet, stop and ask before creating it: it is cut from
 `main` and pushed once,
-`git switch -c develop main && git push -u origin develop`.
+`git switch -c develop main && git push -u origin develop`. Then turn off
+GitHub's "Automatically delete head branches", which would delete `develop` when
+a release merges:
+`gh api -X PATCH repos/{owner}/{repo} -F delete_branch_on_merge=false`.
 
 **Unless a second process is editing.** Switching branches rewrites the working
 tree under anything else using it. Before switching, run `ListAgents` and
@@ -119,6 +122,12 @@ first build `develop` and check it, then:
 ```
 gh pr create --base main --head develop --title "Release <yyyy-mm-dd>" --body "<one bullet per merged PR>"
 ```
+
+**`develop` is never deleted.** A release PR's head is `develop`, so before
+opening one check that `gh api repos/{owner}/{repo} -q .delete_branch_on_merge`
+prints `false`; if it prints `true`, stop and ask to turn it off (as above).
+Once the user says the release has merged, check `git ls-remote origin develop`
+still lists it.
 
 Never merge, rebase, squash, amend or rewrite published history on the user's
 behalf, and never push to `main`.

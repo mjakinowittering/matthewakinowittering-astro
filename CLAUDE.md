@@ -68,9 +68,9 @@ lives elsewhere:
   feature behaves updates its doc in the same PR.
 - **Shared guidance comes from lore.** `.lore.json` lists the files and blocks
   lore manages, including the marked blocks in this file. Improving one is
-  welcome: `lore push` offers the change to every project. A fact true only of
-  this project goes in a project file instead: outside the lore blocks here, or
-  in a skill's `project.md`.
+  welcome: `lore push` offers the change to every project (`lore-sync`). A fact
+  true only of this project goes in a project file instead: outside the lore
+  blocks here, or in a skill's `project.md` (`writing-skills`).
 
 <!-- /lore:core/docs -->
 
@@ -333,10 +333,10 @@ these rules and the code is a Bugs item in `README.md`'s Todo list.
 - No `console.log` in committed code; `console.error` only for genuine,
   otherwise-invisible failures.
 - A fire-and-forget promise (`void doThing()`) always carries a `.catch`.
-- **British English** in copy, docs and comments: organisation, prioritise,
-  behaviour.
+- **Prose follows `house-style`**: British English, no em dashes, never an
+  invented figure. Load it before writing copy, docs, comments or guidance.
 - Formatting, import order and class order are Prettier's job. A PostToolUse
-  hook runs `npm run format` after every edit; never hand-sort.
+  hook formats each file after it is edited; never hand-sort.
 
 <!-- /lore:core/code -->
 
