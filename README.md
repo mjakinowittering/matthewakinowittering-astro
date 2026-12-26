@@ -108,12 +108,6 @@ work is merged into `develop` first and released to `main` from there.
       its `--fix` would break every line height. Still wrong in 4.4.0 and
       4.4.1-beta.1, and the rule has no options. Retry with `npm run lint` on
       each new plugin release; warnings on `leading-[…]` mean it is still wrong.
-- [ ] Replace the copied folder tree in `project-structure` with what the tree
-      can't tell: `writing-skills` says never copy the file tree, as it goes
-      stale faster than the skill. The tree is accurate today; keep "Where a new
-      file goes", the page order and the anchor couplings, and the few notes the
-      tree carries that `ls` can't show (generated favicons, the git-ignored
-      `src/paraglide/`).
 
 ### Manual testing
 
