@@ -2,11 +2,11 @@
 name: design-look
 description: >-
     The look of Matthew's site and its rules: the product manager's stationery
-    theme, the two surfaces, what each colour token is for, shape and outlines,
-    type, the marker rule, icons, doodles and the sticker, links and controls,
-    and what is left out. Load when choosing a colour, font, icon, doodle or
-    sticker, adding a marker accent, styling a card, link or button, or
-    restyling anything, so it stays inside the look.
+    theme, the two surfaces, the colour rules, shape and outlines, type, the
+    marker rule, icons, doodles and the sticker, links and controls, and what is
+    left out. Load when choosing a colour, font, icon, doodle or sticker, adding
+    a marker accent, styling a card, link or button, or restyling anything, so
+    it stays inside the look.
 ---
 
 # Design look
@@ -29,28 +29,12 @@ Two levels only:
 - **Raised**: every card, the contact panel and the header's buttons sit on card
   white, outlined in ink.
 
-## Colour tokens
+## Colour
 
 The values live in `src/styles/global.css` `@theme`, each with a comment saying
-what it is for: that file is their one home, and **`styling`** lists the
-measured contrast. The roles:
-
-| Token        | Used for                                         |
-| ------------ | ------------------------------------------------ |
-| `base`       | the page                                         |
-| `sand`       | alternate section bands                          |
-| `card`       | every raised surface                             |
-| `ink`        | headings, outlines, offset shadows, button text  |
-| `muted`      | body copy, dates, captions                       |
-| `rule`       | the progress bar's track, the 404 footer's edge  |
-| `hairline`   | dividers between course and gist rows            |
-| `accent`     | tangerine: primary buttons, link underlines, bar |
-| `ic-yellow`  | Projects pill                                    |
-| `ic-blue`    | How I work pill                                  |
-| `ic-green`   | Career pill                                      |
-| `ic-pink`    | Learning pill, and the degree card's badge       |
-| `ic-teal`    | Say hello pill                                   |
-| `ic-apricot` | the hero sticker                                 |
+what it is for. What each token is used for, and the measured contrast, are in
+**`styling`**; which section has which tint is the page order table in
+**`project-structure`**. The rules:
 
 - **Tangerine is the one accent.** Text on a tangerine fill is ink, not white.
   Tangerine is never used for body text; check every use against the Contrast

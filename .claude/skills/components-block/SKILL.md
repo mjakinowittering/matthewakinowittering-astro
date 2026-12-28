@@ -15,7 +15,7 @@ slots, and every section is assembled from them. Before writing markup for a
 wrapper, heading, card, button, pill, icon or external link, use the primitive.
 
 Their values come from the reference pack in `docs/design/reference/` (see
-**`design-brief`**). The boards size every box as `border-box`, as Tailwind
+**`design-reference`**). The boards size every box as `border-box`, as Tailwind
 does, so a width or height read off a board includes its padding and border:
 never add `box-content`.
 
@@ -61,10 +61,9 @@ its own `<h2>` instead.
 ```
 
 An outlined, fully round label in a section's index-card colour (`tone`:
-`yellow`, `blue`, `green`, `pink`, `teal`). As a label it is 12px bold uppercase
-with wide tracking; with `href` it is a sentence-case 14px link pill, as on the
-404 page. The tones belong to their sections (`src/lib/sections.ts`); never pick
-one for decoration.
+`yellow`, `blue`, `green`, `pink`, `teal`). With `href` it is a sentence-case
+link pill, as on the 404 page. The tones belong to their sections
+(`src/lib/sections.ts`); never pick one for decoration.
 
 ### `Tag`
 
@@ -107,12 +106,8 @@ or `panel` (20px, the contact panel); `shadow` adds the large `8px 8px 0` offset
 It is always a link (`href` is required). `variant` is `primary` (tangerine) or
 `ghost` (card white); `size="lg"` is the 404 page's larger button; `external`
 opens a new tab; `icon` puts an 18px icon beside the label, after it with
-`iconAfter`, for arrows.
-
-Both variants are outlined in ink with ink text (15px, semibold, 44px tall), on
-a hard `0 4px 0` ink edge; hovering or pressing moves it down 2px onto a 2px
-edge. One primary per group, the action Matthew most wants taken; the rest are
-ghost.
+`iconAfter`, for arrows. One primary per group, the action Matthew most wants
+taken; the rest are ghost.
 
 ### `ExternalTextLink`
 
@@ -125,10 +120,7 @@ ghost.
 An inline text link opening in a new tab, styled with the `link` utility.
 `arrow` adds a 14px trailing arrow, as on the Certificate links; organisation
 names and View course go without. An optional `class` replaces the `link` style.
-
-`Button external` and `ExternalTextLink` are the one home for new-tab links:
-both add the visually hidden `external_new_tab` message ("(opens in a new tab)")
-that `CLAUDE.md`'s Accessibility section asks for.
+It and `Button external` add the visually hidden `external_new_tab` message.
 
 ### `Icon`
 
@@ -150,24 +142,18 @@ Drawn marks are not icons (**`design-look`**, Icons).
 ```
 
 A decorative ink line icon, always `aria-hidden` and hidden below 640px.
-`position` is `top-left` or `bottom-right` (72px in and 4% across, in a
-section's padding) or `top-right` (inside the contact panel). `class` is
-required: each doodle's size and tilt are copied from the reference. Placement
-rules are in **`design-look`**, Doodles and stickers.
+`position` is `top-left`, `bottom-right` or `top-right` (the contact panel), as
+**`design-look`**, Doodles and stickers, places them. `class` is required: each
+doodle's size and tilt are copied from the reference.
 
 ## Writing a new primitive
 
 Only when the same markup is needed in **two** places (YAGNI). Then:
 
-- It goes in `src/components/ui/`, named for what it is, PascalCase, with a line
-  in `ui/index.ts`; import it as `{ Name } from '@components/ui'`
-- `interface Props` with defaults set in the destructure:
-  `const { size = 'md' } = Astro.props;`
+- It goes in `src/components/ui/` and its barrel (**`project-structure`**)
+- Defaults are set in the destructure: `const { size = 'md' } = Astro.props;`
 - Variants are a lookup object fed into `class:list`, as `Button`, `Pill` and
   `Doodle` do, never a chain of ternaries
-- No content collection imports, no hardcoded copy; text arrives by prop or
-  slot, or from `messages/en.json` for the primitive's own labels
-- Colours from tokens only (see **`styling`**)
-- Meets `CLAUDE.md`'s Accessibility rules from the first commit: a visible focus
-  style, and any label from `messages/en.json`
+- Text arrives by prop or slot, or from `messages/en.json` for the primitive's
+  own labels
 - Replace the duplicated markup with it in the same commit

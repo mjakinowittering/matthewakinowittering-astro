@@ -55,7 +55,7 @@ tablet differences are noted per section.
   with the role. No current-employer pill.
 - A lead paragraph qualifying it with the hireable angle: data-heavy B2B SaaS, 0
   to 1, AI, and happy writing the query or the spec as well as the strategy. The
-  years figure ("17+ years") is plain text, styled like the rest of it.
+  years figure ("N+ years", derived) is plain text, styled like the rest of it.
 - Two buttons: "See what I've built" (primary, a trailing chevron, to Projects)
   and "Get in touch" (ghost, a leading mail icon, to contact).
 - A round 280px photo of Matthew, outlined, on the 8px offset shadow, with the
@@ -76,8 +76,6 @@ tablet differences are noted per section.
   so the two cards line up.
 - Buttons: "Try it live" (primary, trailing arrow) and "View source" (ghost,
   leading code icon) **only when the project has a `sourceUri`**.
-- DyslexicWriter's screenshot is its 1200×630 Open Graph image, saved as
-  `src/content/projects/img/dyslexicwriter.png`.
 - **Notes and snippets** closes the section, under the cards: more builder
   evidence, kept quieter than the projects. A heading the size of a project
   title and a muted one-line intro, with an "All gists" arrow link to the right
@@ -91,18 +89,14 @@ tablet differences are noted per section.
 - On the sand band, centred. Pill "How I work" (blue), then **two sentences
   only**, carrying the hidden structure (**`design-brief`**): the first as a
   large bold statement, the second smaller and muted beneath it. Binoculars and
-  compass doodles. Replaces the three "What I do" cards and the About me and My
-  experience blurbs.
-- The current two sentences are a draft; Matthew will rewrite them in his own
-  voice.
+  compass doodles. The sentences are a draft (**`design-brief`**, Open
+  decisions).
 
 ## 4. Career
 
 - Pill "Career" (green) and heading "Where I've worked", centred, then a short
   intro paragraph (the arc from Ask.com through a WPP company to Acorn-i, and
   two acquisitions), a left-aligned block centred under the heading.
-- A "Download CV" button goes under the intro **once a CV exists**; until then
-  nothing renders (a Features item in `README.md`).
 - A centred 760px timeline: each row is the date range in a narrow left column
   (small capitals), then "role at organisation" and the role body beside it; on
   a phone the date sits above. Rows are 30px apart, divided by ink rules as wide
@@ -111,9 +105,8 @@ tablet differences are noted per section.
 
 ## 5. Learning
 
-- On the sand band. Pill "Learning" (pink), heading "Trained as a builder". One
-  merged section replacing today's Education and Training, using the full 1120px
-  column.
+- On the sand band. Pill "Learning" (pink), heading "Trained as a builder",
+  using the full 1120px column.
 - **The degree first**, as a featured card on the 8px offset shadow: a pink
   mortarboard badge, then "2005 – 2009 · Loughborough University" in small
   capitals, Computing and Management, BSc (Hons) 2:1, its full body (including
@@ -139,9 +132,8 @@ tablet differences are noted per section.
   sentences (left-aligned), then "Get in touch" (email, primary, mail icon) and
   LinkedIn (ghost, LinkedIn icon). GitHub lives in the header. Chat bubble
   doodle in the panel's top right corner.
-- The current sentences are a draft for Matthew to put in his own voice: they
-  are about talking product, turning vision into strategy and strategy into
-  features, and how AI is changing the role.
+- The sentences, a draft (**`design-brief`**, Open decisions), are about talking
+  product, vision into strategy into features, and how AI is changing the role.
 
 ## Footer
 

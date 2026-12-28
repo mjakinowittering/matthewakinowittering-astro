@@ -112,8 +112,7 @@ Settled when the redesign was built; reopen only with Matthew.
 - **Photo**: the current photo stays until there is a new one, never a
   placeholder.
 - **CV**: no "Download CV" button until a CV exists.
-- **Provider order**: by most recent course, newest first (Pendo, then
-  Anthropic, then ScrumAlliance today).
+- **Provider order**: by most recent course, newest first.
 - **Course rows**: name, date and certificate only; bodies are not shown.
 - **Stat cards**: no organisation on the card.
 - **Marker lines**: messages, not blurb fields.
