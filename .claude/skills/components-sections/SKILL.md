@@ -10,6 +10,11 @@ description: >-
 
 # Sections, layout and pages
 
+Each section reads its own content through `getCollection` or `getEntry` and
+assembles it from the primitives in **`components-block`**. The rule that
+matters most: a section that joins an event to its organisation lets a broken
+join fail the build, rather than quietly dropping the row.
+
 ## The sections
 
 `pages/index.astro` composes them in this order (anchors and bands are in
@@ -34,14 +39,15 @@ description: >-
    most two `Doodle`s. Short labels are messages (see **`i18n-messages`**);
    longer copy is a blurb (see **`content-blurbs`**)
 
-A rendered content body sits in a plain wrapper that sets its size and colour,
-for example `<div class="text-muted max-w-[64ch] text-[15.5px]">`, with the
-values taken from the reference for that place (see **`styling`**, Content
-bodies).
+**Destructure once, spread once.** Pull shared values out of `entry.data` once
+in the frontmatter and reuse them, and pass a shared props object with
+`{...props}` rather than retyping the same props.
+
+A rendered content body sits in a plain wrapper (**`styling`**, Content bodies).
 
 Every section is drawn in `docs/design/reference/`, the visual source of truth
-(see **`design-brief`**). A change to how a section looks reads its values from
-the reference `.html`, and `npm run compare` checks the result.
+(see **`design-reference`**). A change to how a section looks reads its values
+from the reference `.html`, and `npm run compare` checks the result.
 
 Blurb-driven sections guard a missing entry with
 `if (!blurb) return Astro.redirect('/404');`. Keep the pattern for any new
@@ -109,8 +115,7 @@ Prefer fixing the content over loosening the code.
 5. Add it to `pages/index.astro` in position, setting `alt` so bands alternate
 6. Add it to `src/lib/sections.ts` (label, href, tone, `inNav`) so the header
    and the 404 page link to it, with a `nav_` message for its name
-7. Add a row to the page order table in **`project-structure`** and to the
-   Skills Index in `CLAUDE.md` if you added a skill
+7. Add a row to the page order table in **`project-structure`**
 
 ## `Layout.astro`
 

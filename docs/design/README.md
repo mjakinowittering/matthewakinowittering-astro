@@ -3,7 +3,7 @@
 The approved design, from Claude design: the "Matthew Akino-Wittering Website"
 canvas and the "Matthew Akino-Wittering Design System". How these files are used
 is in the `design-reference` skill; why the page looks as it does is in
-`design-brief`.
+`design-brief`, `design-look` and `design-layout`.
 
 | Path          | What it is                                                                                                                     |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -12,7 +12,8 @@ is in the `design-reference` skill; why the page looks as it does is in
 | `specs/`      | The design system's rules in prose: `foundations.md`, `components.md`, `assets.md`                                             |
 
 Precedence when they disagree: the reference boards, then `tokens.json` and
-`specs/`, then `design-brief`, then `CLAUDE.md`'s conventions.
+`specs/`, then `design-brief`, `design-look` and `design-layout`, then
+`CLAUDE.md`'s conventions.
 
 ## Status
 

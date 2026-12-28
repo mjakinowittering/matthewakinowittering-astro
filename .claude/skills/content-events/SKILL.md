@@ -11,13 +11,17 @@ description: >-
 # Events: roles, courses and degrees
 
 An event is one thing Matthew did at one organisation. Its `type` decides which
-section shows it and which component renders it.
+section shows it, what its organisation must be, and how it is rendered from
+`entries/`:
 
-| `type`       | Section  | Rendered by                               | Lives in                             |
-| ------------ | -------- | ----------------------------------------- | ------------------------------------ |
-| `employment` | Career   | `career/Role.astro`, one row per role     | `events/employment/<yyyy-mm>/<org>/` |
-| `training`   | Learning | a course row in `learning/Provider.astro` | `events/courses/<yyyy-mm>/<org>/`    |
-| `education`  | Learning | `learning/Degree.astro`, a featured card  | `events/courses/<yyyy-mm>/<org>/`    |
+| `type`       | Section  | Organisation `type` | Rendered as                        |
+| ------------ | -------- | ------------------- | ---------------------------------- |
+| `employment` | Career   | `employer`          | one row in `Role`                  |
+| `training`   | Learning | `trainer`           | a row in its provider's `Provider` |
+| `education`  | Learning | `university`        | a featured `Degree` card           |
+
+Roles live under `src/content/events/employment/`, and courses and degrees under
+`src/content/events/courses/`; the full path is in **`project-structure`**.
 
 `<yyyy-mm>` is the year and month of the event's `dateFrom`, so a folder listing
 reads in date order. If `dateFrom` changes, move the file to match. The folder
@@ -91,7 +95,8 @@ its own.
 
 ## Body copy, per type
 
-General writing rules are in `CLAUDE.md`, Writing. On top of those:
+General writing rules are in `house-style` and `CLAUDE.md`, Content. On top of
+those:
 
 ### `employment`
 

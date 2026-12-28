@@ -3,7 +3,7 @@
 The approved boards, exported from the "Matthew Akino-Wittering Website" canvas
 in Claude design. **These are the source of truth for how the site looks.**
 Where these files and the code disagree, the code is wrong, unless the
-difference is listed under Intended differences. Where `design-brief` and these
+difference is listed under Intended differences. Where the design skills and these
 files disagree, these files win.
 
 | Board                          | Size      | Renders from | What it is                           |

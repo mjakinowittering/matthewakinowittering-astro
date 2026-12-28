@@ -3,8 +3,8 @@
 What each component in the design system looks like, by token name, distilled
 from Claude design's "Matthew Akino-Wittering Design System". The values are in
 `../tokens.json`; the boards draw them exactly. Which section uses what, and
-why, is in `design-brief`; how the code builds each one is in `components-block`
-and `components-sections`.
+why, is in `design-layout` and `design-brief`; how the code builds each one is
+in `components-block`, `components-site` and `components-sections`.
 
 | Design system | Built as                     |
 | ------------- | ---------------------------- |
@@ -98,8 +98,8 @@ and `components-sections`.
   for the menu toggle, 24px for back to top, 14px on a Certificate arrow and
   32px in the degree badge.
 - **Doodle**: each its own size (34 to 46px) and tilt (-14° to 12°).
-- **MarkerNote** and **Sticker**: as `design-brief`'s marker rule and its
-  Doodles and stickers say.
+- **MarkerNote** and **Sticker**: as `design-look`'s marker rule and its Doodles
+  and stickers say.
 
 ## Site
 

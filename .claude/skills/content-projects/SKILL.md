@@ -12,7 +12,7 @@ description: >-
 Each file is one card in the Projects section, two to a row from tablet width
 and stacked on a phone: an outlined screenshot, the title, the description, then
 the tags and buttons aligned to the bottom of the card so neighbours line up.
-Why the section looks as it does is in **`design-brief`**.
+What the section holds and how it is laid out is in **`design-layout`**.
 
 ## Frontmatter
 

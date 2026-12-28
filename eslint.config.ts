@@ -25,9 +25,9 @@ export default defineConfig([
         extends: ['js/recommended'],
         languageOptions: { globals: globals.browser }
     },
-    // Build scripts run in Node, not the browser
+    // Build scripts and Claude's hooks run in Node, not the browser
     {
-        files: ['scripts/**'],
+        files: ['scripts/**', '.claude/hooks/**'],
         languageOptions: { globals: globals.node }
     },
     tseslint.configs.recommended,
