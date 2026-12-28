@@ -26,6 +26,11 @@ and the rest lists what changed here, in lore, or both. Then run `lore pull`, as
 a change of its own, so its diff shows only lore's changes; branching and
 committing follow `branch-and-commit`.
 
+The first session of the day may open with "lore has changes: run `lore pull`":
+lore's `main` has moved on since the commit in `.lore.json`. It is a reminder,
+not a reason to pull in the middle of other work. Pull when the user asks, as
+its own change. `"startupCheck": false` in `.lore.json` turns the check off.
+
 The pull prints one line per file or block. What each needs:
 
 | It says                              | What to do                                                                                                  |
