@@ -6,8 +6,8 @@ description: >-
     reads from develop, finds and reads the skills itself, leaves what lore
     manages to Claude Code and lore push, and hands features over on a branch.
     Load when the user asks for the Claude.ai project's instructions, sets up or
-    refreshes a Claude.ai project for this repo, says Claude.ai doesn't know the
-    repo or lore, or when onboarding reaches its Claude.ai step.
+    refreshes a Claude.ai project for this repo, or says Claude.ai doesn't know
+    the repo or lore.
 ---
 
 # Lore instructions

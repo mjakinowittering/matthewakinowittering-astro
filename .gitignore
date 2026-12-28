@@ -30,5 +30,6 @@ src/paraglide/
 
 /.compare
 /.storybook-static
+/.claude/lore
 
 # /lore:core/ignores

@@ -28,8 +28,8 @@ about 40 columns wide.
 ## Neighbours, copy and icons
 
 - Show whether the change lands on a plain or an `alt` band.
-- Use the real strings ("Where I've worked and what I've built", "View
-  certificate").
+- Use the real strings from `messages/en.json` and the blurbs ("Where I've
+  worked", "Certificate").
 - Icons are **Hugeicons**: name the Hugeicons icon in the notes, and say whether
   each is decorative or carries meaning; how each is labelled is in `CLAUDE.md`,
   Accessibility.
@@ -39,7 +39,7 @@ about 40 columns wide.
 | Element         | Draw it as                                           |
 | --------------- | ---------------------------------------------------- |
 | ghost button    | `( Label )`, beside `[ Label ]` for the primary      |
-| text link       | `_View certificate_ [external]`                      |
+| text link       | `_Certificate_ [external]`                           |
 | tag pill        | `{ No backend }`                                     |
 | `alt` band      | a full-width row of `.` above and below the section  |
 | meta line's `·` | `-`, since the `·` itself is outside printable ASCII |
