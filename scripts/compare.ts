@@ -1,15 +1,18 @@
 // Managed by lore. Screenshots what the build renders and compares it, pixel by
-// pixel, with the approved boards in docs/design/reference/. The manifest, the
-// flags, what it writes and how to read it are in the design-reference skill,
-// their one home: change them there with any change here.
+// pixel, with the approved boards in docs/design/reference/. With --capture it
+// instead saves what a board's story renders as the board, for a screen built
+// before it had one. The manifest, the flags, what it writes and how to read it
+// are in the design-compare skill, their one home: change them there with any
+// change here.
 //
 // Node runs this TypeScript directly (type stripping, Node 22.18 and later).
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { createReadStream, existsSync, statSync } from 'node:fs';
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { dirname, extname, join, resolve } from 'node:path';
+import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 
 import pixelmatch from 'pixelmatch';
 import { chromium, type Browser, type Page } from 'playwright';
@@ -94,6 +97,11 @@ interface StoryEntry {
     type?: string;
 }
 
+interface Snapshot {
+    html: string;
+    rules: { text: string; base: string }[];
+}
+
 const reference = 'docs/design/reference';
 const out = '.compare';
 // Any pixel that differs from the board's .html fails; COMPARE_MAX=0.5 allows
@@ -102,6 +110,7 @@ const maxPercent = Number(process.env.COMPARE_MAX ?? 0);
 const args = process.argv.slice(2);
 const filters = args.filter((arg) => !arg.startsWith('--'));
 const renderReferences = args.includes('--render-references');
+const captureBoards = args.includes('--capture');
 const noBuild = args.includes('--no-build');
 
 const magenta = [255, 0, 255, 255];
@@ -132,8 +141,16 @@ const named = <T extends { name: string }>(list: T[]): T[] =>
             filters.length === 0 ||
             filters.some((word) => board.name.includes(word))
     );
-const boards = named(manifest.boards);
+// Capture only ever writes a board with a story, so a board drawn in Claude
+// design can't be overwritten
+const boards = named(manifest.boards).filter(
+    (board) => !captureBoards || board.story !== undefined
+);
 const references = renderReferences ? named(manifest.references ?? []) : [];
+if (captureBoards && boards.length === 0) {
+    console.error('No board with a story matches.');
+    process.exit(1);
+}
 if (boards.length + references.length === 0) {
     console.log(
         manifest.boards.length
@@ -266,20 +283,16 @@ async function untilDrawn(page: Page): Promise<void> {
     }
 }
 
-// Loads a page at the board's size, freezes it, and returns a screenshot of
-// its [data-compare="root"] (or the page, when there's none, or with `outer`
-// the page's outermost visible element) plus the boxes of its masks and sections,
-// relative to what was captured. Side 0 is the board, side 1 the build.
-// `masked` fills the masks in the page, so whatever is drawn over one, such as
-// a dialog, is still compared.
-async function capture(
+// Loads a page at the board's size, frozen, and waits until it is drawn. Side 0
+// is the board, side 1 the build. `masked` fills the masks in the page, so
+// whatever is drawn over one, such as a dialog, is still compared.
+async function open(
     browser: Browser,
     url: string,
     board: Board,
     side: 0 | 1,
-    masked: boolean,
-    outer = false
-): Promise<Captured> {
+    masked: boolean
+): Promise<Page> {
     const page = await browser.newPage({
         viewport: { width: board.width, height: board.height ?? 900 },
         deviceScaleFactor: 1,
@@ -310,6 +323,22 @@ async function capture(
             requestAnimationFrame(() => requestAnimationFrame(done))
         );
     });
+    return page;
+}
+
+// Opens a page and returns a screenshot of its [data-compare="root"] (or the
+// page, when there's none, or with `outer` the page's outermost visible
+// element) plus the boxes of its masks and sections, relative to what was
+// captured
+async function capture(
+    browser: Browser,
+    url: string,
+    board: Board,
+    side: 0 | 1,
+    masked: boolean,
+    outer = false
+): Promise<Captured> {
+    const page = await open(browser, url, board, side, masked);
     const root =
         (await page.$('[data-compare="root"]')) ??
         (outer
@@ -508,6 +537,183 @@ async function compare(
     };
 }
 
+// The page as it stands, scripts and stylesheets out, every CSS rule in
+// force kept as text with the address its urls are relative to
+function snapshot(): Snapshot {
+    const rules: { text: string; base: string }[] = [];
+    for (const sheet of [
+        ...document.styleSheets,
+        ...document.adoptedStyleSheets
+    ]) {
+        const base = sheet.href ?? location.href;
+        try {
+            for (const rule of sheet.cssRules) {
+                rules.push({ text: rule.cssText, base });
+            }
+        } catch {
+            // A sheet the page cannot read has nothing of ours in it
+        }
+    }
+    for (const field of document.querySelectorAll('input, textarea')) {
+        const input = field as HTMLInputElement;
+        if (input.type === 'checkbox' || input.type === 'radio') {
+            input.toggleAttribute('checked', input.checked);
+        } else if (field instanceof HTMLTextAreaElement) {
+            field.textContent = field.value;
+        } else {
+            input.setAttribute('value', input.value);
+        }
+    }
+    // The image each <img> chose at this size becomes its only one, so the
+    // board loads nothing it doesn't hold
+    for (const img of document.images) {
+        if (img.currentSrc) img.setAttribute('src', img.currentSrc);
+        img.removeAttribute('srcset');
+        img.removeAttribute('sizes');
+    }
+    // Focus can't be saved in mark-up, so the focused element is marked and
+    // the board focuses it again when it loads, focus ring and all
+    document.activeElement?.setAttribute('data-capture-focus', '');
+    // Likewise where a scrolling region stands
+    for (const element of document.querySelectorAll('*')) {
+        if (element.scrollTop || element.scrollLeft) {
+            element.setAttribute(
+                'data-capture-scroll',
+                `${element.scrollTop} ${element.scrollLeft}`
+            );
+        }
+    }
+    const clone = document.documentElement.cloneNode(true) as HTMLElement;
+    for (const node of clone.querySelectorAll(
+        'script, style, link, noscript, iframe, picture > source'
+    )) {
+        node.remove();
+    }
+    return { html: clone.outerHTML, rules };
+}
+
+// Puts back what mark-up can't hold: where each region was scrolled, then focus
+const restore = `<script>
+for (const element of document.querySelectorAll('[data-capture-scroll]')) {
+    const [top, left] = element.getAttribute('data-capture-scroll').split(' ');
+    element.scrollTop = Number(top);
+    element.scrollLeft = Number(left);
+}
+document.querySelector('[data-capture-focus]')?.focus({ preventScroll: true });
+</script>`;
+
+// Saves a file a captured board loads, named by its contents so two files of
+// the same name never overwrite each other, and answers with its path. The
+// copy any assets/ folder in reference/ already holds is used instead, so
+// boards share their fonts and styles.
+async function saveAsset(
+    name: string,
+    bytes: Buffer | string,
+    boardFile: string
+): Promise<string> {
+    const ext = extname(name);
+    const hash = createHash('sha256').update(bytes).digest('hex');
+    const file = `${basename(name, ext)}-${hash.slice(0, 12)}${ext}`;
+    const found = (await readdir(reference, { recursive: true })).find(
+        (path) =>
+            basename(path) === file && basename(dirname(path)) === 'assets'
+    );
+    if (found) return resolve(reference, found);
+    const saved = resolve(dirname(boardFile), 'assets', file);
+    await mkdir(dirname(saved), { recursive: true });
+    await writeFile(saved, bytes);
+    return saved;
+}
+
+// Fetches a file the board loads, once a run, and answers with the path the
+// board uses for it
+const fetched = new Map<string, string>();
+async function asset(url: string, boardFile: string): Promise<string> {
+    let saved = fetched.get(url);
+    if (!saved) {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`${url}: ${response.status}`);
+        const bytes = Buffer.from(await response.arrayBuffer());
+        saved = await saveAsset(
+            basename(new URL(url).pathname),
+            bytes,
+            boardFile
+        );
+        fetched.set(url, saved);
+    }
+    return relative(dirname(boardFile), saved);
+}
+
+// A CSS rule with each url() pointing at its copy, relative to the board's
+// stylesheet in assets/
+async function localise(
+    text: string,
+    base: string,
+    boardFile: string
+): Promise<string> {
+    let out = '';
+    let last = 0;
+    for (const match of text.matchAll(/url\((['"]?)([^'")]+)\1\)/g)) {
+        const found = match[2] ?? '';
+        if (found.startsWith('data:') || found.startsWith('#')) continue;
+        const local = relative(
+            join(dirname(boardFile), 'assets'),
+            resolve(
+                dirname(boardFile),
+                await asset(new URL(found, base).href, boardFile)
+            )
+        );
+        out += text.slice(last, match.index) + `url("${local}")`;
+        last = (match.index ?? 0) + match[0].length;
+    }
+    return out + text.slice(last);
+}
+
+// Saves what a board's story renders, frozen and waited for as compare's
+// build side is, as the board's .html
+async function captureBoard(board: Board, url: string): Promise<void> {
+    const page = await open(browser, url, board, 1, false).catch(
+        (error: unknown) => {
+            throw new Error(
+                `${board.name}: ${error instanceof Error ? error.message : String(error)}`
+            );
+        }
+    );
+    const { html, rules } = await page.evaluate(snapshot);
+    await page.close();
+
+    const boardFile = boardHtml(board);
+    const css: string[] = [];
+    for (const rule of rules) {
+        css.push(await localise(rule.text, rule.base, boardFile));
+    }
+    let body = html;
+    for (const match of html.matchAll(/ src="([^"]+)"/g)) {
+        const src = match[1] ?? '';
+        if (src.startsWith('data:')) continue;
+        // An image the story can't load either stays as it is: missing on
+        // both sides, it draws the same broken image on both
+        const local = await asset(new URL(src, url).href, boardFile).catch(
+            () => null
+        );
+        if (local !== null) body = body.replace(match[0], ` src="${local}"`);
+    }
+    const sheet = await saveAsset(
+        'styles.css',
+        css.join('\n') + '\n',
+        boardFile
+    );
+    const head = `<meta charset="utf-8"><title>${board.name}</title><link rel="stylesheet" href="${relative(dirname(boardFile), sheet)}">`;
+    await mkdir(dirname(boardFile), { recursive: true });
+    await writeFile(
+        boardFile,
+        `<!doctype html>\n${body
+            .replace(/<head>[\s\S]*?<\/head>|<head>/, `<head>${head}</head>`)
+            .replace('</body>', `${restore}</body>`)}\n`
+    );
+    console.log(`captured ${relative('.', boardFile)}`);
+}
+
 const boardHtml = (board: Board | Reference): string =>
     resolve(reference, `${board.file ?? board.name}.html`);
 const boardPng = (board: Board | Reference): string =>
@@ -525,7 +731,8 @@ const browser = await chromium.launch({
     executablePath: process.env.COMPARE_CHROMIUM
 });
 
-if (renderReferences) {
+// Renders each board's and reference's .png from its .html
+async function renderPngs(): Promise<void> {
     for (const board of boards) {
         const { png } = await capture(
             browser,
@@ -550,6 +757,10 @@ if (renderReferences) {
         await writeFile(boardPng(board), PNG.sync.write(png));
         console.log(`rendered ${boardPng(board)}`);
     }
+}
+
+if (renderReferences) {
+    await renderPngs();
     await browser.close();
     process.exit(0);
 }
@@ -570,6 +781,26 @@ if (storybook) {
     stories = Object.values(index.entries ?? index.stories ?? {}).filter(
         (entry) => entry.type === 'story' || entry.type === undefined
     );
+}
+
+if (captureBoards) {
+    try {
+        for (const board of boards) {
+            const url = buildUrl(board);
+            if (!url) {
+                throw new Error(
+                    `${board.name}: no story "${board.story?.title} / ${board.story?.name}"`
+                );
+            }
+            await captureBoard(board, url);
+        }
+        // Each .png is made from the .html just written
+        await renderPngs();
+    } finally {
+        await browser.close();
+        storybook?.close();
+    }
+    process.exit(0);
 }
 
 await rm(out, { recursive: true, force: true });

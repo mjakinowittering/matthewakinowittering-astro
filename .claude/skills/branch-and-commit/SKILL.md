@@ -11,13 +11,13 @@ description: >-
 
 # Branch and commit
 
-Reload this skill at each step rather than working from memory of an earlier
-load. If `project.md` sits beside this file, read it too: it names this
-project's extra prefixes, checks and deploy target.
-
 `main` is production. `develop` is where finished work collects. Work branches
 come off `develop` and return to it by PR; `main` only moves in a release (see
 the end of this skill). There is no `master`.
+
+Reload this skill at each step rather than working from memory of an earlier
+load. If `project.md` sits beside this file, read it too: it names this
+project's extra prefixes, checks and deploy target.
 
 ## Branch, before the first edit
 
@@ -111,8 +111,9 @@ gh pr create --base develop --head <branch> --title "<subject>" --body "<bullets
 
 Use the commit subject as the title and its bullets as the body, ending with the
 `🤖 Generated with [Claude Code]` line. A PR with a visible change says that
-`npm run compare` passed. Print `#<n> → develop: <url>` afterwards so a wrong
-base shows at once; fix one with `gh pr edit <n> --base develop`.
+`npm run compare` passed, where the project has it. Print
+`#<n> → develop: <url>` afterwards so a wrong base shows at once; fix one with
+`gh pr edit <n> --base develop`.
 
 ## Release
 

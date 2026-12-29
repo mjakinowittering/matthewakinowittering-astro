@@ -3,7 +3,7 @@ name: handoff
 description: >-
     How work moves from Claude.ai to Claude Code on a branch. On Claude.ai,
     where the feature is talked through and drawn in Claude design: cut the
-    branch off develop, commit the feature doc, boards, Todo items and a
+    branch off develop, commit the feature doc, any boards, the Todo items and a
     HANDOFF.md plan, push, and give the user a kickoff prompt. In Claude Code:
     fetch, check out that branch, read HANDOFF.md and carry on from it to a PR.
     Load when the user says to hand a feature over, kick off a branch, or "start
@@ -16,17 +16,15 @@ description: >-
 Features are talked through and designed on **Claude.ai**, with the project's
 context and Claude design to hand. They are built, run and tested in **Claude
 Code** on the user's machine. A branch carries the work across: Claude.ai
-prepares it, Claude Code picks it up. Nothing is passed by copy and paste but
-the kickoff prompt, which only says where to look.
+prepares it, Claude Code picks it up. Only the kickoff prompt is pasted.
 
-Reload this skill at each step. If `project.md` sits beside this file, read it
-too.
+Reload this skill at each step.
 
 ## HANDOFF.md
 
 The plan travels as `HANDOFF.md` at the root of the branch. It holds what the
 branch's commits can't: what to build, in what order, and what's left open. What
-the feature does and why lives in its feature doc, and how it looks lives in the
+the feature does and why lives in its feature doc, and how it looks lives in any
 boards. HANDOFF.md points to them rather than repeating them. Its deletion is
 the branch's final commit, made just before the PR is raised, so it never
 reaches `develop`.
@@ -39,8 +37,8 @@ Branch `<prefix>/<description>`, cut from `develop` at `<short sha>`.
 ## Read first
 
 - `docs/features/<feature>.md`: what it does and why
-- `docs/design/reference/<board>.html`: boards it must match
-- Skills: `storybook`, `ui-components`, …
+- `docs/design/reference/<board>.html`: boards it must match (if any)
+- Skills: the ones the build loads, by name
 
 ## Done here
 
@@ -62,24 +60,27 @@ Branch `<prefix>/<description>`, cut from `develop` at `<short sha>`.
 - Anything not settled, and who decides it (or "None")
 ```
 
-The plan takes the shape `todo` gives a plan (files touched, tests and stories
-added, the docs it updates). Its first step, the branch, is already done.
+The plan takes the shape `planning` gives a plan. Its first step, the branch, is
+already done. A step that needs the checks run says "run `checks`" and names no
+model: the skill's agent sets it.
 
 ## On Claude.ai: prepare the branch
 
-1. **Agree it first.** Talk the feature through until the plan is clear and any
-   visible change is drawn and approved, as a Claude design board or an ASCII
-   wireframe (`ascii-wireframes`). Then ask whether to hand it over. Planning
-   here has no plan mode. Show the plan in the conversation and get a yes.
+1. **Agree it first.** Talk the feature through until the plan is clear and,
+   where the project draws before building (`ascii-wireframes`,
+   `design-reference`), any visible change is drawn and approved, as a Claude
+   design board or an ASCII wireframe. Then ask whether to hand it over.
+   Planning here has no plan mode. Show the plan in the conversation and get a
+   yes.
 2. **Attach the repo** with push access and clone it. Fetch `develop` and cut
-   the branch off it, named under `branch-and-commit`'s rules. If the user's
-   repo has no `develop`, stop and ask.
+   the branch off it as `branch-and-commit` says. If there is no `develop`, stop
+   and ask.
 3. **Commit what the build needs and nothing it should write itself:**
     - the feature doc, new or updated (`feature-docs`)
-    - the approved boards in `docs/design/reference/`, their `manifest.json`
-      entries and README rows, and the fonts and images they load
-      (`design-reference`). If a board has no `.png`, add a Plan step to run
-      `npm run compare -- --render-references <name>`
+    - where the project keeps boards (`design-reference`), the approved boards
+      in `docs/design/reference/`, their `manifest.json` entries and README
+      rows, and the fonts and images they load. If a board has no `.png`, add a
+      Plan step to run `npm run compare -- --render-references <name>`
     - the README Todo items the branch closes or adds (`todo`)
     - any `CLAUDE.md` or skill change the feature brings
     - `HANDOFF.md`
@@ -89,8 +90,8 @@ added, the docs it updates). Its first step, the branch, is already done.
     to hand over is the ask to commit, so commit without asking again.
 
 4. **Format what you can.** Run `npm ci` and `npx prettier --write` on the files
-   you changed. If that can't run here, add a Plan step to run `npm run format`
-   first.
+   you changed. If that can't run here, make `npm run format` the first Plan
+   step.
 5. **Push the branch**, with no PR yet: Claude Code opens it once the build
    passes.
 6. **Give the kickoff prompt**: one fenced block, filled in, ready to paste.
@@ -104,7 +105,7 @@ branch, read HANDOFF.md, then work through its plan.
 ### Changing course
 
 If the user comes back to Claude.ai with a change before the build is done,
-commit to the same branch: update the feature doc, the boards and HANDOFF.md,
+commit to the same branch: update the feature doc, any boards and HANDOFF.md,
 push, and say so. Claude Code then pulls before going on. A new feature gets its
 own branch, never stacked on this one.
 
@@ -125,15 +126,16 @@ own branch, never stacked on this one.
     run `npm install`.
 
 3. **Read HANDOFF.md**, everything under Read first, and the skills it names.
-   Then check its claims against the code, as `todo` checks a Todo item. If one
-   doesn't hold, or an open question blocks a step, stop and ask. Don't plan
-   around it.
+   Then check its claims against the code, as `planning` checks a plan's claims.
+   If one doesn't hold, or an open question blocks a step, stop and ask. Don't
+   plan around it.
 4. **Name the session** with one pasteable `/rename <what it builds>` line, as
-   `todo` does.
+   `planning` does.
 5. **Build to the plan.** It was approved on Claude.ai, so don't ask for
-   approval again. Draw a wireframe only for a visible change no board or
-   approved wireframe covers. The Workflow in `CLAUDE.md` holds: boards match at
-   0 pixels and the checks run clean before each commit.
+   approval again. Where the project draws before building, draw a wireframe
+   only for a visible change no board or approved wireframe covers. `checks`
+   passes before each commit (the Workflow in `CLAUDE.md`), and where
+   `CLAUDE.md` has the UI block, boards match at 0 pixels.
 6. **Hand back.** Fold any decision made while building into the feature doc,
    not HANDOFF.md. Remove the Todo items the branch finished, and commit the
    work under `branch-and-commit`.
@@ -145,8 +147,7 @@ own branch, never stacked on this one.
     git commit -m "Remove the handoff plan"
     ```
 
-    The message follows `branch-and-commit`, trailer included. Push, then offer
-    the PR into `develop`, its body drawn from the plan
+    Push, then offer the PR into `develop`, its body drawn from the plan
     (`git show HEAD~1:HANDOFF.md`) and what was built. A PR is never raised
-    while HANDOFF.md is still on the branch. Changes asked for in review after
-    that are ordinary commits on top; nothing is rewritten.
+    while HANDOFF.md is still on the branch. Changes asked for in review are
+    ordinary commits on top.

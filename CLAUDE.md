@@ -274,7 +274,7 @@ these rules and the code is a Bugs item in `README.md`'s Todo list.
   `docs/design/reference/` already draws it.
 - **Match the boards**: anything with a board is checked with `npm run compare`
   until every row reads 0 pixels, and the whole run exits 0 before committing
-  and handing over (`design-reference`).
+  and handing over (`design-compare`).
 
 <!-- /lore:web/ui -->
 
@@ -285,16 +285,17 @@ these rules and the code is a Bugs item in `README.md`'s Todo list.
 ## Workflow
 
 - **Plan against the current `develop`**: check `git status`, then
-  `git switch develop && git pull --ff-only` before exploring for a plan (`todo`
-  holds the plan's shape).
+  `git switch develop && git pull --ff-only` before exploring for a plan
+  (`planning` holds the plan's shape).
 - **Designed on Claude.ai, built in Claude Code**: a feature talked through and
   drawn on Claude.ai reaches Claude Code as a pushed branch with a `HANDOFF.md`
   plan, picked up from a kickoff prompt (`handoff`).
 - **One branch per plan**: `feature/…`, `bug/…` or `docs/…`, cut off `develop`
   as the plan's first step. PRs target `develop`; `main` is production and only
   moves in a release (`branch-and-commit`).
-- **Before committing**: `npm run format`, `npm run lint`, then the project's
-  check and test scripts, all clean.
+- **Before committing**: `npm run format`, then the `checks` skill, all clean.
+  It runs the lint, check and test scripts in a subagent and reports what
+  failed; finding the cause and fixing it stays in this session.
 - **CI checks every PR**: the stack's `ci.yml` and web's `compare.yml` run the
   same checks again, and a PR merges only once they pass.
 - **Hand over** by listing every file created or modified, and any assumption

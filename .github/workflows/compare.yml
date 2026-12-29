@@ -1,5 +1,5 @@
 # Holds every pull request to the approved boards in docs/design/reference/,
-# with npm run compare (the design-reference skill). Passes while the manifest
+# with npm run compare (the design-compare skill). Passes while the manifest
 # has no boards. Managed by lore; beside the stack's ci.yml, so the two run at
 # once and report apart.
 name: Compare

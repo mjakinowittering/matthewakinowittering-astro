@@ -2,13 +2,13 @@
 name: i18n-messages
 description: >-
     Authoring Paraglide message keys in messages/en.json with copy whose length
-    and register match the existing sibling strings. Use whenever adding or
-    editing a title, label, button text, alt text, error, page metadata or any
-    other UI string, naming a message key, or tempted to type English straight
-    into a component.
+    and register match the existing sibling strings. Load when adding or editing
+    a title, label, button text, alt text, error, page metadata or any other UI
+    string, naming a message key, or tempted to type English straight into a
+    component.
 ---
 
-# Paraglide messages
+# i18n messages
 
 Every UI string goes through Paraglide (the rule is in `CLAUDE.md`). Unless the
 project ships more than one locale, the value is **not** translation: it is

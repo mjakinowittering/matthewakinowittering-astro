@@ -26,11 +26,12 @@ Where each kind of knowledge lives is mapped once, in `CLAUDE.md`'s "Where
 things are written down". The line this skill draws is inside its skills row,
 between what lore shares and what is this project's own:
 
-| It is…                                          | It goes in                                          |
-| ----------------------------------------------- | --------------------------------------------------- |
-| how to build in a domain, true in every project | a shared skill, in lore                             |
-| that shared domain's facts and examples, here   | `project.md` beside the shared skill                |
-| how to build in a domain only this project has  | a project skill: its own folder, its own `SKILL.md` |
+| It is…                                           | It goes in                                          |
+| ------------------------------------------------ | --------------------------------------------------- |
+| how to build in a domain, true in every project  | a shared skill, in lore                             |
+| that shared domain's facts and examples, here    | `project.md` beside the shared skill                |
+| how to build in a domain only this project has   | a project skill: its own folder, its own `SKILL.md` |
+| the model and tools a `context: fork` skill gets | `.claude/agents/<name>.md`, named by its `agent`    |
 
 **Never edit a shared `SKILL.md` for one project's sake.** A local edit is kept
 on `lore pull`, but it then reads as an improvement for every project and
@@ -63,6 +64,9 @@ description: >-
   branch), the files and folders (`messages/en.json`, `.claude/skills/`), the
   commands (`npm run compare`), and what a user would say ("hand this over",
   "review the todo list").
+
+An agent in `.claude/agents/` keeps the same two rules: its `name` is its file's
+name, and its `description` is folded.
 
 ## The body
 
@@ -113,8 +117,7 @@ each project. It is the project's file: `lore pull` never touches it.
 - **An override that would suit every project** is an improvement to the skill:
   change the shared `SKILL.md` and `lore push` it instead (`lore-sync`).
 
-A project skill has no `project.md`: its `SKILL.md` already belongs to the
-project.
+A project skill has no `project.md`: its `SKILL.md` is already the project's.
 
 ## A project's CLAUDE.md
 

@@ -13,7 +13,8 @@
         "lint": "prettier --check . && eslint .",
         "preview": "astro preview",
         "compare": "node scripts/compare.ts",
-        "favicons": "node scripts/build-favicons.mjs"
+        "favicons": "node scripts/build-favicons.mjs",
+        "capture": "node scripts/compare.ts --capture"
     },
     "dependencies": {
         "@astrojs/mdx": "^8.2.1",
