@@ -71,7 +71,7 @@ Its skills and lore:
 
 Handing over: when a feature is agreed, hand it to Claude Code as
 .claude/skills/handoff/SKILL.md says: a branch off develop with the feature
-doc, the boards, the Todo items and a HANDOFF.md plan, pushed, then a kickoff
+doc, any boards, the Todo items and a HANDOFF.md plan, pushed, then a kickoff
 prompt. Decisions go into the feature doc on that branch, not into notes kept
 here.
 ```
