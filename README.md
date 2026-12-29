@@ -108,6 +108,15 @@ work is merged into `develop` first and released to `main` from there.
       its `--fix` would break every line height. Still wrong in 4.4.0 and
       4.4.1-beta.1, and the rule has no options. Retry with `npm run lint` on
       each new plugin release; warnings on `leading-[…]` mean it is still wrong.
+- [ ] Clear the `npm audit` findings once svgo moves to patched dependencies:
+      `astro` pulls in `svgo` 4.1.0, which asks for `css-select ^6` and
+      `css-what ^7`, so `css-what` 7.0.0 and `domutils` 3.2.2 stay on versions
+      with known advisories (2 high, 4 moderate in npm; 9 open Dependabot
+      alerts). The site never runs that code: svgo only loads if
+      `astro.config.mjs` sets `svgoOptimizer`, and it doesn't. Never take
+      `npm audit fix --force`, which downgrades Astro to 5. Retry with
+      `npm update` and `npm audit` on each svgo or Astro release; it is done
+      when the audit is clean.
 
 ### Manual testing
 
